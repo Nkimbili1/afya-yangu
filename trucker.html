@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Period Tracker | Afya Yangu</title>
+
+  <!-- GOOGLE FONTS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- FONT AWESOME -->
+  <link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    :root{
+      --primary:#ff4f8b;
+      --secondary:#7b5cff;
+      --bg:#ffffff;
+      --text:#1a1a1a;
+      --card:#f8f8f8;
+      --shadow:0 5px 20px rgba(0,0,0,0.08);
+    }
+
+    body.dark{
+      --bg:#121212;
+      --text:#f1f1f1;
+      --card:#1f1f1f;
+      --shadow:0 5px 20px rgba(255,255,255,0.05);
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      transition:0.3s;
+    }
+
+    a{
+      text-decoration:none;
+    }
+
+    ul{
+      list-style:none;
+    }
+
+    img{
+      width:100%;
+    }
+
+    /* HEADER */
+
+    header{
+      width:100%;
+      background:var(--bg);
+      position:sticky;
+      top:0;
+      z-index:1000;
+      box-shadow:0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .navbar{
+      width:90%;
+      margin:auto;
+      height:80px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+    }
+
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .logo i{
+      color:var(--primary);
+      font-size:2rem;
+    }
+
+    .logo h2{
+      color:var(--primary);
+    }
+
+    .nav-links{
+      display:flex;
+      gap:30px;
+    }
+
+    .nav-links a{
+      color:var(--text);
+      font-weight:500;
+      transition:0.3s;
+    }
+
+    .nav-links a:hover{
+      color:var(--primary);
+    }
+
+    .nav-right{
+      display:flex;
+      align-items:center;
+      gap:20px;
+    }
+
+    .dark-btn{
+      width:45px;
+      height:45px;
+      border:none;
+      border-radius:50%;
+      background:var(--card);
+      color:var(--text);
+      cursor:pointer;
+      font-size:1rem;
+    }
+
+    .hamburger{
+      display:none;
+      font-size:1.8rem;
+      cursor:pointer;
+    }
+
+    /* HERO */
+
+    .hero{
+      width:90%;
+      margin:auto;
+      min-height:85vh;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      align-items:center;
+      gap:50px;
+    }
+
+    .hero-text h1{
+      font-size:3.2rem;
+      line-height:1.2;
+      margin-bottom:20px;
+    }
+
+    .hero-text span{
+      color:var(--primary);
+    }
+
+    .hero-text p{
+      line-height:1.9;
+      color:gray;
+      margin-bottom:25px;
+      font-size:1.05rem;
+    }
+
+    .hero-image img{
+      animation:float 4s ease-in-out infinite;
+    }
+
+    @keyframes float{
+      0%{transform:translateY(0);}
+      50%{transform:translateY(-15px);}
+      100%{transform:translateY(0);}
+    }
+
+    /* TRACKER */
+
+    .tracker{
+      width:90%;
+      margin:50px auto;
+      background:var(--card);
+      padding:40px;
+      border-radius:30px;
+      box-shadow:var(--shadow);
+    }
+
+    .tracker h2{
+      text-align:center;
+      margin-bottom:15px;
+      font-size:2.5rem;
+    }
+
+    .tracker p{
+      text-align:center;
+      color:gray;
+      margin-bottom:40px;
+      line-height:1.8;
+    }
+
+    .tracker-form{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:25px;
+    }
+
+    .input-box{
+      display:flex;
+      flex-direction:column;
+    }
+
+    .input-box label{
+      margin-bottom:10px;
+      font-weight:600;
+    }
+
+    .input-box input{
+      padding:15px;
+      border:none;
+      outline:none;
+      border-radius:15px;
+      background:white;
+      font-size:1rem;
+    }
+
+    body.dark .input-box input{
+      background:#2b2b2b;
+      color:white;
+    }
+
+    .btn{
+      margin-top:30px;
+      padding:15px 30px;
+      border:none;
+      border-radius:50px;
+      background:var(--primary);
+      color:white;
+      font-size:1rem;
+      font-weight:600;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      background:#e43e77;
+      transform:translateY(-3px);
+    }
+
+    /* RESULT */
+
+    .result{
+      margin-top:40px;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:20px;
+    }
+
+    .result-card{
+      background:linear-gradient(135deg,var(--primary),var(--secondary));
+      color:white;
+      padding:25px;
+      border-radius:20px;
+      text-align:center;
+    }
+
+    .result-card i{
+      font-size:2rem;
+      margin-bottom:15px;
+    }
+
+    .result-card h3{
+      margin-bottom:10px;
+    }
+
+    /* VISUAL */
+
+    .visual{
+      width:90%;
+      margin:100px auto;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:50px;
+    }
+
+    .section-title h2{
+      font-size:2.5rem;
+      margin-bottom:15px;
+    }
+
+    .section-title p{
+      color:gray;
+    }
+
+    .cycle-visual{
+      display:flex;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:20px;
+    }
+
+    .phase{
+      width:220px;
+      padding:25px;
+      border-radius:25px;
+      color:white;
+      text-align:center;
+      box-shadow:var(--shadow);
+    }
+
+    .phase:nth-child(1){
+      background:#ff5c8a;
+    }
+
+    .phase:nth-child(2){
+      background:#7b5cff;
+    }
+
+    .phase:nth-child(3){
+      background:#32c671;
+    }
+
+    .phase:nth-child(4){
+      background:#ff9d00;
+    }
+
+    .phase i{
+      font-size:2rem;
+      margin-bottom:15px;
+    }
+
+    .phase h3{
+      margin-bottom:10px;
+    }
+
+    .phase p{
+      line-height:1.7;
+      font-size:0.95rem;
+    }
+
+    /* EDUCATION */
+
+    .education{
+      width:90%;
+      margin:100px auto;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:30px;
+    }
+
+    .edu-card{
+      background:var(--card);
+      padding:30px;
+      border-radius:25px;
+      box-shadow:var(--shadow);
+      transition:0.3s;
+    }
+
+    .edu-card:hover{
+      transform:translateY(-10px);
+    }
+
+    .edu-card i{
+      font-size:2.5rem;
+      color:var(--primary);
+      margin-bottom:20px;
+    }
+
+    .edu-card h3{
+      margin-bottom:15px;
+    }
+
+    .edu-card p{
+      line-height:1.9;
+      color:gray;
+    }
+
+    /* MEDICAL */
+
+    .medical{
+      width:90%;
+      margin:100px auto;
+      background:linear-gradient(135deg,var(--primary),var(--secondary));
+      color:white;
+      padding:60px 30px;
+      border-radius:30px;
+    }
+
+    .medical h2{
+      text-align:center;
+      font-size:2.5rem;
+      margin-bottom:25px;
+    }
+
+    .medical p{
+      max-width:1000px;
+      margin:auto;
+      text-align:center;
+      line-height:1.9;
+      margin-bottom:40px;
+    }
+
+    .medical-list{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:20px;
+    }
+
+    .medical-item{
+      background:rgba(255,255,255,0.15);
+      padding:25px;
+      border-radius:20px;
+      backdrop-filter:blur(5px);
+    }
+
+    .medical-item h3{
+      margin-bottom:15px;
+    }
+
+    .medical-item p{
+      text-align:left;
+      margin:0;
+    }
+
+    /* FOOTER */
+
+    footer{
+      margin-top:100px;
+      background:var(--card);
+      padding:30px 10%;
+    }
+
+    .footer-content{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:20px;
+    }
+
+    .socials{
+      display:flex;
+      gap:15px;
+    }
+
+    .socials a{
+      width:40px;
+      height:40px;
+      background:var(--primary);
+      color:white;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border-radius:50%;
+      transition:0.3s;
+    }
+
+    .socials a:hover{
+      transform:translateY(-5px);
+    }
+
+    /* MOBILE */
+
+    @media(max-width:900px){
+
+      .hero{
+        grid-template-columns:1fr;
+        text-align:center;
+      }
+
+      .hero-text h1{
+        font-size:2.4rem;
+      }
+
+      .tracker-form{
+        grid-template-columns:1fr;
+      }
+
+      .nav-links{
+        position:absolute;
+        top:80px;
+        left:-100%;
+        width:100%;
+        background:var(--bg);
+        flex-direction:column;
+        text-align:center;
+        padding:30px 0;
+        transition:0.4s;
+      }
+
+      .nav-links.active{
+        left:0;
+      }
+
+      .hamburger{
+        display:block;
+      }
+
+      .tracker h2,
+      .section-title h2,
+      .medical h2{
+        font-size:2rem;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+
+  <header>
+
+    <div class="navbar">
+
+      <div class="logo">
+        <i class="fa-solid fa-heart-circle-plus"></i>
+        <h2>Afya Yangu</h2>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Nyumbani</a></li>
+        <li><a href="hedhi.html">Mzunguko wa Hedhi</a></li>
+        <li><a href="mwanamke.html">Mwanamke</a></li>
+        <li><a href="mwanaume.html">Mwanaume</a></li>
+        <li><a href="magonjwa.html">Magonjwa</a></li>
+        <li><a href="pad.html">Taulo ya Kike</a></li>
+        <li><a href="trucker.html">Trucker</a></li>
+        <li><a href="faida.html">Faida</a></li>
+        <li><a href="uzazi.html">Afya ya Uzazi</a></li>
+        <li><a href="games.html">Michezo</a></li>
+        <li><a href="FAQ.html">Maswali</a></li>
+        <li><a href="ai.html">Faith AI</a></li>
+        <li><a href="teachers.html">Walimu</a></li>
+        <li><a href="about.html">Mtengenezaji</a></li>
+
+      <div class="nav-right">
+
+        <button class="dark-btn" id="darkMode">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+
+        <div class="hamburger" id="hamburger">
+          <i class="fa-solid fa-bars"></i>
+        </div>
+
+      </div>
+
+    </div>
+
+  </header>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="hero-text">
+
+      <h1>
+        Fahamu <span>mzunguko wako wa hedhi</span>
+        kwa usahihi na kitaalamu.
+      </h1>
+
+      <p>
+        Period Tracker hii imeundwa kusaidia wasichana na wanawake kuelewa
+        mabadiliko ya mwili wao kwa kutumia elimu ya kisayansi na taarifa sahihi za kiafya.
+        Fahamu siku za hedhi, ovulation, fertile window, na mabadiliko ya homoni
+        yanayotokea katika mwili wako kila mwezi.
+      </p>
+
+    </div>
+
+    <div class="hero-image">
+      <img src="https://cdn-icons-png.flaticon.com/512/3209/3209265.png">
+    </div>
+
+  </section>
+
+  <!-- TRACKER -->
+
+  <section class="tracker">
+
+    <h2>Kokotoa Mzunguko Wako</h2>
+
+    <p>
+      Weka tarehe ya mwisho ya hedhi yako pamoja na idadi ya siku za mzunguko wako.
+      Mfumo utakusaidia kukadiria tarehe ya hedhi ijayo, ovulation na fertile days.
+    </p>
+
+    <div class="tracker-form">
+
+      <div class="input-box">
+        <label>Tarehe ya mwisho ya hedhi</label>
+        <input type="date" id="lastPeriod">
+      </div>
+
+      <div class="input-box">
+        <label>Urefu wa mzunguko (siku)</label>
+        <input type="number" id="cycleLength" placeholder="Mfano: 28">
+      </div>
+
+    </div>
+
+    <button class="btn" onclick="calculateCycle()">
+      Kokotoa Mzunguko
+    </button>
+
+    <div class="result" id="result">
+
+    </div>
+
+  </section>
+
+  <!-- VISUALIZATION -->
+
+  <section class="visual">
+
+    <div class="section-title">
+
+      <h2>Visualization ya Mzunguko wa Hedhi</h2>
+
+      <p>
+        Mzunguko wa hedhi hupitia hatua tofauti zinazodhibitiwa na homoni mbalimbali.
+      </p>
+
+    </div>
+
+    <div class="cycle-visual">
+
+      <div class="phase">
+        <i class="fa-solid fa-droplet"></i>
+        <h3>Menstrual Phase</h3>
+        <p>
+          Hii ni hatua ya kutoka damu wakati ukuta wa mfuko wa uzazi unaondolewa.
+        </p>
+      </div>
+
+      <div class="phase">
+        <i class="fa-solid fa-seedling"></i>
+        <h3>Follicular Phase</h3>
+        <p>
+          Mwili huanza kukuza yai jipya kwa ajili ya ovulation.
+        </p>
+      </div>
+
+      <div class="phase">
+        <i class="fa-solid fa-heart-circle-check"></i>
+        <h3>Ovulation</h3>
+        <p>
+          Yai hutolewa kutoka kwenye ovari. Hii ndiyo fertile period kuu.
+        </p>
+      </div>
+
+      <div class="phase">
+        <i class="fa-solid fa-moon"></i>
+        <h3>Luteal Phase</h3>
+        <p>
+          Mwili hujiandaa kwa ujauzito au kurudi kwenye hedhi mpya.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- EDUCATION -->
+
+  <section class="education">
+
+    <div class="edu-card">
+      <i class="fa-solid fa-brain"></i>
+      <h3>Homoni na Mzunguko wa Hedhi</h3>
+
+      <p>
+        Mzunguko wa hedhi hudhibitiwa na homoni kama estrogen na progesterone.
+        Homoni hizi huathiri hisia, nguvu za mwili, usingizi, ngozi, na mfumo wa uzazi.
+      </p>
+    </div>
+
+    <div class="edu-card">
+      <i class="fa-solid fa-heart-pulse"></i>
+      <h3>Dalili za Ovulation</h3>
+
+      <p>
+        Wakati wa ovulation baadhi ya wanawake hupata maumivu madogo ya tumbo,
+        kuongezeka kwa ute mweupe wa uke, au kuongezeka kwa hamu ya chakula na hisia.
+      </p>
+    </div>
+
+    <div class="edu-card">
+      <i class="fa-solid fa-face-sad-tear"></i>
+      <h3>PMS (Premenstrual Syndrome)</h3>
+
+      <p>
+        Kabla ya hedhi baadhi ya wanawake hupata mabadiliko ya hisia,
+        maumivu ya matiti, uchovu, hasira, au maumivu ya tumbo kutokana na mabadiliko ya homoni.
+      </p>
+    </div>
+
+    <div class="edu-card">
+      <i class="fa-solid fa-notes-medical"></i>
+      <h3>Maumivu Makali ya Hedhi</h3>
+
+      <p>
+        Maumivu makali yasiyo ya kawaida yanaweza kuhusiana na matatizo kama endometriosis
+        au hormonal imbalance. Ni muhimu kupata ushauri wa daktari ikiwa maumivu ni makubwa sana.
+      </p>
+    </div>
+
+    <div class="edu-card">
+      <i class="fa-solid fa-calendar-xmark"></i>
+      <h3>Hedhi Kutochelewa</h3>
+
+      <p>
+        Hedhi inaweza kuchelewa kutokana na stress, lishe duni, ujauzito,
+        mabadiliko ya homoni, au magonjwa mbalimbali ya kiafya.
+      </p>
+    </div>
+
+    <div class="edu-card">
+      <i class="fa-solid fa-shield-heart"></i>
+      <h3>Kujitunza Wakati wa Hedhi</h3>
+
+      <p>
+        Kunywa maji mengi, kula lishe bora, kufanya mazoezi mepesi,
+        na kupata usingizi wa kutosha husaidia kupunguza maumivu na uchovu.
+      </p>
+    </div>
+
+  </section>
+
+  <!-- MEDICAL -->
+
+  <section class="medical">
+
+    <h2>Elimu ya Kitaalamu Kuhusu Hedhi</h2>
+
+    <p>
+      Kitaalamu, mzunguko wa hedhi ni mabadiliko ya kila mwezi yanayotokea katika mfumo wa uzazi wa mwanamke.
+      Mfumo huu huandaliwa kwa uwezekano wa ujauzito kila mwezi kupitia kazi za homoni,
+      ukuaji wa yai kwenye ovari, na maandalizi ya ukuta wa mfuko wa uzazi.
+    </p>
+
+    <div class="medical-list">
+
+      <div class="medical-item">
+        <h3>Ovulation</h3>
+        <p>
+          Ovulation hutokea pale yai lililokomaa hutolewa kutoka kwenye ovari
+          kuelekea kwenye fallopian tube.
+        </p>
+      </div>
+
+      <div class="medical-item">
+        <h3>Estrogen</h3>
+        <p>
+          Homoni hii husaidia ukuaji wa ukuta wa mfuko wa uzazi na maendeleo ya mfumo wa uzazi.
+        </p>
+      </div>
+
+      <div class="medical-item">
+        <h3>Progesterone</h3>
+        <p>
+          Homoni hii huandaa mwili kwa ujauzito baada ya ovulation kutokea.
+        </p>
+      </div>
+
+      <div class="medical-item">
+        <h3>Cycle Irregularities</h3>
+        <p>
+          Mizunguko isiyo ya kawaida inaweza kusababishwa na PCOS,
+          stress, uzito mkubwa au matatizo ya homoni.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <div class="footer-content">
+
+      <p>
+        © 2026 Afya Yangu | Haki zote zimehifadhiwa.
+      </p>
+
+      <div class="socials">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-tiktok"></i></a>
+      </div>
+
+    </div>
+
+  </footer>
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    // HAMBURGER MENU
+
+    const hamburger = document.getElementById("hamburger");
+    const navLinks = document.querySelector(".nav-links");
+
+    hamburger.addEventListener("click", () => {
+      navLinks.classList.toggle("active");
+    });
+
+    // DARK MODE
+
+    const darkBtn = document.getElementById("darkMode");
+
+    darkBtn.addEventListener("click", () => {
+
+      document.body.classList.toggle("dark");
+
+      if(document.body.classList.contains("dark")){
+        localStorage.setItem("theme","dark");
+      }else{
+        localStorage.setItem("theme","light");
+      }
+
+    });
+
+    if(localStorage.getItem("theme") === "dark"){
+      document.body.classList.add("dark");
+    }
+
+    // PERIOD TRACKER
+
+    function calculateCycle(){
+
+      const lastPeriod = document.getElementById("lastPeriod").value;
+      const cycleLength = parseInt(document.getElementById("cycleLength").value);
+
+      if(!lastPeriod || !cycleLength){
+        alert("Tafadhali jaza taarifa zote.");
+        return;
+      }
+
+      const startDate = new Date(lastPeriod);
+
+      // NEXT PERIOD
+      const nextPeriod = new Date(startDate);
+      nextPeriod.setDate(startDate.getDate() + cycleLength);
+
+      // OVULATION
+      const ovulation = new Date(startDate);
+      ovulation.setDate(startDate.getDate() + (cycleLength - 14));
+
+      // FERTILE
+      const fertileStart = new Date(ovulation);
+      fertileStart.setDate(ovulation.getDate() - 5);
+
+      const fertileEnd = new Date(ovulation);
+      fertileEnd.setDate(ovulation.getDate() + 1);
+
+      const result = document.getElementById("result");
+
+      result.innerHTML = `
+      
+      <div class="result-card">
+        <i class="fa-solid fa-calendar"></i>
+        <h3>Hedhi Inayofuata</h3>
+        <p>${nextPeriod.toDateString()}</p>
+      </div>
+
+      <div class="result-card">
+        <i class="fa-solid fa-heart-circle-check"></i>
+        <h3>Ovulation Day</h3>
+        <p>${ovulation.toDateString()}</p>
+      </div>
+
+      <div class="result-card">
+        <i class="fa-solid fa-seedling"></i>
+        <h3>Fertile Window</h3>
+        <p>
+          ${fertileStart.toDateString()} <br> hadi <br>
+          ${fertileEnd.toDateString()}
+        </p>
+      </div>
+
+      `;
+
+    }
+
+  </script>
+
+</body>
+</html>

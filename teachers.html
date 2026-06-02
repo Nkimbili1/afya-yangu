@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teachers' Corner v2 | Elimu ya Mzunguko wa Hedhi na Jinsia</title>
+    <style>
+        :root {
+            --bg-body: #f4f7f6;
+            --bg-card: #ffffff;
+            --primary-blue: #2c3e50;
+            --accent-green: #2ecc71;
+            --mint-light: #e8f8f5;
+            --danger-pink: #ff6b81;
+            --safe-blue: #3498db;
+            --warning-orange: #f39c12;
+            --text-main: #2c3e50;
+            --text-muted: #7f8c8d;
+            --border-color: #e2e8f0;
+            --boy-blue: #34495e;
+            --girl-pink: #fd79a8;
+        }
+
+        [data-theme="dark"] {
+            --bg-body: #121212;
+            --bg-card: #1e1e1e;
+            --primary-blue: #ecf0f1;
+            --accent-green: #2ecc71;
+            --mint-light: #2c3e50;
+            --text-main: #f5f6fa;
+            --text-muted: #b2bec3;
+            --border-color: #2d3436;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background-color: #1a252f;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        nav .logo {
+            font-weight: bold;
+            font-size: 1.3rem;
+            color: var(--accent-green);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: #bdc3c7;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: white;
+            border-bottom: 2px solid var(--accent-green);
+        }
+
+        /* Hamburger Menu */
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background-color: white;
+            border-radius: 2px;
+        }
+
+        /* Theme Toggle Button */
+        .theme-toggle {
+            background: none;
+            border: 2px solid var(--accent-green);
+            color: var(--accent-green);
+            padding: 5px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: bold;
+            width: auto;
+        }
+
+        .theme-toggle:hover {
+            background-color: var(--accent-green);
+            color: #1a252f;
+        }
+
+        /* Header Style */
+        header {
+            background: linear-gradient(135deg, #1a252f, #2c3e50);
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+            border-bottom: 5px solid var(--accent-green);
+        }
+
+        header h1 {
+            font-size: 2.3rem;
+            margin-bottom: 10px;
+        }
+
+        .badge {
+            background-color: var(--accent-green);
+            color: #1a252f;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        /* Main Container Layout */
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        /* Card Component */
+        .card {
+            background-color: var(--bg-card);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+            border-top: 4px solid var(--safe-blue);
+            height: fit-content;
+        }
+
+        .card h2 {
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+            color: var(--accent-green);
+        }
+
+        /* Form Controls */
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            font-size: 0.95rem;
+        }
+
+        input[type="number"], input[type="date"], select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            font-size: 1rem;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--accent-green);
+            outline: none;
+        }
+
+        button {
+            background-color: var(--accent-green);
+            color: #1a252f;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        button:hover {
+            background-color: #27ae60;
+            color: white;
+        }
+
+        /* Calendar Visualization Area */
+        .calendar-box {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+            margin-top: 20px;
+        }
+
+        .calendar-day {
+            aspect-ratio: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-radius: 6px;
+            background-color: var(--bg-body);
+            border: 1px solid var(--border-color);
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+
+        .day-label {
+            font-size: 0.6rem;
+            font-weight: normal;
+            margin-top: 2px;
+            text-align: center;
+        }
+
+        .day-menstruation { background-color: rgba(255, 107, 129, 0.25); border: 2px solid var(--danger-pink); }
+        .day-safe { background-color: rgba(52, 152, 219, 0.25); border: 2px solid var(--safe-blue); }
+        .day-fertile { background-color: rgba(46, 204, 113, 0.3); border: 2px solid var(--accent-green); }
+        .day-ovulation { background-color: var(--warning-orange); color: white; border: 2px solid #d35400; }
+
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 15px;
+            background: var(--bg-body);
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        .legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; font-weight: 600; }
+        .legend-color { width: 14px; height: 14px; border-radius: 3px; }
+
+        /* Notes & Tabs Section */
+        .academic-section {
+            background-color: var(--bg-card);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+            margin-bottom: 40px;
+            border-left: 6px solid var(--accent-green);
+        }
+
+        .phase-tabs {
+            display: flex;
+            gap: 8px;
+            margin: 20px 0;
+            overflow-x: auto;
+            padding-bottom: 5px;
+        }
+
+        .tab-btn {
+            background-color: var(--border-color);
+            color: var(--text-main);
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            white-space: nowrap;
+            width: auto;
+        }
+
+        .tab-btn.active {
+            background-color: var(--accent-green);
+            color: #1a252f;
+        }
+
+        .tab-content {
+            display: none;
+            background-color: var(--mint-light);
+            padding: 20px;
+            border-radius: 8px;
+            color: var(--text-main);
+        }
+
+        .tab-content.active { display: block; }
+        .tab-content ul { margin-left: 20px; margin-top: 10px; }
+        .tab-content li { margin-bottom: 6px; }
+
+        .summary-box {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 6px;
+            background-color: var(--border-color);
+            font-size: 0.9rem;
+        }
+
+        /* Gender Predictor Section */
+        .gender-box {
+            background-color: var(--bg-card);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+            border-top: 4px solid var(--warning-orange);
+        }
+
+        .chromosome-illustration {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+            background: var(--bg-body);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .chrom-card {
+            padding: 10px;
+            border-radius: 6px;
+            width: 45%;
+        }
+
+        /* Quiz Styling */
+        .quiz-container {
+            background-color: var(--bg-card);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+        }
+
+        .quiz-option {
+            background: var(--bg-body);
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        .quiz-option:hover {
+            border-color: var(--accent-green);
+        }
+
+        #quizFeedback {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 900px) {
+            .grid-2 { grid-template-columns: 1fr; }
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                width: 100%;
+                background-color: #1a252f;
+                padding: 20px;
+                box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            }
+            .nav-links.active { display: flex; }
+            .hamburger { display: flex; }
+        }
+
+        footer {
+            background-color: #1a252f;
+            color: #bdc3c7;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            font-size: 0.85rem;
+            border-top: 3px solid var(--accent-green);
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">BIOLOGY CORNER</div>
+        <div class="nav-right">
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Nyumbani</a></li>
+        <li><a href="hedhi.html">Mzunguko wa Hedhi</a></li>
+        <li><a href="mwanamke.html">Mwanamke</a></li>
+        <li><a href="mwanaume.html">Mwanamke</a></li>
+        <li><a href="magonjwa.html">Magonjwa</a></li>
+        <li><a href="pad.html">Taulo ya Kike</a></li>
+        <li><a href="trucker.html">Trucker</a></li>
+        <li><a href="faida.html">Faida</a></li>
+        <li><a href="uzazi.html">Afya ya Uzazi</a></li>
+        <li><a href="games.html">Michezo</a></li>
+        <li><a href="FAQ.html">Maswali</a></li>
+        <li><a href="ai.html">Faith AI</a></li>
+        <li><a href="teachers.html">Walimu</a></li>
+        <li><a href="about.html">Mtengenezaji</a></li>
+            </ul>
+            <button class="theme-toggle" onclick="toggleTheme()">MODE</button>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <header>
+        <span class="badge">KWA MATUMIZI YA WALIMU NA WANAFUNZI</span>
+        <h1>Mfumo Shirikishi wa Elimu ya Uzazi</h1>
+        <p>Gundua siri za Kibayolojia kuhusu Mzunguko wa Hedhi, Siku za Hatari, na Sayansi ya Chromosomes ya Jinsia.</p>
+    </header>
+
+    <div class="container">
+
+        <div class="grid-2" id="simulator">
+            <div class="card">
+                <h2>1. Sanidi Mzunguko wa Siku</h2>
+                <div class="form-group">
+                    <label>Urefu wa Mzunguko (Siku 21 - 35):</label>
+                    <input type="number" id="cycleLength" value="28" min="21" max="35">
+                </div>
+                <div class="form-group">
+                    <label>Siku za Kutoka Damu (Hedhi):</label>
+                    <input type="number" id="periodLength" value="5" min="2" max="7">
+                </div>
+                <div class="form-group">
+                    <label>Tarehe ya Kwanza ya Hedhi ya Mwisho:</label>
+                    <input type="date" id="startDate">
+                </div>
+                <button onclick="calculateCycle()">Anza Uhuishaji (Simulate)</button>
+                <div class="summary-box" id="summaryBox">
+                    Weka data kisha bonyeza kitufe kuona matokeo ya kisayansi hapa.
+                </div>
+            </div>
+
+            <div class="card" style="border-top-color: var(--accent-green);">
+                <h2>2. Ramani Shuhuda ya Siku</h2>
+                <div class="legend">
+                    <div class="legend-item"><div class="legend-color" style="background-color: var(--danger-pink);"></div><span>Hedhi</span></div>
+                    <div class="legend-item"><div class="legend-color" style="background-color: var(--safe-blue);"></div><span>Salama</span></div>
+                    <div class="legend-item"><div class="legend-color" style="background-color: var(--accent-green);"></div><span>Hatari</span></div>
+                    <div class="legend-item"><div class="legend-color" style="background-color: var(--warning-orange);"></div><span>Ovulation</span></div>
+                </div>
+                <div class="calendar-box" id="calendarGrid"></div>
+            </div>
+        </div>
+
+        <div class="academic-section" id="masomo">
+            <h2>3. Muhtasari wa Masomo ya Awamu na Homoni</h2>
+            <p>Mwalimu: Tumia tabu hizi kuonyesha jinsi homoni zinavyobadilika na kuta za mji wa mimba (*Endometrium*).</p>
+            
+            <div class="phase-tabs">
+                <div class="tab-btn active" onclick="switchTab(event, 'phase1')">Awamu ya Hedhi (Siku 1-5)</div>
+                <div class="tab-btn" onclick="switchTab(event, 'phase2')">Awamu ya Follicular (Siku 6-13)</div>
+                <div class="tab-btn" onclick="switchTab(event, 'phase3')">Upevushaji / Ovulation (Siku 14)</div>
+                <div class="tab-btn" onclick="switchTab(event, 'phase4')">Awamu ya Luteal (Siku 15-28)</div>
+            </div>
+
+            <div id="phase1" class="tab-content active">
+                <h3>Awamu ya Hedhi (Menstrual Phase)</h3>
+                <p>Kuta za mji wa mimba zinabomoka kwa sababu hakuna urutubishwaji uliotokea.</p>
+                <ul>
+                    <li><strong>Homoni:</strong> Estrogen na Progesterone ziko chini sana.</li>
+                    <li><strong>Kidokezo cha Mtihani:</strong> Siku ya kwanza ya kutoka damu ndiyo mwanzo rasmi wa mzunguko mpya (Siku ya 1).</li>
+                </ul>
+            </div>
+            <div id="phase2" class="tab-content">
+                <h3>Awamu ya Follicular (Follicular Phase)</h3>
+                <p>Tezi ya Pituitary inazalisha FSH ili kukomaza mayai mapya ndani ya Ovary.</p>
+                <ul>
+                    <li><strong>Homoni:</strong> FSH inapanda ikifuatiwa na kupanda kwa Estrogen ili kujenga upya kuta za mji wa mimba.</li>
+                </ul>
+            </div>
+            <div id="phase3" class="tab-content">
+                <h3>Awamu ya Upevushaji (Ovulation Phase)</h3>
+                <p>Yai linaachiliwa kutoka kwenye mfuko wa mayai na kwenda kwenye mrija wa Fallopian.</p>
+                <ul>
+                    <li><strong>Siri ya Kufaulu:</strong> LH inapanda ghafla (LH Surge) na kusababisha ovulation. Hii hutokea hasa siku 14 kabla ya hedhi ijayo kuanza.</li>
+                </ul>
+            </div>
+            <div id="phase4" class="tab-content">
+                <h3>Awamu ya Luteal (Luteal Phase)</h3>
+                <p>Kijifuko kilichobaki (Corpus Luteum) hutoa Progesterone kujiandaa na mimba.</p>
+                <ul>
+                    <li><strong>Mwisho wa somo:</strong> Kama yai halitakutana na mbegu, Corpus Luteum inajivunja yenyewe, homoni zinashuka, na mzunguko unaanza upya.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="gender-box" id="jinsia">
+            <h2>4. Sayansi ya Kuchagua Jinsia ya Mtoto (Kibaolojia)</h2>
+            <p><strong>Ukweli wa Kimtihani:</strong> Jinsia ya mtoto inaamuliwa na Mbegu ya Baba. Mama ana chromosomes **XX** pekee, Baba ana **XY**.</p>
+            
+            <div class="chromosome-illustration">
+                <div class="chrom-card" style="border-left: 4px solid var(--safe-blue);">
+                    <h4 style="color:var(--safe-blue)">Mbegu Y (Mtoto wa Kiume)</h4>
+                    <p>Inakimbia haraka sana lakini inakufa mapema (Inaishi saa 24 tu). Inapenda mazingira ya Alkali.</p>
+                </div>
+                <div class="chrom-card" style="border-left: 4px solid var(--girl-pink);">
+                    <h4 style="color:var(--girl-pink)">Mbegu X (Mtoto wa Kike)</h4>
+                    <p>Inakwenda polepole lakini ina uimara mkubwa (Inaishi hadi siku 3-5). Inahimili mazingira ya Acidic.</p>
+                </div>
+            </div>
+
+            <h3>Kikokotoo cha Mpango wa Jinsia (Shettles Method Base)</h3>
+            <p style="font-size: 0.9rem; margin-bottom: 15px;">Chagua jinsia unayolenga ili mfumo ukupe maelekezo ya kisayansi kulingana na mzunguko wako:</p>
+            
+            <div class="form-group">
+                <label>Jinsia Unayotamani Kupata:</label>
+                <select id="desiredGender">
+                    <option value="kiume">Mtoto wa Kiume (Male - XY)</option>
+                    <option value="kike">Mtoto wa Kike (Female - XX)</option>
+                </select>
+            </div>
+            <button onclick="predictGenderStrategy()" style="background-color: var(--warning-orange); color: white;">Pata Maelekezo ya Siku</button>
+            <div class="summary-box" id="genderResult" style="border-left: 4px solid var(--warning-orange);">
+                Bonyeza kitufe kupata mbinu za kibayolojia za upatikanaji wa jinsia husika.
+            </div>
+        </div>
+
+        <div class="quiz-container" id="chemsha-bongo">
+            <h2>5. Sehemu ya Chemsha Bongo</h2>
+            <p>Pima uelewa wa mwanafunzi hapa ili kuhakikisha hajasahau somo.</p>
+            <div style="margin-top: 15px;">
+                <p><strong>Swali:</strong> Ni homoni gani inayohusika moja kwa moja na kusababisha yai kuachiliwa (Ovulation)?</p>
+                <div class="quiz-option" onclick="checkAnswer(false, this)">A) FSH (Follicle Stimulating Hormone)</div>
+                <div class="quiz-option" onclick="checkAnswer(true, this)">B) LH (Luteinizing Hormone)</div>
+                <div class="quiz-option" onclick="checkAnswer(false, this)">C) Progesterone</div>
+            </div>
+            <div id="quizFeedback"></div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Teachers' Corner. Haki zote zimehifadhiwa. Imetengenezwa kwa weledi wa hali ya juu kwa ajili ya Walimu wa Biolojia na Wanafunzi Tanzania.</p>
+    </footer>
+
+    <script>
+        // Default Settings
+        document.getElementById('startDate').valueAsDate = new Date();
+        calculateCycle();
+
+        // Hamburger Menu Toggle
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        // Light/Dark Theme Toggle
+        function toggleTheme() {
+            const body = document.documentElement;
+            if (body.getAttribute('data-theme') === 'dark') {
+                body.removeAttribute('data-theme');
+            } else {
+                body.setAttribute('data-theme', 'dark');
+            }
+        }
+
+        // Cycle Calculation Logic
+        function calculateCycle() {
+            const cycleLength = parseInt(document.getElementById('cycleLength').value);
+            const periodLength = parseInt(document.getElementById('periodLength').value);
+            const grid = document.getElementById('calendarGrid');
+            grid.innerHTML = '';
+
+            const ovulationDay = cycleLength - 14;
+            const fertileStart = ovulationDay - 5;
+            const fertileEnd = ovulationDay + 1;
+
+            for (let i = 1; i <= cycleLength; i++) {
+                const day = document.createElement('div');
+                day.classList.add('calendar-day');
+                let lbl = "Salama";
+
+                if (i <= periodLength) { day.classList.add('day-menstruation'); lbl = "Hedhi"; }
+                else if (i === ovulationDay) { day.classList.add('day-ovulation'); lbl = "Yai!"; }
+                else if (i >= fertileStart && i <= fertileEnd) { day.classList.add('day-fertile'); lbl = "Hatari"; }
+                else { day.classList.add('day-safe'); }
+
+                day.innerHTML = `<div>${i}</div><div class="day-label">${lbl}</div>`;
+                grid.appendChild(day);
+            }
+
+            document.getElementById('summaryBox').innerHTML = `
+                <strong>Taarifa:</strong> Upevushaji ni siku ya <strong>${ovulationDay}</strong>. 
+                Siku za hatari ya mimba ni siku ya <strong>${fertileStart} hadi ${fertileEnd}</strong>.
+            `;
+        }
+
+        // Gender Strategy Logic (Biological Shettles Method)
+        function predictGenderStrategy() {
+            const gender = document.getElementById('desiredGender').value;
+            const cycleLength = parseInt(document.getElementById('cycleLength').value);
+            const ovulationDay = cycleLength - 14;
+
+            let maelezo = "";
+            if (gender === "kiume") {
+                maelezo = `
+                    <strong>Mbinu ya Kisayansi (Mtoto wa Kiume - XY):</strong><br>
+                    • Mbegu Y inaenda kasi lakini inakufa haraka sana. Ili upate mtoto wa kiume, tendo linatakiwa kufanyika <strong>Siku ya Ovulation yenyewe (Siku ya ${ovulationDay})</strong> au saa chache baada ya hapo.<br>
+                    • Epuka kufanya tendo siku 3-4 kabla ya ovulation kwani mbegu X zitakuwa zinasubiri na mbegu Y zitakuwa zimekufa.
+                `;
+            } else {
+                maelezo = `
+                    <strong>Mbinu ya Kisayansi (Mtoto wa Kike - XX):</strong><br>
+                    • Mbegu X inaishi muda mrefu (Siku 3 hadi 5) na ina vumilia asidi. Ili kupata mtoto wa kike, tendo lifanyike <strong>Siku 2 hadi 3 kabla ya siku ya Ovulation (Siku ya ${ovulationDay - 3} hadi ${ovulationDay - 2})</strong>.<br>
+                    • Baada ya hapo msimame kufanya tendo, ili siku ya yai kuingia yakute mbegu Y zote zimeshakufa na zilizobaki hai imara ni mbegu X pekee.
+                `;
+            }
+            document.getElementById('genderResult').innerHTML = maelezo;
+        }
+
+        // Academic Tab Switcher
+        function switchTab(e, tabId) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            e.target.classList.add('active');
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        // Quiz Evaluation
+        function checkAnswer(isCorrect, element) {
+            const feedback = document.getElementById('quizFeedback');
+            document.querySelectorAll('.quiz-option').forEach(o => o.style.background = 'var(--bg-body)');
+            
+            if (isCorrect) {
+                element.style.background = '#2ecc71';
+                feedback.innerHTML = "<span style='color:#2ecc71'>Hongera! Jibu ni Sahihi. LH husababisha ovulation.</span>";
+            } else {
+                element.style.background = '#ff6b81';
+                feedback.innerHTML = "<span style='color:#ff6b81'>Jaribu tena! Kumbuka kuangalia muhtasari wa Awamu ya 3 juu.</span>";
+            }
+        }
+    </script>
+</body>
+</html>

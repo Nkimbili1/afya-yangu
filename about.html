@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Kuhusu Mtengenezaji | Afya Yangu</title>
+
+  <!-- GOOGLE FONT -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- FONT AWESOME -->
+  <link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    :root{
+      --primary:#2563eb;
+      --secondary:#9333ea;
+      --bg:#f8fbff;
+      --card:#ffffff;
+      --text:#1e293b;
+      --shadow:0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    body.dark{
+      --bg:#0f172a;
+      --card:#1e293b;
+      --text:#f8fafc;
+      --shadow:0 10px 25px rgba(255,255,255,0.05);
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      transition:0.3s;
+      overflow-x:hidden;
+    }
+
+    a{
+      text-decoration:none;
+    }
+
+    ul{
+      list-style:none;
+    }
+
+    /* HEADER */
+
+    header{
+      width:100%;
+      position:sticky;
+      top:0;
+      z-index:1000;
+      background:var(--bg);
+      box-shadow:0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .navbar{
+      width:90%;
+      margin:auto;
+      height:80px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .logo i{
+      font-size:2rem;
+      color:var(--primary);
+    }
+
+    .logo h2{
+      color:var(--primary);
+    }
+
+    .nav-links{
+      display:flex;
+      gap:30px;
+    }
+
+    .nav-links a{
+      color:var(--text);
+      font-weight:500;
+      transition:0.3s;
+    }
+
+    .nav-links a:hover{
+      color:var(--primary);
+    }
+
+    .nav-right{
+      display:flex;
+      align-items:center;
+      gap:20px;
+    }
+
+    .dark-btn{
+      width:45px;
+      height:45px;
+      border:none;
+      border-radius:50%;
+      background:var(--card);
+      color:var(--text);
+      cursor:pointer;
+      box-shadow:var(--shadow);
+      font-size:1rem;
+    }
+
+    .hamburger{
+      display:none;
+      font-size:1.8rem;
+      cursor:pointer;
+    }
+
+    /* HERO */
+
+    .hero{
+      width:90%;
+      margin:auto;
+      min-height:100vh;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      align-items:center;
+      gap:60px;
+    }
+
+    .hero-text h1{
+      font-size:3.8rem;
+      line-height:1.2;
+      margin-bottom:25px;
+    }
+
+    .hero-text span{
+      color:var(--primary);
+    }
+
+    .hero-text p{
+      line-height:2;
+      margin-bottom:20px;
+      color:#64748b;
+      font-size:1.05rem;
+    }
+
+    /* ILLUSTRATION */
+
+    .developer-box{
+      position:relative;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height:650px;
+    }
+
+    .circle{
+      position:absolute;
+      border-radius:50%;
+      background:linear-gradient(135deg,var(--primary),var(--secondary));
+      opacity:0.12;
+      animation:pulse 5s infinite;
+    }
+
+    .circle1{
+      width:450px;
+      height:450px;
+    }
+
+    .circle2{
+      width:300px;
+      height:300px;
+      animation-delay:1s;
+    }
+
+    .circle3{
+      width:180px;
+      height:180px;
+      animation-delay:2s;
+    }
+
+    @keyframes pulse{
+      0%{
+        transform:scale(1);
+      }
+      50%{
+        transform:scale(1.08);
+      }
+      100%{
+        transform:scale(1);
+      }
+    }
+
+    /* DEVELOPER */
+
+    .developer{
+      position:relative;
+      z-index:2;
+      animation:float 4s ease-in-out infinite;
+    }
+
+    @keyframes float{
+      0%{
+        transform:translateY(0);
+      }
+      50%{
+        transform:translateY(-15px);
+      }
+      100%{
+        transform:translateY(0);
+      }
+    }
+
+    .head{
+      width:120px;
+      height:120px;
+      border-radius:50%;
+      background:#fde68a;
+      margin:auto;
+      position:relative;
+    }
+
+    .head::before{
+      content:"";
+      position:absolute;
+      width:100%;
+      height:45px;
+      background:#111827;
+      top:0;
+      left:0;
+      border-radius:60px 60px 20px 20px;
+    }
+
+    .body{
+      width:220px;
+      height:260px;
+      background:linear-gradient(to bottom,var(--primary),var(--secondary));
+      border-radius:100px;
+      margin:10px auto;
+      position:relative;
+    }
+
+    .laptop{
+      width:180px;
+      height:110px;
+      background:#111827;
+      border-radius:15px;
+      position:absolute;
+      left:50%;
+      top:90px;
+      transform:translateX(-50%);
+    }
+
+    .screen{
+      width:150px;
+      height:80px;
+      background:#38bdf8;
+      border-radius:10px;
+      margin:15px auto;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      color:white;
+      font-weight:bold;
+    }
+
+    .legs{
+      display:flex;
+      justify-content:center;
+      gap:40px;
+    }
+
+    .leg{
+      width:50px;
+      height:170px;
+      background:var(--secondary);
+      border-radius:30px;
+    }
+
+    /* SECTION */
+
+    section{
+      width:90%;
+      margin:100px auto;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:60px;
+    }
+
+    .section-title h2{
+      font-size:2.8rem;
+      margin-bottom:15px;
+    }
+
+    .section-title p{
+      max-width:900px;
+      margin:auto;
+      line-height:1.9;
+      color:#64748b;
+    }
+
+    /* CARDS */
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:30px;
+    }
+
+    .card{
+      background:var(--card);
+      padding:35px;
+      border-radius:30px;
+      box-shadow:var(--shadow);
+      transition:0.3s;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+    }
+
+    .card::before{
+      content:"";
+      position:absolute;
+      top:0;
+      left:0;
+      width:100%;
+      height:6px;
+      background:linear-gradient(to right,var(--primary),var(--secondary));
+    }
+
+    .icon{
+      width:90px;
+      height:90px;
+      border-radius:25px;
+      background:linear-gradient(135deg,var(--primary),var(--secondary));
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      margin-bottom:25px;
+    }
+
+    .icon i{
+      color:white;
+      font-size:2.5rem;
+    }
+
+    .card h3{
+      margin-bottom:15px;
+    }
+
+    .card p{
+      line-height:1.9;
+      color:#64748b;
+    }
+
+    /* STORY */
+
+    .story{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:40px;
+      align-items:center;
+    }
+
+    .story-card{
+      background:var(--card);
+      padding:45px;
+      border-radius:35px;
+      box-shadow:var(--shadow);
+    }
+
+    .story-card h3{
+      color:var(--primary);
+      margin-bottom:20px;
+      font-size:2rem;
+    }
+
+    .story-card p{
+      line-height:2;
+      color:#64748b;
+      margin-bottom:20px;
+    }
+
+    /* BOOK */
+
+    .book-box{
+      position:relative;
+      height:500px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+    }
+
+    .book{
+      width:250px;
+      height:320px;
+      background:linear-gradient(to bottom,var(--primary),var(--secondary));
+      border-radius:15px;
+      position:relative;
+      box-shadow:var(--shadow);
+      animation:rotateBook 5s infinite ease-in-out;
+    }
+
+    @keyframes rotateBook{
+      0%{
+        transform:rotate(-3deg);
+      }
+      50%{
+        transform:rotate(3deg);
+      }
+      100%{
+        transform:rotate(-3deg);
+      }
+    }
+
+    .book::before{
+      content:"PHYSICS + IT";
+      position:absolute;
+      top:50%;
+      left:50%;
+      transform:translate(-50%,-50%);
+      color:white;
+      font-size:1.5rem;
+      font-weight:bold;
+    }
+
+    /* WHATSAPP */
+
+    .contact{
+      background:linear-gradient(135deg,var(--primary),var(--secondary));
+      padding:70px 40px;
+      border-radius:40px;
+      text-align:center;
+      color:white;
+    }
+
+    .contact h2{
+      font-size:2.5rem;
+      margin-bottom:20px;
+    }
+
+    .contact p{
+      max-width:900px;
+      margin:auto;
+      line-height:2;
+      margin-bottom:35px;
+    }
+
+    .whatsapp-box{
+      background:rgba(255,255,255,0.15);
+      padding:30px;
+      border-radius:25px;
+      max-width:600px;
+      margin:auto;
+      backdrop-filter:blur(5px);
+    }
+
+    .whatsapp-box i{
+      font-size:4rem;
+      margin-bottom:20px;
+    }
+
+    .whatsapp-box h3{
+      margin-bottom:15px;
+      font-size:2rem;
+    }
+
+    .number{
+      display:inline-block;
+      margin-top:20px;
+      padding:15px 30px;
+      border-radius:50px;
+      background:white;
+      color:var(--primary);
+      font-weight:bold;
+      font-size:1.1rem;
+    }
+
+    /* FOOTER */
+
+    footer{
+      margin-top:100px;
+      background:var(--card);
+      padding:30px 10%;
+    }
+
+    .footer-content{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:20px;
+    }
+
+    .socials{
+      display:flex;
+      gap:15px;
+    }
+
+    .socials a{
+      width:45px;
+      height:45px;
+      border-radius:50%;
+      background:var(--primary);
+      color:white;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      transition:0.3s;
+    }
+
+    .socials a:hover{
+      transform:translateY(-5px);
+    }
+
+    /* MOBILE */
+
+    @media(max-width:950px){
+
+      .hero{
+        grid-template-columns:1fr;
+        text-align:center;
+      }
+
+      .hero-text h1{
+        font-size:2.6rem;
+      }
+
+      .section-title h2{
+        font-size:2rem;
+      }
+
+      .story{
+        grid-template-columns:1fr;
+      }
+
+      .nav-links{
+        position:absolute;
+        top:80px;
+        left:-100%;
+        width:100%;
+        background:var(--bg);
+        flex-direction:column;
+        text-align:center;
+        padding:30px 0;
+        transition:0.4s;
+      }
+
+      .nav-links.active{
+        left:0;
+      }
+
+      .hamburger{
+        display:block;
+      }
+
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+
+  <header>
+
+    <div class="navbar">
+
+      <div class="logo">
+
+        <i class="fa-solid fa-heart-pulse"></i>
+        <h2>Afya Yangu</h2>
+
+      </div>
+
+      <ul class="nav-links">
+
+        <li><a href="index.html">Nyumbani</a></li>
+        <li><a href="hedhi.html">Mzunguko wa Hedhi</a></li>
+        <li><a href="mwanamke.html">Mwanamke</a></li>
+        <li><a href="mwanaume.html">Mwanaume</a></li>
+        <li><a href="magonjwa.html">Magonjwa</a></li>
+        <li><a href="pad.html">Taulo ya Kike</a></li>
+        <li><a href="trucker.html">Trucker</a></li>
+        <li><a href="faida.html">Faida</a></li>
+        <li><a href="uzazi.html">Afya ya Uzazi</a></li>
+        <li><a href="games.html">Michezo</a></li>
+        <li><a href="FAQ.html">Maswali</a></li>
+        <li><a href="ai.html">Faith AI</a></li>
+        <li><a href="teachers.html">Walimu</a></li>
+        <li><a href="about.html">Mtengenezaji</a></li>
+
+      </ul>
+
+      <div class="nav-right">
+
+        <button class="dark-btn" id="darkMode">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+
+        <div class="hamburger" id="hamburger">
+          <i class="fa-solid fa-bars"></i>
+        </div>
+
+      </div>
+
+    </div>
+
+  </header>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="hero-text">
+
+      <h1>
+        Kutana na <span>MONDAY</span> Mtengenezaji wa Website Hii
+      </h1>
+
+      <p>
+        Application hii imetengenezwa na Monday, mwanafunzi wa Mwaka wa Tatu katika Chuo Kikuu cha Dar es Salaam (Kampasi ya MUCE), anayesimea Shahada ya Kwanza ya Elimu katika Sayansi (Bachelor of Education in Science), akibobea zaidi katika somo la Fizikia (Physics).
+      </p>
+
+      <p>
+        Mwangaza wake katika ulimwengu wa sayansi ulianza kushika kasi tangu masomo ya Ngazi ya Juu (Advance), ambapo alisoma mchepuo wa PCM (Physics, Chemistry, Mathematics). Msingi huo thabiti wa Fizikia na Hisabati ndio uliomjengea uwezo mkubwa wa kufikiri kwa kina na kutatua changamoto mbalimbali.
+      </p>
+
+      <p>
+        Ingawa masomo yake ya darasani yanalenga kuelewa kanuni za asili kupitia Fizikia, mapenzi yake makubwa yalielekea pia kwenye ulimwengu wa Sayansi ya Kompyuta na Teknolojia ya Habari (IT). Baada ya kujiunga na chuo, kwa kutumia juhudi binafsi, nidhamu na kiu ya kujifunza, alijitosa kikamilifu kwenye ulimwengu wa teknolojia.
+      </p>
+      <p>
+        Kupitia safari hiyo, amejaliwa uwezo mkubwa si tu wa kuelewa na kutengeneza mifumo ya kiteknolojia, bali pia uwezo wa kipekee wa kufundisha masomo ya kompyuta. Licha ya kwamba siyo fani yake rasmi darasani, Monday amekuwa nguzo na msaada mkubwa sana kwa wanafunzi wenzake hapa MUCE, akishirikiana nao maarifa na kuwasaidia kutatua changamoto mbalimbali za kiteknolojia. Application hii ni sehemu tu ya matunda ya jitihada zake hizo.
+      </p>
+
+      <p>
+        Kupitia mchanganyiko wa elimu ya sayansi,
+        ubunifu wa kisasa na teknolojia,
+        Monday ameweza kutengeneza Application inayorahisisha
+        ujifunzaji kwa njia ya illustrations,
+        visualizations na interactive learning.
+      </p>
+      <h1>
+        <span>SHUKRANI ZA DHATI</span>
+      </h1>
+      <P>"Nyuma ya kila hatua ya mafanikio ya kijana mbunifu, kuna mikono ya watu thabiti wanaomshika mkono."</P>
+      <P>
+        <ol>Kwa Wazazi: Shukrani za dhati kabisa ziwafikie wazazi wake wapendwa kwa malezi mema, upendo wa dhati, na usaidizi wao wa kila namna unaoendelea kumfanya azidi kusonga mbele kwa nidhamu na mafanikio.</ol>
+        <ol>Kwa Wanafunzi Wenzake (MUCE, DUCE, & Kampasi kuu): Anatoa shukrani za dhati kwa wanafunzi wenzake wote kwa sapoti kubwa wanayompa, wanayoendelea kumpa sasa, na watakayompa mbeleni. Ushirikiano wao ndio chachu inayompa nguvu ya kuendelea kuwa mbunifu kila siku.</ol>
+      </P>
+
+    </div>
+
+    <!-- ILLUSTRATION -->
+
+    <div class="developer-box">
+
+      <div class="circle circle1"></div>
+      <div class="circle circle2"></div>
+      <div class="circle circle3"></div>
+
+      <div class="developer">
+
+        <div class="head"></div>
+
+        <div class="body">
+
+          <div class="laptop">
+
+            <div class="screen">
+              MONDAY DEV
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="legs">
+
+          <div class="leg"></div>
+          <div class="leg"></div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- SKILLS -->
+
+  <section>
+
+    <div class="section-title">
+
+      <h2>Uwezo na Ubunifu wa Monday</h2>
+
+      <p>
+        Monday anaunganisha sayansi, elimu na teknolojia
+        ili kutengeneza mifumo yenye ubora wa hali ya juu.
+      </p>
+
+    </div>
+
+    <div class="grid">
+
+      <div class="card">
+
+        <div class="icon">
+          <i class="fa-solid fa-code"></i>
+        </div>
+
+        <h3>Website Development</h3>
+
+        <p>
+          Ana uwezo mkubwa wa kutengeneza websites
+          zinazovutia, responsive na zenye user experience nzuri sana.
+        </p>
+
+      </div>
+
+      <div class="card">
+
+        <div class="icon">
+          <i class="fa-solid fa-laptop-code"></i>
+        </div>
+
+        <h3>System Development</h3>
+
+        <p>
+          Anaweza kutengeneza mifumo mbalimbali ikiwemo
+          school systems, POS systems na management systems.
+        </p>
+
+      </div>
+
+      <div class="card">
+
+        <div class="icon">
+          <i class="fa-solid fa-brain"></i>
+        </div>
+
+        <h3>Ubunifu wa Kisasa</h3>
+
+        <p>
+          Monday hutumia ubunifu mkubwa katika kutengeneza
+          illustrations, animations na visualizations za kisasa.
+        </p>
+
+      </div>
+
+      <div class="card">
+
+        <div class="icon">
+          <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+
+        <h3>Mwalimu wa Sayansi</h3>
+
+        <p>
+          Kama mwanafunzi wa elimu ya physics,
+          ana uwezo wa kurahisisha concepts ngumu za kisayansi
+          kwa njia rahisi na ya kuvutia.
+        </p>
+
+      </div>
+
+      <div class="card">
+
+        <div class="icon">
+          <i class="fa-solid fa-mobile-screen-button"></i>
+        </div>
+
+        <h3>Responsive Design</h3>
+
+        <p>
+          Websites anazotengeneza zinafanya kazi vizuri
+          kwenye simu, tablet na computer.
+        </p>
+
+      </div>
+
+      <div class="card">
+
+        <div class="icon">
+          <i class="fa-solid fa-lightbulb"></i>
+        </div>
+
+        <h3>Creative Thinking</h3>
+
+        <p>
+          Ana uwezo mkubwa wa kufikiria na kutatua matatizo
+          kwa kutumia teknolojia na ubunifu wa kisasa.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- STORY -->
+
+  <section>
+
+    <div class="section-title">
+
+      <h2>Safari ya Monday katika Teknolojia</h2>
+
+      <p>
+        <b>Kutoka kwenye elimu ya sayansi hadi ulimwengu wa IT.</b>
+      </p>
+
+    </div>
+
+    <div class="story">
+
+      <div class="story-card">
+
+        <h3>Physics + IT = Ubunifu</h3>
+
+        <p>
+          Monday ameweza kuunganisha taaluma ya physics
+          pamoja na teknolojia ili kutengeneza miradi yenye manufaa makubwa kwa jamii.
+        </p>
+
+        <p>
+          Kupitia uwezo wake wa programming,
+          designing na problem solving,
+          ameweza kutengeneza websites na systems
+          zinazorahisisha maisha ya watu wengi.
+        </p>
+
+        <p>
+          Moja ya malengo yake ni kutumia teknolojia
+          kuleta mabadiliko katika elimu,
+          afya na maendeleo ya vijana.
+        </p>
+
+      </div>
+
+      <!-- BOOK -->
+
+      <div class="book-box">
+
+        <div class="book"></div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+
+  <section class="contact">
+
+    <h2>Wasiliana na Monday</h2>
+
+    <p>
+      Unaweza kuwasiliana na Monday kwa ushauri,
+      kutengeneza website, mfumo,
+      application au project yoyote ya IT.
+    </p>
+
+    <div class="whatsapp-box">
+
+      <i class="fab fa-whatsapp"></i>
+
+      <h3>WhatsApp</h3>
+
+      
+
+      <div class="number">
+        +255 613 931 703
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <div class="footer-content">
+
+      <p>
+        © 2026 Afya Yangu | Haki zote zimehifadhiwa. Imetengenezwa na Monday
+      </p>
+
+      <div class="socials">
+
+        <a href="#">
+          <i class="fab fa-facebook-f"></i>
+        </a>
+
+        <a href="#">
+          <i class="fab fa-instagram"></i>
+        </a>
+
+        <a href="#">
+          <i class="fab fa-youtube"></i>
+        </a>
+
+        <a href="#">
+          <i class="fab fa-tiktok"></i>
+        </a>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    // HAMBURGER MENU
+
+    const hamburger =
+    document.getElementById("hamburger");
+
+    const navLinks =
+    document.querySelector(".nav-links");
+
+    hamburger.addEventListener("click",()=>{
+
+      navLinks.classList.toggle("active");
+
+    });
+
+    // DARK MODE
+
+    const darkBtn =
+    document.getElementById("darkMode");
+
+    darkBtn.addEventListener("click",()=>{
+
+      document.body.classList.toggle("dark");
+
+      if(document.body.classList.contains("dark")){
+
+        localStorage.setItem("theme","dark");
+
+      }else{
+
+        localStorage.setItem("theme","light");
+
+      }
+
+    });
+
+    if(localStorage.getItem("theme")==="dark"){
+
+      document.body.classList.add("dark");
+
+    }
+
+  </script>
+
+</body>
+</html>

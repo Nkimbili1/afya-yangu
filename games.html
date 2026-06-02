@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SomaAfya Hub | Wizara ya Elimu na Afya</title>
+    <style>
+        :root {
+            --primary-blue: #0284c7;
+            --clinical-green: #059669;
+            --dark-slate: #0f172a;
+            --light-bg: #f8fafc;
+            --card-bg: #ffffff;
+            --alert-red: #e11d48;
+            --gold-star: #ea580c;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --radius: 16px;
+            --shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        [data-theme="dark"] {
+            --light-bg: #0b0f19;
+            --card-bg: #1e293b;
+            --text-dark: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Navigation Bar na Hamburger Menu */
+        nav {
+            background-color: var(--dark-slate);
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 4px solid var(--clinical-green);
+        }
+
+        .logo-area {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .logo-area span { color: var(--clinical-green); }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: 0.3s;
+        }
+
+        .nav-menu a:hover, .nav-menu a.active {
+            color: var(--clinical-green);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 30px;
+            height: 3px;
+            background-color: white;
+            border-radius: 2px;
+            transition: 0.3s;
+        }
+
+        /* Hero Section yenye Graphics za Kibaolojia */
+        header {
+            background: radial-gradient(circle at top right, rgba(5, 150, 105, 0.15), transparent), linear-gradient(135deg, #0f172a, #1e293b);
+            color: white;
+            padding: 90px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bio-graphic-dna {
+            position: absolute;
+            top: 10%;
+            left: 5%;
+            width: 80px;
+            opacity: 0.1;
+            animation: spin 20s linear infinite;
+        }
+
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        .gov-badge {
+            background: rgba(5, 150, 105, 0.2);
+            border: 2px solid var(--clinical-green);
+            color: #34d399;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 15px;
+            background: linear-gradient(to right, #ffffff, #93c5fd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            max-width: 750px;
+            margin: 0 auto;
+            color: #94a3b8;
+            font-size: 1.2rem;
+        }
+
+        /* Container kuu */
+        .main-container {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        /* Kadi za Michezo */
+        .game-card {
+            background-color: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 40px;
+            margin-bottom: 55px;
+            box-shadow: var(--shadow);
+            border-top: 6px solid var(--primary-blue);
+            position: relative;
+        }
+
+        .game-card.myth-theme { border-top-color: var(--alert-red); }
+        .game-card.hard-theme { border-top-color: var(--gold-star); }
+
+        .game-tag {
+            position: absolute;
+            top: -15px;
+            right: 30px;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: white;
+            text-transform: uppercase;
+        }
+
+        .tag-myth { background-color: var(--alert-red); }
+        .tag-hard { background-color: var(--gold-star); }
+
+        .game-intro {
+            margin-bottom: 30px;
+        }
+
+        .game-intro h2 {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+        }
+
+        /* GAME 1: MYTH BREAKER INTERACTION */
+        .myth-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .statement-box {
+            background-color: var(--light-bg);
+            padding: 25px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            border: 2px dashed var(--text-muted);
+        }
+
+        .myth-choices {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .choice-btn {
+            padding: 18px;
+            border: 2px solid var(--text-muted);
+            background: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--text-dark);
+            text-align: left;
+            transition: 0.2s;
+        }
+
+        .choice-btn:hover {
+            background-color: var(--light-bg);
+            border-color: var(--primary-blue);
+        }
+
+        /* GAME 2: LIFE DECISIONS PATHWAY */
+        .decision-box {
+            background-color: var(--light-bg);
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .story-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        .decision-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        /* GAME 3: HORMONAL MASTERGRID */
+        .hormone-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .grid-node {
+            background-color: var(--light-bg);
+            border: 2px solid var(--text-muted);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .grid-node.selected {
+            border-color: var(--primary-blue);
+            background-color: rgba(2, 132, 199, 0.1);
+        }
+
+        /* Mfumo wa Feedback */
+        .feedback-alert {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: 700;
+            display: none;
+        }
+
+        .success-alert { background-color: rgba(5, 150, 105, 0.15); color: var(--clinical-green); }
+        .danger-alert { background-color: rgba(225, 29, 72, 0.15); color: var(--alert-red); }
+
+        /* Footer ya Kiserikali */
+        footer {
+            background-color: var(--dark-slate);
+            color: #94a3b8;
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 5px solid var(--primary-blue);
+            margin-top: 80px;
+        }
+
+        .footer-seal {
+            font-weight: 700;
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 74px;
+                left: 0;
+                width: 100%;
+                background-color: var(--dark-slate);
+                padding: 30px;
+                box-shadow: 0 10px 15px rgba(0,0,0,0.2);
+            }
+            .nav-menu.active { display: flex; }
+            .hamburger { display: flex; }
+            .myth-container, .decision-options, .hormone-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Mhuri wa Juu wa Kikazi na Menu -->
+    <nav>
+        <div class="logo-area"><span>Afya Yangu</span></div>
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="index.html">Nyumbani</a></li>
+        <li><a href="hedhi.html">Mzunguko wa Hedhi</a></li>
+        <li><a href="mwanamke.html">Mwanamke</a></li>
+        <li><a href="mwanaume.html">Mwanaume</a></li>
+        <li><a href="magonjwa.html">Magonjwa</a></li>
+        <li><a href="pad.html">Taulo ya Kike</a></li>
+        <li><a href="trucker.html">Trucker</a></li>
+        <li><a href="faida.html">Faida</a></li>
+        <li><a href="uzazi.html">Afya ya Uzazi</a></li>
+        <li><a href="games.html">Michezo</a></li>
+        <li><a href="FAQ.html">Maswali</a></li>
+        <li><a href="ai.html">Faith AI</a></li>
+        <li><a href="teachers.html">Walimu</a></li>
+        <li><a href="about.html">Mtengenezaji</a></li>
+        </ul>
+        <div class="hamburger" onclick="toggleMobileMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Picha ya Ukurasa / Kikao cha Juu -->
+    <header>
+        <!-- Alama ya DNA ya Kibaolojia iliyotengenezwa kwa CSS safi -->
+        <div class="bio-graphic-dna">🧬</div>
+        <div class="gov-badge">🛡️ MICHEZO</div>
+        <h1>Mifumo ya Michezo ya Biolojia na Ustawi</h1>
+        <p>Jenga uelewa thabiti wa kibaolojia, vunja dhana potofu kwenye jamii, na jifunze kufanya maamuzi sahihi na magumu ya ki-afya kupitia michezo shirikishi.</p>
+    </header>
+
+    <div class="main-container">
+
+        <!-- GAME 1: KUVUNJA MILA POTOFU (MYTH BREAKER) -->
+        <section class="game-card myth-theme" id="myth-game">
+            <div class="game-tag tag-myth">Mila na Desturi</div>
+            <div class="game-intro">
+                <h2>Mchezo wa 1: Mkombozi wa Jamii (Myth Breaker)</h2>
+                <p>Mila nyingi potofu zinaharibu afya za mabinti na wavulana. Chagua kama kauli iliyopo ni **Ukweli wa Kisayansi** au **Mila Potofu** ili kuokoa jamii yako.</p>
+            </div>
+
+            <div class="myth-container">
+                <div class="statement-box" id="mythStatement">Loading statement...</div>
+                <div class="myth-choices">
+                    <button class="choice-btn" onclick="verifyMythAnswer(false)">❌ Hii ni Mila Potofu / Dhana ya Uongo</button>
+                    <button class="choice-btn" onclick="verifyMythAnswer(true)">✅ Huu ni Ukweli wa Kibaolojia (Kisayansi)</button>
+                </div>
+            </div>
+            <div class="feedback-alert" id="mythFeedback"></div>
+        </section>
+
+
+        <!-- GAME 2: NJIA YA MAAMUZI YA BINTI/KIJANA (HARD LEVEL 1) -->
+        <section class="game-card hard-theme" id="decision-game">
+            <div class="game-tag tag-hard">Ngazi Ngumu - Maamuzi</div>
+            <div class="game-intro">
+                <h2>Mchezo wa 2: Njia Salama ya Maisha (Life Pathway Simulator)</h2>
+                <p>Mchezo huu mgumu unakuweka kwenye mazingira halisi ya maisha ambapo kila uamuzi unaofanya una athari za kibaolojia na kisaikolojia kwa mustakabali wako.</p>
+            </div>
+
+            <div class="decision-box">
+                <div class="story-text" id="storyParagraph">Loading scenario...</div>
+                <div class="decision-options" id="decisionOptionsContainer">
+                    <!-- Dynamic Buttons -->
+                </div>
+            </div>
+            <div class="feedback-alert" id="decisionFeedback"></div>
+        </section>
+
+
+        <!-- GAME 3: ADVANCED HORMONAL MASTERGRID (HARD LEVEL 2) -->
+        <section class="game-card" id="hormone-game">
+            <div class="game-tag" style="background-color: var(--primary-blue);">Advanced Biology</div>
+            <div class="game-intro">
+                <h2>Mchezo wa 3: Mtandao wa Homoni (Hormonal Feedback Loop)</h2>
+                <p>Mchezo wa kiwango cha juu (A-Level/O-Level). Unganisha viungo vya uzazi au tezi (*Glands*) na Homoni inayozalishwa hapo ili kukamilisha mfumo wa mwili.</p>
+            </div>
+
+            <div class="hormone-grid" id="hormoneGridBox">
+                <!-- Grid items generated smoothly -->
+            </div>
+            <div class="feedback-alert" id="hormoneFeedback" style="margin-top: 20px;"></div>
+        </section>
+
+    </div>
+
+    <!-- Ilani ya Hakimiliki na Uthibitisho -->
+    <footer>
+        <div class="footer-seal">KUMBUKA AFYA NI MTAJI WA KWANZA, By Monday</div>
+        <p>&copy; 2026 Afya Yangu. Miradi ya Kidijitali ya Ukuzaji wa Elimu ya Afya ya Uzazi Shuleni. Haki zote zimehifadhiwa.</p>
+        <p style="font-size: 0.8rem; color: #64748b; margin-top: 10px;">Imetengenezwa kwa kufuata miongozo ya kisayansi.</p>
+    </footer>
+
+    <script>
+        // Hamburger Menu Controller
+        function toggleMobileMenu() {
+            document.getElementById('navMenu').classList.toggle('active');
+        }
+
+        // --- DATA NA LOGIC YA MCHEZO WA 1: MYTH BREAKER ---
+        const mythData = [
+            { text: "Ukeketaji wa wanawake unaongeza maadili na usafi kwa mtoto wa kike.", isTrue: false, explanation: "Sio kweli! Ukeketaji unaharibu viungo vya uzazi, unasababisha maumivu makali, na unaweza kusababisha vifo au matatizo makubwa wakati wa kujifungua." },
+            { text: "Mwanamke anapokuwa kwenye siku zake za hedhi ni mchafu na hapaswi kugusa chakula au mimea.", isTrue: false, explanation: "Hii ni mila potofu! Hedhi ni mchakato wa kawaida kabisa wa kibaolojia unaoashiria afya njema ya uzazi na sio uchafu." },
+            { text: "Homoni ya Progesterone inasaidia kutunza na kulinda kuta za mji wa mimba (Endometrium).", isTrue: true, explanation: "Sahihi kabisa! Haya ni maarifa ya kweli ya kibiolojia; Progesterone unenepeha kuta hizo ili kulinda mimba." }
+        ];
+        let currentMythIndex = 0;
+
+        function loadMyth() {
+            document.getElementById('mythStatement').innerText = mythData[currentMythIndex].text;
+            document.getElementById('mythFeedback').style.display = 'none';
+        }
+
+        function verifyMythAnswer(userAnswer) {
+            const currentObj = mythData[currentMythIndex];
+            const feedbackBox = document.getElementById('mythFeedback');
+            feedbackBox.style.display = 'block';
+            
+            if (userAnswer === currentObj.isTrue) {
+                feedbackBox.className = "feedback-alert success-alert";
+                feedbackBox.innerHTML = "🎉 Hongera! Umetambua kwa usahihi. <br><small>" + currentObj.explanation + "</small>";
+                setTimeout(() => {
+                    currentMythIndex = (currentMythIndex + 1) % mythData.length;
+                    loadMyth();
+                }, 4000);
+            } else {
+                feedbackBox.className = "feedback-alert danger-alert";
+                feedbackBox.innerHTML = "❌ Umekosea! Jamii inahitaji uelimishe zaidi. <br><small>" + currentObj.explanation + "</small>";
+            }
+        }
+
+        // --- DATA NA LOGIC YA MCHEZO WA 2: LIFE PATHWAY (HARD 1) ---
+        const storyScenarios = {
+            start: {
+                text: "Rafiki yako wa karibu shuleni anakwambia anaumwa tumbo la chini sana na anaona damu (hedhi yake ya kwanza) na hana pedi, na anaona aibu kwenda kwa mwalimu. Unafanya nini?",
+                options: [
+                    { text: "Unamwambia ajifiche chooni asionekane na mtu mpaka jioni.", next: "badChoice" },
+                    { text: "Unampeleka kwa siri kwa Mwalimu wa Afya/Malezi kupata msaada na pedi.", next: "goodChoice" }
+                ]
+            },
+            badChoice: {
+                text: "Matokeo: Rafiki yako anapata maambukizi (Infection) kwa kutumia vitambaa vichafu chooni na anakosa masomo. Mchezo umeisha. Jaribu tena kufanya maamuzi ya kiafya!",
+                options: [{ text: "Anza upya mchezo", next: "start" }]
+            },
+            goodChoice: {
+                text: "Matokeo Mema! Mwalimu anamsaidia, anampa elimu na pedi safi. Rafiki yako anarudi darasani kwa amani na anafaulu vizuri mtihani wa NECTA! Umeshinda!",
+                options: [{ text: "Cheza tena", next: "start" }]
+            }
+        };
+
+        function loadStory(node) {
+            const currentStory = storyScenarios[node];
+            document.getElementById('storyParagraph').innerText = currentStory.text;
+            const container = document.getElementById('decisionOptionsContainer');
+            container.innerHTML = '';
+            
+            currentStory.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = "choice-btn";
+                btn.innerText = opt.text;
+                btn.onclick = () => loadStory(opt.next);
+                container.appendChild(btn);
+            });
+        }
+
+        // --- DATA NA LOGIC YA MCHEZO WA 3: TEZI NA HOMONI (HARD 2) ---
+        const biologicalPairs = [
+            { item: "Ovary (Ovari)", match: "Estrogen", id: 1 },
+            { item: "Pituitary Gland", match: "FSH & LH", id: 2 },
+            { item: "Testes (Mifuko ya Kiume)", match: "Testosterone", id: 3 }
+        ];
+        let selectedNodes = [];
+
+        function loadHormoneGrid() {
+            const box = document.getElementById('hormoneGridBox');
+            box.innerHTML = '';
+            
+            // Tengeneza list iliyochanganyika ya Viungo na Homoni zao
+            let items = [];
+            biologicalPairs.forEach(p => {
+                items.push({ text: p.item, type: 'gland', matchId: p.id });
+                items.push({ text: p.match, type: 'hormone', matchId: p.id });
+            });
+            items.sort(() => 0.5 - Math.random());
+
+            items.forEach(it => {
+                const node = document.createElement('div');
+                node.className = "grid-node";
+                node.innerText = it.text;
+                node.onclick = () => selectHormoneNode(node, it);
+                box.appendChild(node);
+            });
+        }
+
+        function selectHormoneNode(element, data) {
+            if (element.classList.contains('selected') || selectedNodes.length >= 2) return;
+            
+            element.classList.add('selected');
+            selectedNodes.push({ element, data });
+
+            if (selectedNodes.length === 2) {
+                const f = selectedNodes[0];
+                const s = selectedNodes[1];
+                const feedback = document.getElementById('hormoneFeedback');
+                feedback.style.display = "block";
+
+                // Angalia kama vinalingana na havina aina moja (viungo viwili au homoni mbili)
+                if (f.data.matchId === s.data.matchId && f.data.type !== s.data.type) {
+                    f.element.style.backgroundColor = "var(--clinical-green)";
+                    f.element.style.color = "white";
+                    s.element.style.backgroundColor = "var(--clinical-green)";
+                    s.element.style.color = "white";
+                    feedback.className = "feedback-alert success-alert";
+                    feedback.innerText = "Sahihi! Huu ni muunganiko sahihi wa kibaolojia.";
+                    selectedNodes = [];
+                } else {
+                    setTimeout(() => {
+                        f.element.classList.remove('selected');
+                        s.element.classList.remove('selected');
+                        feedback.className = "feedback-alert danger-alert";
+                        feedback.innerText = "Jaribu tena! Muunganiko huo wa homoni sio sahihi kiungo chake.";
+                        selectedNodes = [];
+                    }, 1000);
+                }
+            }
+        }
+
+        // Run functions wakati ukurasa unafunguka
+        window.onload = () => {
+            loadMyth();
+            loadStory('start');
+            loadHormoneGrid();
+        };
+    </script>
+</body>
+</html>

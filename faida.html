@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Faida za Kujifunza Mfumo wa Uzazi | Afya Yangu</title>
+
+  <!-- GOOGLE FONT -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- FONT AWESOME -->
+  <link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    :root{
+      --primary:#ec4899;
+      --secondary:#8b5cf6;
+      --bg:#fff7fb;
+      --card:#ffffff;
+      --text:#1f2937;
+      --shadow:0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    body.dark{
+      --bg:#0f172a;
+      --card:#1e293b;
+      --text:#f8fafc;
+      --shadow:0 10px 25px rgba(255,255,255,0.04);
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      overflow-x:hidden;
+      transition:0.3s;
+    }
+
+    a{
+      text-decoration:none;
+    }
+
+    ul{
+      list-style:none;
+    }
+
+    /* HEADER */
+
+    header{
+      width:100%;
+      position:sticky;
+      top:0;
+      z-index:1000;
+      background:var(--bg);
+      box-shadow:0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .navbar{
+      width:90%;
+      margin:auto;
+      height:80px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .logo i{
+      font-size:2rem;
+      color:var(--primary);
+    }
+
+    .logo h2{
+      color:var(--primary);
+    }
+
+    .nav-links{
+      display:flex;
+      gap:30px;
+    }
+
+    .nav-links a{
+      color:var(--text);
+      font-weight:500;
+      transition:0.3s;
+    }
+
+    .nav-links a:hover{
+      color:var(--primary);
+    }
+
+    .nav-right{
+      display:flex;
+      align-items:center;
+      gap:20px;
+    }
+
+    .dark-btn{
+      width:45px;
+      height:45px;
+      border:none;
+      border-radius:50%;
+      background:var(--card);
+      color:var(--text);
+      cursor:pointer;
+      box-shadow:var(--shadow);
+      font-size:1rem;
+    }
+
+    .hamburger{
+      display:none;
+      font-size:1.8rem;
+      cursor:pointer;
+    }
+
+    /* HERO */
+
+    .hero{
+      width:90%;
+      margin:auto;
+      min-height:100vh;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:60px;
+      align-items:center;
+    }
+
+    .hero-text h1{
+      font-size:3.5rem;
+      line-height:1.2;
+      margin-bottom:25px;
+    }
+
+    .hero-text span{
+      color:var(--primary);
+    }
+
+    .hero-text p{
+      line-height:2;
+      margin-bottom:20px;
+      color:#64748b;
+      font-size:1.05rem;
+    }
+
+    /* HERO ILLUSTRATION */
+
+    .hero-illustration{
+      position:relative;
+      height:600px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+    }
+
+    .circle{
+      position:absolute;
+      border-radius:50%;
+      background:linear-gradient(135deg,var(--primary),var(--secondary));
+      opacity:0.12;
+      animation:pulse 5s infinite;
+    }
+
+    .circle1{
+      width:450px;
+      height:450px;
+    }
+
+    .circle2{
+      width:300px;
+      height:300px;
+      animation-delay:1s;
+    }
+
+    .circle3{
+      width:180px;
+      height:180px;
+      animation-delay:2s;
+    }
+
+    @keyframes pulse{
+      0%{
+        transform:scale(1);
+      }
+      50%{
+        transform:scale(1.08);
+      }
+      100%{
+        transform:scale(1);
+      }
+    }
+
+    /* HUMAN */
+
+    .human{
+      position:relative;
+      width:280px;
+      height:500px;
+      z-index:2;
+      animation:float 4s ease-in-out infinite;
+    }
+
+    @keyframes float{
+      0%{
+        transform:translateY(0);
+      }
+      50%{
+        transform:translateY(-15px);
+      }
+      100%{
+        transform:translateY(0);
+      }
+    }
+
+    .head{
+      width:100px;
+      height:100px;
+      border-radius:50%;
+      background:#fbcfe8;
+      margin:auto;
+    }
+
+    .body{
+      width:170px;
+      height:230px;
+      background:linear-gradient(to bottom,#f472b6,#db2777);
+      border-radius:90px;
+      margin:10px auto;
+      position:relative;
+    }
+
+    .heart{
+      position:absolute;
+      top:60px;
+      left:50%;
+      transform:translateX(-50%);
+      width:60px;
+      height:60px;
+      background:#fff;
+      border-radius:50%;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+    }
+
+    .heart i{
+      color:var(--primary);
+      font-size:2rem;
+    }
+
+    .arms{
+      position:absolute;
+      width:250px;
+      height:20px;
+      background:#f472b6;
+      top:170px;
+      left:50%;
+      transform:translateX(-50%);
+      border-radius:20px;
+    }
+
+    .legs{
+      display:flex;
+      justify-content:center;
+      gap:40px;
+    }
+
+    .leg{
+      width:45px;
+      height:150px;
+      background:#f472b6;
+      border-radius:30px;
+    }
+
+    /* SECTION */
+
+    section{
+      width:90%;
+      margin:100px auto;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:60px;
+    }
+
+    .section-title h2{
+      font-size:2.8rem;
+      margin-bottom:15px;
+    }
+
+    .section-title p{
+      max-width:900px;
+      margin:auto;
+      line-height:1.9;
+      color:#64748b;
+    }
+
+    /* BENEFITS */
+
+    .benefits-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:30px;
+    }
+
+    .benefit-card{
+      background:var(--card);
+      padding:35px;
+      border-radius:30px;
+      box-shadow:var(--shadow);
+      position:relative;
+      overflow:hidden;
+      transition:0.3s;
+    }
+
+    .benefit-card:hover{
+      transform:translateY(-10px);
+    }
+
+    .benefit-card::before{
+      content:"";
+      position:absolute;
+      top:0;
+      left:0;
+      width:100%;
+      height:6px;
+      background:linear-gradient(to right,var(--primary),var(--secondary));
+    }
+
+    .benefit-icon{
+      width:90px;
+      height:90px;
+      border-radius:25px;
+      background:linear-gradient(135deg,var(--primary),var(--secondary));
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      margin-bottom:25px;
+    }
+
+    .benefit-icon i{
+      color:white;
+      font-size:2.5rem;
+    }
+
+    .benefit-card h3{
+      margin-bottom:15px;
+    }
+
+    .benefit-card p{
+      line-height:1.9;
+      color:#64748b;
+    }
+
+    /* INFO SECTION */
+
+    .info{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:40px;
+      align-items:center;
+    }
+
+    .info-card{
+      background:var(--card);
+      padding:45px;
+      border-radius:35px;
+      box-shadow:var(--shadow);
+    }
+
+    .info-card h3{
+      font-size:2rem;
+      color:var(--primary);
+      margin-bottom:20px;
+    }
+
+    .info-card p{
+      line-height:2;
+      color:#64748b;
+      margin-bottom:20px;
+    }
+
+    /* BRAIN ILLUSTRATION */
+
+    .brain-box{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height:500px;
+      position:relative;
+    }
+
+    .brain{
+      width:260px;
+      height:220px;
+      background:linear-gradient(to bottom,#f9a8d4,#ec4899);
+      border-radius:50%;
+      position:relative;
+      animation:brain 4s infinite;
+    }
+
+    @keyframes brain{
+      0%{
+        transform:scale(1);
+      }
+      50%{
+        transform:scale(1.05);
+      }
+      100%{
+        transform:scale(1);
+      }
+    }
+
+    .brain::before,
+    .brain::after{
+      content:"";
+      position:absolute;
+      width:100px;
+      height:100px;
+      border-radius:50%;
+      background:#f472b6;
+    }
+
+    .brain::before{
+      top:20px;
+      left:30px;
+    }
+
+    .brain::after{
+      top:20px;
+      right:30px;
+    }
+
+    .light{
+      position:absolute;
+      top:-70px;
+      left:50%;
+      transform:translateX(-50%);
+      width:70px;
+      height:70px;
+      border-radius:50%;
+      background:yellow;
+      box-shadow:0 0 50px yellow;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+    }
+
+    .light i{
+      color:#f59e0b;
+      font-size:2rem;
+    }
+
+    /* STEPS */
+
+    .steps{
+      background:linear-gradient(135deg,var(--primary),var(--secondary));
+      padding:70px 40px;
+      border-radius:40px;
+      color:white;
+    }
+
+    .steps-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+      margin-top:50px;
+    }
+
+    .step{
+      background:rgba(255,255,255,0.15);
+      padding:30px;
+      border-radius:25px;
+      backdrop-filter:blur(5px);
+    }
+
+    .step-number{
+      width:55px;
+      height:55px;
+      border-radius:50%;
+      background:white;
+      color:var(--primary);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      font-weight:bold;
+      margin-bottom:20px;
+    }
+
+    .step h3{
+      margin-bottom:15px;
+    }
+
+    .step p{
+      line-height:1.8;
+    }
+
+    /* INTERACTIVE */
+
+    .interactive{
+      background:var(--card);
+      padding:60px;
+      border-radius:35px;
+      box-shadow:var(--shadow);
+      text-align:center;
+    }
+
+    .interactive-buttons{
+      display:flex;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:20px;
+      margin-top:40px;
+    }
+
+    .interactive-buttons button{
+      padding:15px 30px;
+      border:none;
+      border-radius:50px;
+      background:var(--primary);
+      color:white;
+      cursor:pointer;
+      font-size:1rem;
+      transition:0.3s;
+    }
+
+    .interactive-buttons button:hover{
+      transform:translateY(-5px);
+    }
+
+    .result{
+      margin-top:40px;
+      background:#fdf2f8;
+      padding:35px;
+      border-radius:25px;
+      line-height:1.9;
+      display:none;
+    }
+
+    body.dark .result{
+      background:#4a044e;
+    }
+
+    /* FOOTER */
+
+    footer{
+      margin-top:100px;
+      background:var(--card);
+      padding:30px 10%;
+    }
+
+    .footer-content{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:20px;
+    }
+
+    .socials{
+      display:flex;
+      gap:15px;
+    }
+
+    .socials a{
+      width:45px;
+      height:45px;
+      border-radius:50%;
+      background:var(--primary);
+      color:white;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      transition:0.3s;
+    }
+
+    .socials a:hover{
+      transform:translateY(-5px);
+    }
+
+    /* MOBILE */
+
+    @media(max-width:950px){
+
+      .hero{
+        grid-template-columns:1fr;
+        text-align:center;
+      }
+
+      .hero-text h1{
+        font-size:2.5rem;
+      }
+
+      .section-title h2{
+        font-size:2rem;
+      }
+
+      .info{
+        grid-template-columns:1fr;
+      }
+
+      .nav-links{
+        position:absolute;
+        top:80px;
+        left:-100%;
+        width:100%;
+        background:var(--bg);
+        flex-direction:column;
+        text-align:center;
+        padding:30px 0;
+        transition:0.4s;
+      }
+
+      .nav-links.active{
+        left:0;
+      }
+
+      .hamburger{
+        display:block;
+      }
+
+      .interactive{
+        padding:35px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+
+  <header>
+
+    <div class="navbar">
+
+      <div class="logo">
+
+        <i class="fa-solid fa-heart-pulse"></i>
+        <h2>Afya Yangu</h2>
+
+      </div>
+
+      <ul class="nav-links">
+
+        <li><a href="index.html">Nyumbani</a></li>
+        <li><a href="hedhi.html">Mzunguko wa Hedhi</a></li>
+        <li><a href="mwanamke.html">Mwanamke</a></li>
+        <li><a href="mwanaume.html">Mwanamke</a></li>
+        <li><a href="magonjwa.html">Magonjwa</a></li>
+        <li><a href="pad.html">Taulo ya Kike</a></li>
+        <li><a href="trucker.html">Trucker</a></li>
+        <li><a href="faida.html">Faida</a></li>
+        <li><a href="uzazi.html">Afya ya Uzazi</a></li>
+        <li><a href="games.html">Michezo</a></li>
+        <li><a href="FAQ.html">Maswali</a></li>
+        <li><a href="ai.html">Faith AI</a></li>
+        <li><a href="teachers.html">Walimu</a></li>
+        <li><a href="about.html">Mtengenezaji</a></li>
+
+      </ul>
+
+      <div class="nav-right">
+
+        <button class="dark-btn" id="darkMode">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+
+        <div class="hamburger" id="hamburger">
+          <i class="fa-solid fa-bars"></i>
+        </div>
+
+      </div>
+
+    </div>
+
+  </header>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="hero-text">
+
+      <h1>
+        Faida za <span>kujifunza mfumo wa uzazi</span>
+      </h1>
+
+      <p>
+        Elimu kuhusu mfumo wa uzazi ni muhimu sana kwa vijana,
+        wanafunzi, wazazi, walimu na jamii kwa ujumla.
+      </p>
+
+      <p>
+        Kujifunza kuhusu afya ya uzazi husaidia mtu kuelewa mwili wake,
+        kujikinga dhidi ya magonjwa ya ngono,
+        kupanga maisha yake vizuri na kufanya maamuzi sahihi kuhusu afya.
+      </p>
+
+      <p>
+        Ukurasa huu unaelezea kwa kina faida mbalimbali za kujifunza
+        mfumo wa uzazi pamoja na illustrations na maelezo ya kitabibu.
+      </p>
+
+    </div>
+
+    <!-- ILLUSTRATION -->
+
+    <div class="hero-illustration">
+
+      <div class="circle circle1"></div>
+      <div class="circle circle2"></div>
+      <div class="circle circle3"></div>
+
+      <div class="human">
+
+        <div class="head"></div>
+
+        <div class="body">
+
+          <div class="heart">
+            <i class="fa-solid fa-heart-pulse"></i>
+          </div>
+
+        </div>
+
+        <div class="arms"></div>
+
+        <div class="legs">
+
+          <div class="leg"></div>
+          <div class="leg"></div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- BENEFITS -->
+
+  <section>
+
+    <div class="section-title">
+
+      <h2>Faida Muhimu za Kujifunza Mfumo wa Uzazi</h2>
+
+      <p>
+        Kujifunza kuhusu mfumo wa uzazi kuna faida nyingi kiafya,
+        kielimu na kijamii.
+      </p>
+
+    </div>
+
+    <div class="benefits-grid">
+
+      <div class="benefit-card">
+
+        <div class="benefit-icon">
+          <i class="fa-solid fa-brain"></i>
+        </div>
+
+        <h3>Kuelewa Mwili Wako</h3>
+
+        <p>
+          Elimu ya mfumo wa uzazi humsaidia mtu kuelewa
+          jinsi mwili wake unavyofanya kazi na mabadiliko yanayotokea wakati wa balehe.
+        </p>
+
+      </div>
+
+      <div class="benefit-card">
+
+        <div class="benefit-icon">
+          <i class="fa-solid fa-shield-virus"></i>
+        </div>
+
+        <h3>Kujikinga na Magonjwa</h3>
+
+        <p>
+          Elimu hii husaidia watu kujua njia sahihi za kujikinga
+          dhidi ya magonjwa ya zinaa na maambukizi mengine.
+        </p>
+
+      </div>
+
+      <div class="benefit-card">
+
+        <div class="benefit-icon">
+          <i class="fa-solid fa-user-doctor"></i>
+        </div>
+
+        <h3>Kufanya Maamuzi Sahihi</h3>
+
+        <p>
+          Mtu mwenye elimu ya afya ya uzazi anaweza kufanya maamuzi bora
+          kuhusu maisha na afya yake.
+        </p>
+
+      </div>
+
+      <div class="benefit-card">
+
+        <div class="benefit-icon">
+          <i class="fa-solid fa-baby"></i>
+        </div>
+
+        <h3>Kuzuia Mimba zisizotarajiwa</h3>
+
+        <p>
+          Kujifunza mfumo wa uzazi husaidia kuelewa namna ya kuzuia mimba
+          zisizotarajiwa kwa njia salama.
+        </p>
+
+      </div>
+
+      <div class="benefit-card">
+
+        <div class="benefit-icon">
+          <i class="fa-solid fa-heart-circle-check"></i>
+        </div>
+
+        <h3>Kuongeza Kujiamini</h3>
+
+        <p>
+          Elimu sahihi humfanya kijana kuwa na uelewa mzuri wa mwili wake
+          na kujiamini zaidi.
+        </p>
+
+      </div>
+
+      <div class="benefit-card">
+
+        <div class="benefit-icon">
+          <i class="fa-solid fa-school"></i>
+        </div>
+
+        <h3>Kusaidia Elimu Mashuleni</h3>
+
+        <p>
+          Walimu wanaweza kutumia elimu hii kufundishia wanafunzi
+          kwa njia bora na ya kisasa.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- INFO -->
+
+  <section>
+
+    <div class="section-title">
+
+      <h2>Kwa Nini Elimu Hii ni Muhimu Sana?</h2>
+
+      <p>
+        Elimu ya afya ya uzazi ni sehemu muhimu ya maisha ya kila siku.
+      </p>
+
+    </div>
+
+    <div class="info">
+
+      <div class="info-card">
+
+        <h3>Afya Bora ya Mwili na Akili</h3>
+
+        <p>
+          Watu wenye elimu sahihi kuhusu mfumo wa uzazi
+          huwa na uwezo mkubwa wa kujitunza kiafya,
+          kutambua dalili za matatizo mapema
+          na kutafuta msaada wa kitabibu kwa wakati.
+        </p>
+
+        <p>
+          Elimu hii pia husaidia kupunguza hofu,
+          aibu na taarifa potofu kuhusu hedhi,
+          ujauzito, magonjwa ya ngono na mabadiliko ya balehe.
+        </p>
+
+      </div>
+
+      <!-- BRAIN -->
+
+      <div class="brain-box">
+
+        <div class="brain">
+
+          <div class="light">
+            <i class="fa-solid fa-lightbulb"></i>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- STEPS -->
+
+  <section class="steps">
+
+    <div class="section-title">
+
+      <h2>Namna Elimu ya Uzazi Inavyosaidia Jamii</h2>
+
+      <p>
+        Elimu ya afya ya uzazi ina mchango mkubwa katika maendeleo ya jamii.
+      </p>
+
+    </div>
+
+    <div class="steps-grid">
+
+      <div class="step">
+
+        <div class="step-number">1</div>
+
+        <h3>Kupunguza Maambukizi</h3>
+
+        <p>
+          Elimu sahihi husaidia watu kujikinga dhidi ya maambukizi ya magonjwa ya ngono.
+        </p>
+
+      </div>
+
+      <div class="step">
+
+        <div class="step-number">2</div>
+
+        <h3>Kupunguza Unyanyapaa</h3>
+
+        <p>
+          Watu hujifunza kuheshimu afya ya uzazi bila aibu au dharau.
+        </p>
+
+      </div>
+
+      <div class="step">
+
+        <div class="step-number">3</div>
+
+        <h3>Kukuza Elimu kwa Vijana</h3>
+
+        <p>
+          Vijana hupata maarifa sahihi yanayowasaidia kufanya maamuzi bora.
+        </p>
+
+      </div>
+
+      <div class="step">
+
+        <div class="step-number">4</div>
+
+        <h3>Kuboresha Afya ya Jamii</h3>
+
+        <p>
+          Jamii yenye elimu bora ya uzazi huwa na afya bora zaidi.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- INTERACTIVE -->
+
+  <section class="interactive">
+
+    <div class="section-title">
+
+      <h2>Interactive Learning</h2>
+
+      <p>
+        Bonyeza kitufe kupata elimu ya haraka kuhusu umuhimu wa kujifunza mfumo wa uzazi.
+      </p>
+
+    </div>
+
+    <div class="interactive-buttons">
+
+      <button onclick="showInfo('health')">
+        Afya
+      </button>
+
+      <button onclick="showInfo('education')">
+        Elimu
+      </button>
+
+      <button onclick="showInfo('protection')">
+        Kujikinga
+      </button>
+
+      <button onclick="showInfo('confidence')">
+        Kujiamini
+      </button>
+
+    </div>
+
+    <div class="result" id="resultBox"></div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <div class="footer-content">
+
+      <p>
+        © 2026 Afya Yangu | Haki zote zimehifadhiwa.
+      </p>
+
+      <div class="socials">
+
+        <a href="#">
+          <i class="fab fa-facebook-f"></i>
+        </a>
+
+        <a href="#">
+          <i class="fab fa-instagram"></i>
+        </a>
+
+        <a href="#">
+          <i class="fab fa-youtube"></i>
+        </a>
+
+        <a href="#">
+          <i class="fab fa-tiktok"></i>
+        </a>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    // HAMBURGER
+
+    const hamburger =
+    document.getElementById("hamburger");
+
+    const navLinks =
+    document.querySelector(".nav-links");
+
+    hamburger.addEventListener("click",()=>{
+
+      navLinks.classList.toggle("active");
+
+    });
+
+    // DARK MODE
+
+    const darkBtn =
+    document.getElementById("darkMode");
+
+    darkBtn.addEventListener("click",()=>{
+
+      document.body.classList.toggle("dark");
+
+      if(document.body.classList.contains("dark")){
+
+        localStorage.setItem("theme","dark");
+
+      }else{
+
+        localStorage.setItem("theme","light");
+
+      }
+
+    });
+
+    if(localStorage.getItem("theme")==="dark"){
+
+      document.body.classList.add("dark");
+
+    }
+
+    // INTERACTIVE
+
+    function showInfo(type){
+
+      const result =
+      document.getElementById("resultBox");
+
+      result.style.display = "block";
+
+      if(type === "health"){
+
+        result.innerHTML = `
+        <h3>Afya Bora</h3>
+        <p>
+        Elimu ya mfumo wa uzazi humsaidia mtu kutambua dalili za matatizo mapema
+        na kujitunza vizuri kiafya.
+        </p>
+        `;
+
+      }
+
+      else if(type === "education"){
+
+        result.innerHTML = `
+        <h3>Elimu</h3>
+        <p>
+        Elimu hii huwasaidia wanafunzi kuelewa mwili wa binadamu
+        na afya ya uzazi kwa usahihi.
+        </p>
+        `;
+
+      }
+
+      else if(type === "protection"){
+
+        result.innerHTML = `
+        <h3>Kujikinga</h3>
+        <p>
+        Kujifunza mfumo wa uzazi husaidia kujua namna ya kujikinga
+        dhidi ya magonjwa ya ngono na mimba zisizotarajiwa.
+        </p>
+        `;
+
+      }
+
+      else{
+
+        result.innerHTML = `
+        <h3>Kujiamini</h3>
+        <p>
+        Elimu sahihi kuhusu mwili huongeza kujiamini
+        na kupunguza aibu kuhusu afya ya uzazi.
+        </p>
+        `;
+
+      }
+
+    }
+
+  </script>
+
+</body>
+</html>

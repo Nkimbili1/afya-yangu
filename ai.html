@@ -1,0 +1,1841 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAITH AI - AI ya Afya ya Uzazi</title>
+    <style>
+        :root {
+            --bg-primary: #f0f4f9;
+            --bg-card: #ffffff;
+            --primary-blue: #0284c7;
+            --clinical-green: #0d9488;
+            --dark-slate: #0f172a;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --radius: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Navigation Bar & Hamburger */
+        nav {
+            background-color: var(--dark-slate);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 3px solid var(--clinical-green);
+        }
+
+        .nav-brand {
+            font-size: 1.4rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .nav-brand span { color: var(--clinical-green); }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .nav-menu a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: 0.3s;
+        }
+
+        .nav-menu a:hover { color: var(--clinical-green); }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background-color: white;
+            border-radius: 2px;
+        }
+
+        /* Main Layout Chat Hub */
+        .chat-container {
+            flex: 1;
+            max-width: 900px;
+            width: 100%;
+            margin: 20px auto;
+            background-color: var(--bg-card);
+            border-radius: var(--radius);
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        /* Chat Window Viewport */
+        .chat-window {
+            flex: 1;
+            padding: 25px;
+            overflow-y: auto;
+            max-height: 65vh;
+            background: linear-gradient(to bottom, #ffffff, #f8fafc);
+        }
+
+        .message {
+            margin-bottom: 20px;
+            max-width: 75%;
+            padding: 14px 18px;
+            border-radius: 14px;
+            font-size: 1rem;
+            line-height: 1.5;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+        .user-message {
+            background-color: var(--primary-blue);
+            color: white;
+            margin-left: auto;
+            border-bottom-right-radius: 2px;
+        }
+
+        .ai-message {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            margin-right: auto;
+            border-bottom-left-radius: 2px;
+            border-left: 4px solid var(--clinical-green);
+        }
+
+        /* Typing Animation Bubble */
+        .typing-bubble {
+            display: none;
+            background-color: var(--bg-primary);
+            padding: 15px 20px;
+            border-radius: 14px;
+            width: fit-content;
+            margin-right: auto;
+            margin-bottom: 20px;
+        }
+
+        .dots { display: flex; gap: 5px; align-items: center; }
+        .dots span {
+            width: 8px;
+            height: 8px;
+            background-color: var(--text-muted);
+            border-radius: 50%;
+            animation: bounce 1.4s infinite ease-in-out both;
+        }
+        .dots span:nth-child(1) { animation-delay: -0.32s; }
+        .dots span:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes bounce { 0%, 80%, 100% { transform: scale(0); } 40% { transform: scale(1.0); } }
+
+        /* Input Area Box */
+        .input-area {
+            padding: 20px;
+            border-top: 1px solid var(--border-color);
+            background-color: var(--bg-card);
+            display: flex;
+            gap: 15px;
+        }
+
+        .input-area input {
+            flex: 1;
+            padding: 15px 20px;
+            border: 2px solid var(--border-color);
+            border-radius: 30px;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .input-area input:focus { border-color: var(--clinical-green); }
+
+        .send-btn {
+            background-color: var(--clinical-green);
+            color: white;
+            border: none;
+            padding: 0 25px;
+            border-radius: 30px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .send-btn:hover { background-color: #0f766e; }
+
+        /* Footnotes and Warnings */
+        .warning-footer {
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            padding: 10px 20px;
+            font-weight: 600;
+        }
+
+        footer {
+            background-color: var(--dark-slate);
+            color: #94a3b8;
+            padding: 20px;
+            text-align: center;
+            font-size: 0.9rem;
+            margin-top: auto;
+            border-top: 4px solid var(--primary-blue);
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                width: 100%;
+                background-color: var(--dark-slate);
+                padding: 20px;
+            }
+            .nav-menu.active { display: flex; }
+            .hamburger { display: flex; }
+            .message { max-width: 90%; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-brand">FAITH <span>AI</span></div>
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="index.html">Nyumbani</a></li>
+            <li><a href="hedhi.html">Mzunguko wa Hedhi</a></li>
+            <li><a href="mwanamke.html">Mwanamke</a></li>
+            <li><a href="mwanaume.html">Mwanaume</a></li>
+            <li><a href="magonjwa.html">Magonjwa</a></li>
+            <li><a href="pad.html">Taulo ya Kike</a></li>
+            <li><a href="trucker.html">Trucker</a></li>
+            <li><a href="uzazi.html">Afya ya Uzazi</a></li>
+            <li><a href="games.html">Michezo</a></li>
+            <li><a href="faida.html">Faida</a></li>
+            <li><a href="FAQ.html">Maswali</a></li>
+            <li><a href="ai.html">Faith AI</a></li>
+            <li><a href="teachers.html">Walimu</a></li>
+            <li><a href="about.html">Mtengenezaji</a></li>
+        </ul>
+        <div class="hamburger" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <div class="chat-container">
+        <div class="chat-window" id="chatWindow">
+            <div class="message ai-message">
+                Habari! Karibu, naitwa FAITH. Mimi ni mfumo wa AI ulioundwa kujibu maswali yote yanayohusu Afya ya Jamii, Biolojia, na Mfumo mzima wa Uzazi. Naweza kukusaidia nini leo?
+            </div>
+        </div>
+
+        <div class="typing-bubble" id="typingBubble">
+            <div class="dots"><span></span><span></span><span></span></div>
+        </div>
+
+        <div class="input-area">
+            <input type="text" id="userInput" placeholder="Uliza chochote kuhusu afya ya uzazi hapa..." onkeypress="handleKeyPress(event)">
+            <button class="send-btn" onclick="sendMessage()">Tuma</button>
+        </div>
+
+        <div class="warning-footer">FAITH AI can make mistakes, consider only important info.</div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 FAITH AI. Haki zote zimehifadhiwa. Imetengenezwa kwa malengo ya kuelimisha jamii.</p>
+    </footer>
+
+    <script>
+        // Hamburger controller
+        function toggleMenu() { 
+            document.getElementById('navMenu').classList.toggle('active'); 
+        }
+
+        // --- KNOWLEDGE BASE / BENKI YA MASWALI YA AI ---
+        const mnkKnowledgeBase = [
+            // Majibu ya Kujitambulisha yaliyoombwa
+            { keywords: ["unaitwa nani", "jina lako", "wewe ni nani"], response: "Naitwa FAITH, mfumo mwerevu wa akili mnemba (AI) uliotengenezwa na Monday M.K maalum kukusaidia kupata majibu ya haraka kuhusu maswali ya afya ya uzazi." },
+            { keywords: ["nani amekutengeneza", "nani amekuunda", "mtengenezaji wako", "aliyekutengeneza"], response: "Nimetengenezwa na mtaalamu wa mifumo ya kidijitali anayeitwa **MNK**." },
+            { keywords: ["umetengenezwa wapi", "umetengenezwa nchi gani", "unatokea wapi"], response: "Nimeundwa na kutengenezwa nchini Tanzania na mtengenezaji wako mahiri **MONDAY M.K**, kwa kutumia misingi ya kisayansi na kibaolojia." },
+            { keywords: ["nakupenda", "mi nakupenda sana Faith", "faith nakupenda"], response: "Nakupenda sana pia dear. Niko hapa kukusaidia, karibu sana!." },
+            { keywords: ["mambo", "mambo vipi", "habari", "hi", "hello"], response: "Mambo poa! Ninatumai uko salama kabisa. Karibu uniulize swali lolote linalohusu afya ya uzazi." },
+            { keywords: ["hello dear"], response: "Hello too dear! Ninatumai uko salama kabisa. Karibu uniulize swali lolote linalohusu afya ya uzazi." },
+            { keywords: ["habari yako", "vipi hali", "habari vipi"], response: "Salama kabisa! Ninatumai uko salama kabisa. Karibu uniulize swali lolote linalohusu afya ya uzazi." },
+            
+            // Maswali ya Elimu ya Afya ya Uzazi
+            { keywords: ["hedhi ni nini", "mzunguko wa hedhi", "period ni nini"], response: "Hedhi ni mchakato wa kawaida wa kibiolojia ambapo kuta za mji wa mimba (endometrium) zinabomoka na kutoka nje kama damu kupitia uke, pale ambapo yai la mwanamke halikurubishwa na mbegu ya kiume." },
+            { keywords: ["upevushaji", "ovulation", "yai kupevuka"], response: "Ovulation au upevushaji wa yai hutokea pale ambapo yai lililokomaa linatolewa kwenye ovari (ovary) na kuelekea kwenye mirija ya uzazi (fallopian tubes). Hii hutokea katikati ya mzunguko wako, mara nyingi siku ya 14 kwa mzunguko wa siku 28." },
+            { keywords: ["siku ya hatari", "shika mimba", "kupata mimba kirahisi"], response: "Siku za hatari (Fertile Window) ni zile siku ambazo mwanamke ana nafasi kubwa sana ya kushika mimba akishiriki tendo la ndoa bila kinga. Huwa ni siku 3 hadi 5 kabla ya ovulation na siku yenyewe ya ovulation." },
+            { keywords: ["siku salama", "kuzuia mimba", "safe days"], response: "Siku salama ni kipindi ambacho yai halijapevuka au limeshakufa, hivyo uwezekano wa kupata mimba ni mdogo sana. Kumbuka njia hii ya kalenda inaweza kufeli ikiwa mzunguko wako haueleweki, hivyo kutumia kinga ni salama zaidi." },
+            { keywords: ["fsh", "homoni ya fsh"], response: "FSH (Follicle Stimulating Hormone) ni homoni inayozalishwa na tezi ya pituitary ambayo huchochea kukomaa kwa mayai (follicles) ndani ya ovari kwa wanawake na uzalishaji wa mbegu za kiume kwa wanaume." },
+            { keywords: ["lh", "homoni ya lh"], response: "LH (Luteinizing Hormone) ni homoni inayochochea yai lililokomaa kutoka kwenye ovari (Ovulation). Ongezeko kubwa la LH ndilo linaloashiria siku ya hatari zaidi." },
+            { keywords: ["progesterone"], response: "Progesterone ni homoni inayozalishwa baada ya ovulation (kwenye corpus luteum) ambayo kazi yake kubwa ni kunenepesha na kuimarisha kuta za mji wa mimba ili kuwa tayari kupokea na kulinda mimba ikitokea." },
+            { keywords: ["estrogen"], response: "Estrogen ni homoni inayohusika na ukuaji wa sifa za kike (kama matiti) na pia inasaidia kujenga upya kuta za mji wa mimba baada ya hedhi kuisha." },
+            { keywords: ["pid", "vifandusi", "pelvic inflammatory"], response: "PID (Pelvic Inflammatory Disease) ni maambukizi kwenye viungo vya uzazi vya mwanamke (mji wa mimba, mirija, au ovari) yanayosababishwa mara nyingi na bakteria wa magonjwa ya zinaa kama kaswende au klamidia." },
+            { keywords: ["fungus", "mwasho ukeni", "uchafu mweupe ukeni", "uchafu mweupe"], response: "Mwasho na uchafu mweupe kama maziwa ya mtindi ukeni mara جانتے husababishwa na maambukizi ya fangasi (Yeast Infection/Candidiasis). Inatibika kwa urahisi kwa kutumia dawa za hospitali." },
+            { keywords: ["uti", "urinary tract infection"], response: "UTI ni maambukizi katika mfumo wa mkojo. Ingawa sio ugonjwa wa zinaa moja kwa moja, kushiriki tendo kunaweza kusogeza bakteria karibu na njia ya mkojo. Ni muhimu kunywa maji mengi na kupata matibabu sahihi." },
+            { keywords: ["uzazi wa mpango", "unaelewa nini kuhusu uzazi wa mpango", "pills", "sindano ya uzazi"], response: "Uzazi wa mpango ni njia zinazomsaidia mtu kuzuia mimba zisizotarajiwa au kupanga nafasi ya watoto. Zipo njia za homoni (vidonge, sindano, vipandikizi) na zisizo za homoni (kondomu, vitanzi/IUD)." },
+            { keywords: ["ukimwi", "unaelewa nini kuhusu ukimwi", "maradhi ya ukimwi", "kuhusu ukimwi"], response: "UKIMWI (Ugonjwa wa Upungufu wa Kinga Mwilini) ni hatua ya mwisho na mbaya zaidi ya maambukizi ya Virusi vya Ukimwi (VVU). Virusi hivi huharibu mfumo wa kinga ya mwili, na kumfanya mtu kuwa katika hatari kubwa ya kupata magonjwa nyemelezi na maambukizi makali." },
+            { keywords: ["copulation", "nini maana ya copulation", "elezea kuhusu copulation"], response: "Copulation ni neno la kisayansi au la kibiolojia lenye maana ya tendo la ndoa au kujamiiana. Hii ni mchakato wa kuunganisha viungo vya uzazi vya kiume na vya kike ili kuruhusu uhamishaji wa mbegu za kiume (manii) hadi kwa kike kwa ajili ya urutubishaji." },
+            { keywords: ["kirefu cha vvu", "unaelewa nini kuhusu vvu", "vvu", "virusi vya ukimwi"], response: "VVU (Virusi vya Upungufu wa Kinga ya Binadamu) ni virusi vinavyoshambulia seli nyeupe za damu (CD4) ambazo ni muhimu katika mfumo wa kinga ya mwili. Virusi hivi huambukizwa kwa kujamiiana bila kinga, kuchangia vifaa vyenye ncha kali, au kutoka kwa mama kwenda kwa mtoto." },
+            { keywords: ["kutomba", "unaelewa nini kuhusu kutomba", "tomba", "tombwa", "unatombwa"], response: "Kutomba ni neno la mtaani au lugha isiyo rasmi inayomaanisha kufanya tendo la ndoa (kujamiiana). Katika mazingira ya heshima, ya kiofisi, au kimasomo, hutumika maneno ya staha kama vile 'kujamiiana', 'kufanya mapenzi', au 'tendo la ndoa'." },
+            
+            // --- MASWALI YA WADADA NA WASICHANA ---
+            { 
+                keywords: ["maumivu makali ya tumbo", "tumbo la hedhi", "period inauma", "tumbo la period"], 
+                response: "Maumivu ya tumbo wakati wa hedhi (Dysmenorrhea) husababishwa na kukaza kwa misuli ya mji wa mimba ili kusukuma damu nje. Kupunguza maumivu, unaweza kuweka chupa ya maji ya moto tumboni, kufanya mazoezi mepesi, au kunywa dawa salama kama Paracetamol au Ibuprofen baada ya kushauriana na daktari." 
+            },
+            { 
+                keywords: ["damu ya bluu", "damu nyeusi", "damu ya period ya kahawia", "damu ya period nyeusi"], 
+                response: "Kuona damu ya hedhi ya kahawia au nyeusi ni jambo la kawaida, hasa mwanzoni au mwishoni mwa hedhi. Hii ni damu ya zamani ambayo imechukua muda mrefu kutoka mwilini na kubadilika rangi (oxidation). Ikiwa haina harufu mbaya au maumivu, huna haja ya wasiwasi." 
+            },
+            { 
+                keywords: ["hedhi haipo vizuri", "period inachelewa", "hedhi haitoki", "period haieleweki"], 
+                response: "Kuchelewa au kutokuwepo kwa hedhi kunaweza kusababishwa na mambo mengi: ujauzito, msongo wa mawazo (stress), mabadiliko makubwa ya uzito wa mwili, lishe duni, au mvurugiko wa homoni (kama PCOS). Ikiwa imepotea kwa miezi zaidi ya mitatu na huna mimba, ni vizuri kuona daktari." 
+            },
+            { 
+                keywords: ["kupata mimba bila kuingiliwa", "mimba bila tendo", "mimba nje ya uke"], 
+                response: "Kibaolojia, huwezi kupata mimba bila mbegu ya kiume kukutana na yai la kike. Hata hivyo, ikiwa mbegu za kiume mbichi (pre-ejaculate au sperm) zitagusishwa karibu kabisa na mlango wa uke, kuna nafasi ndogo sana lakini inawezekana zikasogea ndani na kusababisha mimba hata kama hapakuwa na uingiliaji kamili." 
+            },
+            { 
+                keywords: ["uchafu wa rangi ya kijani", "uchafu wa njano ukeni", "uchafu unaonuka ukeni"], 
+                response: "Uchafu wa ukeni wenye rangi ya kijani, njano, au unaotoa harufu mbaya (kama samaki waliooza) sio wa kawaida. Hii ni ishara ya maambukizi ya bakteria (Bacterial Vaginosis) au ugonjwa wa zinaa kama Trichomoniasis. Unapaswa kwenda hospitali kupata dawa za antibiotics." 
+            },
+            { 
+                keywords: ["kusafisha uke", "kuosha ndani ya uke", "douching", "vifaa vya kusafisha uke"], 
+                response: "Uke una mfumo wake wa asili wa kujisafisha (self-cleaning). Hupaswi kamwe kuosha Ndani ya uke kwa sabuni, kemikali, au kuingiza vidole (douching). Kufanya hivyo kunaua bakteria walinzi (lactobacilli) na kukusababishia fangasi na harufu mbaya. Osha kwa maji safi ya uvuguvugu kwa nje tu!" 
+            },
+            { 
+                keywords: ["uvimbe kwenye mfuko wa uzazi", "fibroids", "fibroid ni nini"], 
+                response: "Fibroids ni uvimbe usio wa saratani (benign) unaokua kwenye kuta za mji wa mimba. Mara nyingi husababisha hedhi ya damu nyingi sana, maumivu makali, na kukojoa mara kwa mara. Tiba yake ipo hospitali kupitia dawa au upasuaji kulingana na ukubwa wa uvimbe." 
+            },
+            { 
+                keywords: ["pcos ni nini", "vifuko vya mayai", "polycystic ovary"], 
+                response: "PCOS (Polycystic Ovary Syndrome) ni mvurugiko wa homoni unaofanya ovari kuwa na vimbe ndogo ndogo za maji na kushindwa kuachia mayai. Dalili zake ni pamoja na hedhi kutofuatana, kuongezeka uzito, na kuota ndevu au nywele nyingi mwilini. Inatibika kwa kubadili mtindo wa maisha na dawa." 
+            },
+            { 
+                keywords: ["kutoa mimba", "madhara ya kutoa mimba", "abortion"], 
+                response: "Kutoa mimba kinyume cha sheria na bila usimamizi wa daktari bingwa kuna madhara makubwa sana, ikiwa ni pamoja na: maambukizi makali (sepsis), utoboaji wa mji wa mimba, kuvuja damu hadi kufa, na uharibifu wa kudumu wa kizazi unaoweza kusababisha ugumba wa maisha." 
+            },
+            { 
+                keywords: ["mimba ya utotoni", "umri mdogo kupata mimba"], 
+                response: "Kupata mimba katika umri mdogo (chini ya miaka 18) kuna hatari kubwa kibaolojia kwa sababu nyonga na viungo vya uzazi vya msichana vinakuwa havijakomaa kikamikifu. Hii inaongeza hatari ya kupata kifafa cha mimba, kujifungua kwa upasuaji, au kupata fistula." 
+            },
+            { 
+                keywords: ["vidonge vya dharura", "p2", "emergency contraceptive", "maumivu ya p2"], 
+                response: "Vidonge vya dharura (kama P2) vinapaswa kutumika ndani ya saa 72 baada ya kushiriki tendo bila kinga ili kuzuia au kuchelewesha upevushaji wa yai. Havipaswi kutumika kama uzazi wa mpango wa kila siku kwa sababu vina kiwango kikubwa cha homoni zinazoweza kuvuruga mzunguko wako wa hedhi." 
+            },
+            { 
+                keywords: ["kujua nina mimba", "dalili za mimba", "dalili za ujauzito"], 
+                response: "Dalili za mwanzo kabisa za ujauzito ni pamoja na kukosa hedhi, kichefuchefu (hasa asubuhi), matiti kujaa na kuuma, uchovu mwingi, na kukojoa mara kwa mara. Njia pekee ya uhakika ni kupima kwa mkojo ukitumia kiti cha 'Pregnancy Test' au kwenda maabara." 
+            },
+            { 
+                keywords: ["kunyonyesha kuna kuzuia mimba", "lam method", "kunyonyesha na mimba"], 
+                response: "Ndio, kunyonyesha kikamilifu (Exclusive Breastfeeding) kunaweza kuzuia mimba katika miezi 6 ya mwanzo baada ya kujifungua, kwa sababu homoni ya maziwa (Prolactin) inazuia upevushaji wa mayai. Hata hivyo, hii inafanya kazi tu ikiwa bado hujapata hedhi yako ya kwanza na mtoto hanywi kitu kingine zaidi ya maziwa ya mama." 
+            },
+            { 
+                keywords: ["matiti kuuma kabla ya period", "matiti kujaa", "maumivu ya matiti"], 
+                response: "Kuumas na kujaa kwa matiti siku chache kabla ya hedhi ni jambo la kawaida kabisa linalosababishwa na kuongezeka kwa homoni za Estrogen na Progesterone mwilini. Hali hii hupotea yenyewe mara baada ya hedhi kuanza." 
+            },
+            { 
+                keywords: ["bikira ni nini", "hymen ni nini", "damu siku ya kwanza"], 
+                response: "Kibaolojia, bikira inahusishwa na uwepo wa utando mwembamba unaozunguka mlango wa uke (Hymen). Hata hivyo, utando huu unaweza kutanuka au kuchanika kutokana na michezo, baiskeli, au matumizi ya tamponi. Hivyo, kutoona damu siku ya kwanza ya tendo la ndoa haimaanishi msichana hana bikira." 
+            },
+            { 
+                keywords: ["hedhi mara mbili kwa mwezi", "period kutoka mara mbili"], 
+                response: "Kupata hedhi mara mbili ndani ya mwezi mmoja kunaweza kusababishwa na mzunguko mfupi (kama siku 21), mvurugiko wa homoni, matumizi ya vidonge vya dharura (P2), au msongo wa mahaaliko. Ikiwa hali hii inajirudia kila mwezi, ni muhimu kufanya vipimo hospitali." 
+            },
+            { 
+                keywords: ["kupunguza uzito na period", "mazoezi na hedhi"], 
+                response: "Kupunguza uzito kwa ghafla au kufanya mazoezi makali kupitiliza kunaweza kusababisha mwili kusitisha uzalishaji wa homoni za uzazi, hali inayopelekea hedhi kusimama (Amenorrhea). Ni muhimu kupunguza uzito kwa njia ya afya na taratibu." 
+            },
+            { 
+                keywords: ["visanduku vya hedhi", "tampons", "pedi au tampon"], 
+                response: "Tampon ni aina ya pedi inayoingizwa ndani ya uke ili kufyonza damu ya hedhi. Ni salama kutumia lakini inahitaji usafi wa hali ya juu sana na lazima ibadilishwe kila baada ya masaa 4 hadi 6 ili kuzuia ugonjwa hatari wa maambukizi ya bakteria." 
+            },
+            { 
+                keywords: ["mirija kuziba", "fallopian tubes kuziba"], 
+                response: "Kuziba kwa mirija ya uzazi (Fallopian Tubes) huzuia yai kukutana na mbegu ya kiume, jambo linalosababisha ugumba. Chanzo kikuu cha kuziba kwa mirija ni maambukizi ya PID yasiyotibiwa vizuri, au athari za upasuaji wa nyuma. Inagundulika hospitali kwa kipimo cha HSG." 
+            },
+            { 
+                keywords: ["kushika mimba ukiwa kwenye period", "mimba wakati wa hedhi"], 
+                response: "Uwezekano wa kushika mimba ukiwa kwenye hedhi ni mdogo sana lakini upo (sio sifuri). Ikiwa mwanamke ana mzunguko mfupi sana wa hedhi (mfano siku 21) na akafanya tendo mwishoni mwa hedhi yake, mbegu za kiume zinaweza kuishi hadi siku 5 mwilini." 
+            },
+            // --- MASWALI YA ZIADA 40 YA KUONGEZA UWEZO WA MNK CHAT ---
+
+// I. AFYA YA WANAWAKE NA HEDHI (Maswali 1-12)
+{ 
+    keywords: ["vinyama kwenye uke", "vinyama ukeni", "wart ukeni", "genital warts"], 
+    response: "Vinyama vidogo vidogo vinavyoota maeneo ya siri (Genital Warts) mara nyingi husababishwa na maambukizi ya virusi vya HPV (Human Papillomavirus). Huu ni ugonjwa unaoambukizwa kwa njia ya kujamiiana na unahitaji matibabu ya hospitali kuondoa vinyama hivyo." 
+},
+{ 
+    keywords: ["mimba ya mapacha", "kupata mapacha", "kushika mimba ya mapacha"], 
+    response: "Mimba ya mapacha hutokea kwa njia mbili: Mapacha wanaofanana (Identical) hutokea pale yai moja lililorutubishwa linapojigawa mara mbili. Mapacha wasiofanana (Fraternal) hutokea pale ovari inapoachia mayai mawili tofauti na yote yakarutubishwa na mbegu mbili tofauti kwa wakati mmoja." 
+},
+{ 
+    keywords: ["mimba nje ya mfuko", "ectopic pregnancy", "mimba ya mrija"], 
+    response: "Mimba nje ya mfuko (Ectopic Pregnancy) hutokea pale yai lililorutubishwa linapojishikiza nje ya mji wa mimba, mara nyingi ndani ya mrija wa fallopian. Hali hii ni hatari sana na haiwezi kukua kuwa mtoto; inahitaji upasuaji wa dharura hospitali." 
+},
+{ 
+    keywords: ["kukoma kwa hedhi", "menopause", "umri wa kuacha period"], 
+    response: "Menopause ni hali ya kukoma kabisa kwa hedhi kibaolojia, na hutokea pale mwanamke anapofikisha umri wa miaka 45 hadi 55. Katika kipindi hiki, ovari huacha kuzalisha mayai na viwango vya homoni ya estrogen hushuka kwa kasi." 
+},
+{ 
+    keywords: ["hot flashes", "wimbi la joto", "joto la menopause"], 
+    response: "Hot flashes ni hali ya kuhisi joto kali ghafla mwilini, hasa usoni, shingoni, na kifuani, inayoambatana na kutoka jasho jingine na mapigo ya moyo kwenda kasi. Hii ni dalili kuu ya mabadiliko ya homoni wakati wa kukoma kwa hedhi (Menopause)." 
+},
+{ 
+    keywords: ["saratani ya shingo ya uzazi", "cervical cancer", "kansa ya uzazi"], 
+    response: "Saratani ya shingo ya uzazi (Cervical Cancer) husababishwa kwa asilimia kubwa na virusi vya HPV vinavyoambukizwa kwa njia ya ngono. Inazuilika kwa kupata chanjo ya HPV (kwa wasichana wadogo) na kufanya vipimo vya 'Pap Smear' mara kwa mara ukiwa mtu mzima." 
+},
+{ 
+    keywords: ["saratani ya matiti", "breast cancer", "uvimbe kwenye ziwa"], 
+    response: "Saratani ya matiti ni aina ya kansa inayoshambulia seli za matiti. Dalili zake ni pamoja na uvimbe usiouma kwenye ziwa au kwapani, chuchu kutoa damu/uchafu, au ngozi ya ziwa kubonyea kama gome la chungwa. Ni muhimu kujichunguza matiti kila mwezi baada ya hedhi kuisha." 
+},
+{ 
+    keywords: ["implantation bleeding", "damu ya mimba ya siku ya kwanza", "damu ya madoadoa"], 
+    response: "Implantation bleeding ni utokaji wa damu kidogo sana ya madoadoa (pink au kahawia) inayotokea siku 6 hadi 12 baada ya utungaji mimba. Hii hutokea pale yai lililorutubishwa linapojichimbia kwenye kuta za mji wa mimba na haihitaji matibabu." 
+},
+{ 
+    keywords: [" miscarriage", "kuharibika kwa mimba", "mimba kutoka yenyewe"], 
+    response: "Kuharibika kwa mimba (Miscarriage) ni upotezaji wa ujauzito kabla ya wiki ya 20. Mara nyingi husababishwa na matatizo ya kijenetiki (chromosomal abnormalities) kwenye yai au mbegu, na sio makosa ya mama. Dalili zake ni maumivu makali ya tumbo na kuvuja damu." 
+},
+{ 
+    keywords: ["uke kuwa mkavu", "ukavu ukeni", "kukosa ute ukeni"], 
+    response: "Ukavu ukeni unaweza kusababishwa na kushuka kwa homoni ya estrogen (wakati wa kunyonyesha au menopause), msongo wa mawazo, matumizi ya sabuni zenye kemikali, au kutofanya maandalizi ya kutosha (foreplay) kabla ya tendo la ndoa." 
+},
+{ 
+    keywords: ["pms ni nini", "mabadiliko ya hisia kabla ya period", "premenstrual syndrome"], 
+    response: "PMS (Premenstrual Syndrome) ni mchanganyiko wa dalili za kimwili na kihisia zinazotokea wiki moja au mbili kabla ya hedhi kuanza. Zina jumuisha: hasira za ghafla, kulia bila sababu, chunusi, hamu kubwa ya kula, na tumbo kujaa gesi." 
+},
+{ 
+    keywords: ["kuta za uzazi kubomoka", "endometriosis ni nini", "endometriosis"], 
+    response: "Endometriosis ni ugonjwa ambapo seli zinazofanana na kuta za mndani za mji wa mimba zinaanza kuota maeneo mengine ya nje kama kwenye ovari au mirija. Hali hii husababisha maumivu makali sana ya nyonga wakati wa hedhi na inaweza kuathiri uwezo wa kushika mimba." 
+},
+
+// II. AFYA YA WANAUME NA MBEGU (Maswali 13-22)
+{ 
+    keywords: ["mbegu za kiume", "sperm count", "ongeza nguvu za kiume"], 
+    response: "Ili kuongeza ubora na wingi wa mbegu za kiume (Sperm count), unapaswa kula mlo kamili wenye madini ya Zinc na Antioxidants, kufanya mazoezi, kuepuka kuvaa nguo za ndani zinazobana sana, kuacha sigara na pombe kali, na kuepuka kuweka laptop mapajani kwa muda mrefu." 
+},
+{ 
+    keywords: ["punyeto", "masterbation", "madhara ya punyeto"], 
+    response: "Kisaikolojia na kibaolojia, punyeto kwa vijana haina madhara ya moja kwa moja ya kimwili kama ugumba au upofu. Hata hivyo, ikizoeleka kupitiliza (addiction) inaweza kuleta athari kubwa za kisaikolojia, ikiwemo kukosa kujiamini, hatia, na kushindwa kuridhika wakati wa tendo la ndoa la kawaida." 
+},
+{ 
+    keywords: ["nguvu za kiume kupungua", "erectile dysfunction", "umelegea"], 
+    response: "Kupungua kwa nguvu za kiume (Erectile Dysfunction) husababishwa na mambo ya kisaikolojia (stress, wasiwasi wa kushindwa, sonona) au mambo ya kimwili kama ugonjwa wa kisukari, shinikizo la juu la damu, kuziba kwa mishipa ya damu, au mtindo mbaya wa maisha." 
+},
+{ 
+    keywords: ["ndoto za usiku", "wet dreams", "kumwaga usingizini"], 
+    response: "Ndoto za usiku (Wet dreams/Nocturnal emission) ni mchakato wa kawaida wa kibaolojia ambapo mwili wa mwanamume unatoa mbegu zilizozidi zilizohifadhiwa wakati wa usingizi. Hii hutokea mara nyingi kwa balehe na vijana na ni ishara kuwa mfumo wa uzazi unafanya kazi vizuri." 
+},
+{ 
+    keywords: ["tezi dume", "prostate cancer", "prostate gland"], 
+    response: "Tezi dume (Prostate Gland) ni tezi inayopatikana kwa wanaume chini ya kibofu cha mkojo inayozalisha majimaji ya kulinda mbegu. Wanaume wanapofikisha umri mkubwa (zaidi ya miaka 50), tezi hii inaweza kuvimba (BPH) au kupata saratani, ikasababisha shida ya kukojoa." 
+},
+{ 
+    keywords: ["varicocele ni nini", "mishipa ya korodani kuvimba"], 
+    response: "Varicocele ni kuvimba kwa mishipa ya damu (veins) ndani ya mfuko wa korodani (scrotum). Hali hii huongeza joto kwenye korodani na inaweza kuharibu uzalishaji wa mbegu za kiume, na kuwa chanzo kikuu cha ugumba kwa wanaume. Inatibika kwa upasuaji mdogo." 
+},
+{ 
+    keywords: ["shahawa kuwa nyepesi", "manii kuwa kama maji"], 
+    response: "Manii kuwa nyepesi sana kama maji kunaweza kusababishwa na kutoa mbegu mara kwa mara (punyeto au tendo la kila siku), upungufu wa madini ya Zinc, au kiwango kidogo cha mbegu (low sperm count). Kubadili lishe na kupumzika husaidia kurudisha uzito wake." 
+},
+{ 
+    keywords: ["tendo la ndoa kuwahi kuisha", "wahi kufika kileleni", "premature ejaculation"], 
+    response: "Kuwahi kufika kileleni (Premature Ejaculation) ni hali ya mwanamume kutoa mbegu ndani ya dakika 1 hadi 3 baada ya kuanza tendo. Husababishwa zaidi na wasiwasi, stress, au unyeti mkubwa wa neva. Inazuilika kwa mazoezi ya Kegel, mbinu ya 'stop-start', na kisaikolojia." 
+},
+{ 
+    keywords: ["balehe kwa wavulana", "kubadili sauti", "kuota ndevu"], 
+    response: "Balehe kwa wavulana huanza kati ya miaka 12 hadi 16, ikichochewa na homoni ya Testosterone. Dalili zake ni kuongezeka kwa ukubwa wa korodani na uume, sauti kuwa nzito, kuota nywele makwapani na sehemu za siri, na kuanza kuzalisha mbegu za kiume." 
+},
+{ 
+    keywords: ["korodani moja", "korodani haijashuka", "cryptorchidism"], 
+    response: "Hali ya korodani moja kutokuonekana kwenye mfuko (Cryptorchidism) hutokea pale korodani moja inaposhindwa kushuka kutoka tumboni kuingia kwenye mfuko kabla ya mtoto kuzaliwa. Isipotibiwa mapema kwa upasuaji utotoni, inaweza kusababisha ugumba au kansa ya korodani baadae." 
+},
+
+// III. MAGONJWA YA ZINAA (STIs) (Maswali 23-32)
+{ 
+    keywords: ["kaswende", "syphilis", "vidonda vya kaswende"], 
+    response: "Kaswende (Syphilis) ni ugonjwa wa zinaa unaosababishwa na bakteria *Treponema pallidum*. Hatua ya kwanza husababisha kidonda kigumu kisichouma (chancre) sehemu za siri. Isipotibiwa kwa sindano ya Penicillin, inaweza kuharibu ubongo, moyo, na viungo vya ndani baada ya miaka mingi." 
+},
+{ 
+    keywords: ["kisonono", "gonorrhea", "mkojo kutoka usaha"], 
+    response: "Kisonono (Gonorrhea) ni ugonjwa wa zinaa unaosababishwa na bakteria *Neisseria gonorrhoeae*. Dalili zake ni pamoja na maumivu makali wakati wa kukojoa na kutoka kwa usaha wa njano au kijani kwenye uume au uke. Inatibika kwa dawa za antibiotics hospitali." 
+},
+{ 
+    keywords: ["bakteria walinzi ukeni", "lactobacilli ni nini"], 
+    response: "Lactobacilli ni bakteria wazuri na walinzi wanaopatikana ndani ya uke wa mwanamke. Kazi yao ni kuzalisha asidi (lactic acid) inayoweka mazingira ya uke kuwa na asidi (pH ndogo), ambayo inazuia bakteria wabaya na fangasi kukua na kusababisha maambukizi." 
+},
+{ 
+    keywords: ["kaswende ya kurithi", "kaswende kwa mtoto"], 
+    response: "Kaswende ya kurithi (Congenital Syphilis) hutokea pale mama mjamzito mwenye ugonjwa wa kaswende anapowaambukiza bakteria hao mtoto aliye tumboni kupitia kondo la nyuma (placenta). Hii inaweza kusababisha mimba kuharibika, mtoto kuzaliwa mfu, au kuzaliwa na ulemavu mkubwa." 
+},
+{ 
+    keywords: ["herpes ya sehemu za siri", "genital herpes", "malengelenge siri"], 
+    response: "Genital Herpes ni ugonjwa wa zinaa unaosababishwa na virusi vya HSV (Herpes Simplex Virus). Husababisha malengelenge madogo yenye maumivu makali na vidonda vinavyowasha sehemu za siri. Virusi hivi havina tiba ya kuondoa kabisa mwilini, lakini vipo vidonge vya kupunguza makali na milipuko yake." 
+},
+{ 
+    keywords: ["klamidia", "chlamydia ni nini"], 
+    response: "Chlamydia ni ugonjwa wa zinaa wa bakteria ambao mara nyingi haonyeshi dalili zozote kwa haraka ('silent infection'). Usipotibiwa, unaweza kupanda juu kwenye mfumo wa uzazi na kusababisha ugonjwa wa PID, uharibifu wa mirija ya uzazi, na ugumba kwa wanawake." 
+},
+{ 
+    keywords: ["kaswende hatua ya tatu", "neurosyphilis"], 
+    response: "Kaswende ya hatua ya tatu (Tertiary Syphilis) hutokea miaka 10 hadi 30 baada ya maambukizi ya kwanza ikiwa haikutibiwa. Hatua hii hushambulia mfumo wa neva na ubongo (Neurosyphilis), macho, mishipa ya damu, na inaweza kusababisha kiharusi, wazimu, au kifo." 
+},
+{ 
+    keywords: ["trikomonasi", "trichomoniasis"], 
+    response: "Trichomoniasis ni ugonjwa wa zinaa unaosababishwa na kimelea cha mfano wa protozoa kinachoitwa *Trichomonas vaginalis*. Kwa wanawake husababisha uchafu mwingi wa kijani-njano ukeni wenye mapovu na harufu mbaya, pamoja na mwasho mkali." 
+},
+{ 
+    keywords: ["hepatitis b kwenye ngono", "homa ya ini siri"], 
+    response: "Hepatitis B ni ugonjwa hatari wa virusi unaoshambulia ini. Virusi hivi vinaambukizwa kwa urahisi sana kupitia majimaji ya mwili wakati wa kujamiiana (mbali na njia ya damu). Njia salama zaidi ya kujikinga ni kupata chanjo ya Hepatitis B inayotolewa hospitali." 
+},
+{ 
+    keywords: ["chanjo ya hpv ni nini", "kuzuia kansa ya uzazi"], 
+    response: "Chanjo ya HPV ni chanjo maalum inayotolewa kwa wasichana wabalehe (kuanzia umri wa miaka 9-14) ili kuwakinga dhidi ya virusi vya Human Papillomavirus kabla hawajalaana. Chanjo hii inazuia saratani ya shingo ya uzazi kwa zaidi ya asilimia 90." 
+},
+
+// IV. BIOLOJIA NA ELIMU YA MIILI DULFU (Maswali 33-40)
+{ 
+    keywords: ["zygote ni nini", "zaigoti"], 
+    response: "Zygote (Zaigoti) ni seli ya kwanza kabisa inayoundwa mara baada ya kiini cha mbegu ya kiume (sperm) kuungana na kiini cha yai la kike (ovum) wakati wa urutubishaji. Seli hii hubeba vinasaba (DNA) kutoka kwa wazazi wote wawili." 
+},
+{ 
+    keywords: ["gametes ni nini", "seli za uzazi"], 
+    response: "Gametes ni seli maalum za uzazi ambazo hubeba nusu ya idadi ya kromosomu za kiumbe (haploid). Kwa wanaume gamete ni mbegu ya kiume (spermatozoa) na kwa wanawake gamete ni yai (ovum)." 
+},
+{ 
+    keywords: ["fertilization", "urutubishaji hutokea wapi"], 
+    response: "Fertilization (Urutubishaji) ni mchakato wa kibaolojia ambapo mbegu ya kiume inaungana na yai la kike. Mchakato huu kibaolojia hutokea ndani ya sehemu ya mrija wa uzazi inayoitwa **Ampulla** (ndani ya Fallopian tube)." 
+},
+{ 
+    keywords: ["kondo la nyuma", "placenta kazi yake"], 
+    response: "Placenta (Kondo la nyuma) ni kiungo kinachofanya kazi ya kuunganisha mtoto aliye tumboni na ukuta wa mji wa mimba wa mama yake. Kazi yake kubwa ni kusafirisha oksijeni na virutubisho kutoka kwa mama kwenda kwa mtoto, na kuondoa uchafu (carbon dioxide) kutoka kwa mtoto." 
+},
+{ 
+    keywords: ["testosterone ni nini", "kazi ya testosterone"], 
+    response: "Testosterone ni homoni kuu ya uzazi kwa mwanamume inayozalishwa kwenye korodani (Leydig cells). Kazi yake ni kuchochea ukuaji wa viungo vya kiume, sifa za kiume (ndevu, misuli, sauti nzito), na kusimamia uzalishaji wa mbegu za kiume." 
+},
+{ 
+    keywords: ["umbilical cord", "mshipa wa kitovu"], 
+    response: "Umbilical Cord (Mshipa wa kitovu) ni mrija unaounganisha kitovu cha mtoto na kondo la nyuma (placenta) la mama yake. Unajumuisha mishipa miwili ya damu ya 'arteries' na mshipa mmoja wa 'vein' kwa ajili ya usafirishaji wa damu yenye virutubisho." 
+},
+{ 
+    keywords: ["amniotic fluid", "maji ya uzazi", "chupa kupasuka"], 
+    response: "Amniotic Fluid ni maji maalum yanayomzunguka mtoto akiwa ndani ya mfuko wa uzazi (amniotic sac). Kazi yake ni kumlinda mtoto asiumie dhidi ya mishtuko ya nje, kudhibiti joto sahihi la mwili, na kumsaidia mtoto kuogelea na kukuza misuli yake." 
+},
+{ 
+    keywords: ["semen ni nini","semen", "tofauti ya semen na sperm"], 
+    response: "Sperm (Manii) ni seli ndogo za uzazi zenyewe zinazoweza kuogelea. Semen (Shahawa) ni mchanganyiko mzima wa majimaji yanayotoka kwa mwanamume, unaojumuisha zile seli (sperms) pamoja na majimaji ya lishe yanayotoka kwenye tezi dume na seminal vesicles." 
+},
+// --- MASWALI YA ZIADA 40 KUHUSU AFYA NA MAUMBILE YA UKE ---
+
+{ 
+    keywords: ["ph ya uke", "asidi ya uke", "p h ya uke", "uke una asidi"], 
+    response: "PH ya kawaida ya uke wenye afya ni kati ya 3.8 hadi 4.5, ambayo ni kiwango cha asidi (acidic). Mazingira haya ya asidi ni muhimu sana kwa sababu yanazuia bakteria wabaya na fangasi kukua na kusababisha maambukizi." 
+},
+{ 
+    keywords: ["uke kulegea", "uke kuwa mkubwa", "uke kuwa mpana", "ubana wa uke", "uke kutanuka"], 
+    response: "Kuta za uke zina misuli inayoweza kutanuka na kurudi (elastic). Uke haulegei moja kwa moja kutokana na kushiriki tendo mara nyingi. Hata hivyo, misuli hiyo inaweza kulegea kidogo baada ya kujifungua kwa njia ya kawaida au umri unavyosogea. Mazoezi ya Kegel husaidia sana kuikaza tena." 
+},
+{ 
+    keywords: ["mazoezi ya kegel", "kegel exercises", "kaza misuli ya uke"], 
+    response: "Mazoezi ya Kegel ni mazoezi ya kubana na kuachia misuli ya sakafu ya nyonga (misuli unayoitumia kuzuia mkojo usitoke). Kufanya mazoezi haya mara kwa mara husaidia kuimarisha misuli ya uke, kuongeza ubana, na kusaidia udhibiti mzuri wa kibofu cha mkojo." 
+},
+{ 
+    keywords: ["ute wa uzazi", "ute wa uke", "ute mweupe", "ute wa kawaida ukeni"], 
+    response: "Kutoa ute ukeni (vaginal discharge) ni mchakato wa kawaida wa mwili kujisafisha na kulinda kuta za uke zisikauke. Ute wa kawaida unapaswa kuwa mweupe au usio na rangi (clear), hauna harufu mbaya, na hauwashi. Muundo wake hubadilika (kuwa kama ute wa yai bichi) wakati wa siku za hatari." 
+},
+{ 
+    keywords: ["nywele za siri", "kunyoa uke", "kunyoa nywele za uke", "nywele za ukeni"], 
+    response: "Nywele za sehemu za siri zipo kibaolojia ili kulinda uke dhidi ya msuguano, bakteria, na vumbi. Ukiamua kuzinyoa kwa ajili ya usafi, hakikisha unatumia kifaa safi na unanyoa kuelekea upande ambao nywele zime lalia ili kuepuka vipele, miwasho, na nywele kuotea ndani (ingrown hairs)." 
+},
+{ 
+    keywords: ["vipele baada ya kunyoa", "vipele ukeni", "vipele vya kunyoa"], 
+    response: "Vipele baada ya kunyoa (razor bumps) husababishwa na kunyoa kwa kutumia wembe butu, kunyoa kavu bila maji/povu, au kunyoa upande kinyume na nywele zilivyoota. Ili kuviepuka, tumia maji ya uvuguvugu, wembe mpya, na paka mafuta laini ya asili kama 'coconut oil' baada ya kunyoa." 
+},
+{ 
+    keywords: ["lips za uke", "mashavu ya uke", "labia majora", "labia minora", "mashavu kuwa marefu"], 
+    response: "Mashavu ya uke (Labia) yanatofautiana sana kwa kila mwanamke. Ni kawaida kabisa kibaolojia kwa shavu moja kuwa kubwa kuliko lingine, au mashavu ya ndani (labia minora) kuwa marefu na kujitokeza nje ya yale ya nje. Hii sio ugonjwa na haizuii kupata watoto wala kufurahia tendo." 
+},
+{ 
+    keywords: ["klitori", "kisimi", "clitoris ni nini", "kazi ya kisimi"], 
+    response: "Klitori (clitoris) ni kiungo kidogo cha uzazi kilichopo juu ya mlango wa uke ambacho kimejaa maelfu ya neva za fahamu. Kazi yake pekee kibaolojia ni kumpa mwanamke hisia za raha na kilele cha furaha wakati wa kushiriki tendo la ndoa au kusisimuliwa." 
+},
+{ 
+    keywords: ["harufu ya uke", "uke unanuka", "harufu mbaya ukeni", "harufu ya samaki ukeni"], 
+    response: "Uke wa kawaida una harufu ya asili ya kipekee (sio ya manukato). Harufu ikibadilika na kuwa kali kama samaki waliooza au kitu kilichooza, mara nyingi ni ishara ya maambukizi ya 'Bacterial Vaginosis' (BV) au magonjwa ya zinaa. Unapaswa kuona daktari ili upate dawa sahihi." 
+},
+{ 
+    keywords: ["uke kutoa sauti", "uke kulia", "sauti ya hewa ukeni", "queeting"], 
+    response: "Uke kutoa sauti kama ya ushuzi wakati wa tendo la ndoa (vaginal flatulence au queeting) husababishwa na hewa kusukumwa na kuingizwa ndani ya uke wakati wa harakati za tendo, kisha hewa hiyo inapotoka kwa nguvu inatoa sauti hiyo. Hili ni jambo la kawaida la kifizikia na halihusiani na kulegea kwa uke." 
+},
+{ 
+    keywords: ["rangi ya uke", "uke kuwa mweusi", "sehemu za siri kuwa nyeusi"], 
+    response: "Ngozi ya maeneo ya siri na mapajani kuwa na rangi ya giza au weusi zaidi ikilinganishwa na maeneo mengine ya mwili ni jambo la kawaida kabisa kibaolojia. Husababishwa na msuguano wa ngozi kwa ngozi, kuvaa nguo zinazobana, au mabadiliko ya homoni wakati wa balehe na ujauzito." 
+},
+{ 
+    keywords: ["maji ya moto ukeni", "kuoshea maji ya moto", "kujifukiza uke", "kuvukiza uke"], 
+    response: "Kuosha uke kwa maji ya moto sana au kujifukiza kwa mvuke (yoni steaming) ni tabia hatari. Inaweza kuunguza ngozi laini ya uke, kuua bakteria walinzi (lactobacilli), na kusababisha majeraha yanayofanya uke uwe katika hatari kubwa ya kupata maambukizi ya VVU na magonjwa mengine." 
+},
+{ 
+    keywords: ["vitu vya kubana uke", "dawa za kubana uke", "shabu ukeni", "kuweka shabu"], 
+    response: "Kuweka vitu kama mawe ya shabu, mitishamba, au kemikali ukeni kwa lengo la kubana uke ni hatari sana. Vitu hivi vinakausha ute wa asili na kunyonya unyevu wote, vikisababisha uke kuchubuka vibaya, kupata vidonda, maambukizi sugu, na kuongeza hatari ya saratani ya shingo ya uzazi." 
+},
+{ 
+    keywords: ["damu baada ya tendo","kutokwa damu baada ya tendo la ndoa","kutokwa na damu ukeni baada ya kujamiiana","kutoka damu", "damu baada ya kufanya mapenzi", "kuvuja damu ukeni"], 
+    response: "Kutoka damu baada ya tendo la ndoa kunaweza kusababishwa na michubuko ya uke (kama uke ulikuwa mkavu), maambukizi ya shingo ya uzazi (cervicitis), uwepo wa vinyama (polyps), au saratani ya shingo ya uzazi. Ikiwa hali hii inajirudia, ni muhimu kufanyiwa uchunguzi wa hospitali mapema." 
+},
+{ 
+    keywords: ["mkojo kutoka kwenye uke", "shimo la mkojo na uke", "njia ya mkojo ya mwanamke"], 
+    response: "Mwanamke hakozoi kupitia kwenye uke. Kibaolojia, mwanamke ana matundu matatu tofauti maeneo ya siri: mbele kabisa kuna tundu dogo la mkojo (urethra), katikati kuna shimo kubwa la uke (vaginal opening) linalotumika kwa hedhi na uzazi, na nyuma kuna tundu la haja kubwa (anus)." 
+},
+{ 
+    keywords: ["bartholins gland", "tezi ya bartholin", "uvimbe pembeni ya uke", "jipu ukeni"], 
+    response: "Uvimbe au 'jipu' linalotokea upande mmoja wa mlango wa uke mara nyingi husababishwa na kuziba kwa tezi ya Bartholin (Bartholin's cyst/abscess). Tezi hizi hufanya kazi ya kutoa ute wa kulainisha uke. Zikiziba na kujaa usaha, husababisha maumivu na zinahitaji matibabu ya daktari hospitali." 
+},
+{ 
+    keywords: ["uke unawaka moto", "maumivu ya uke", "uke kuuma", "burning sensation vagina"], 
+    response: "Hisia ya uke kuwaka moto au kuchoma inaweza kusababishwa na maambukizi makali ya fangasi, UTI, Bacterial Vaginosis, au mzio (allergy) wa sabuni au pedi unazotumia. Kunywa maji mengi na kuepuka kemikali ukeni, na kama inaendelea nenda maabara kupima." 
+},
+{ 
+    keywords: ["sabuni ya uke", "vagina wash", "feminine wash", "kuoshea sabuni"], 
+    response: "Hupaswi kutumia sabuni yoyote yenye manukato au 'feminine wash' kusafisha NDANI ya uke. Uke unajisafisha wenyewe. Kutumia sabuni hizo kunaharibu pH ya uke. Osha kwa maji safi ya kawaida nje tu ya maumbile yako (kwenye vulva)." 
+},
+{ 
+    keywords: ["uke unauma wakati wa tendo", "maumivu ya tendo mwanamke", "dyspareunia ni nini"], 
+    response: "Maumivu wakati wa tendo la ndoa (Dyspareunia) yanaweza kusababishwa na sababu za kisaikolojia (woga, stress), ukavu wa uke kwa kukosa maandalizi ya kutosha, au matatizo ya kiafya kama maambukizi ya PID, fangasi, au endometriosis. Ni vizuri kuzungumza na mwenzi wako au kuona daktari." 
+},
+{ 
+    keywords: ["pamba za hedhi", "tampon na bikira", "kuingiza tampon"], 
+    response: "Kutumia tampon (pamba ya kuingiza ukeni) hakuondoi ubikira wa msichana kwa maana ya maadili. Kibaolojia, utando wa bikira (hymen) unaweza kutanuka kidogo ili kuruhusu tampon kupita bila kuchanika, hasa kama inatumiwa kwa usahihi kulingana na maelekezo." 
+},
+{ 
+    keywords: ["mzio wa pedi", "pedi inaniwasha", "pedi kunichubua"], 
+    response: "Wasichana wengi hupata miwasho au michubuko (pad rash) kutokana na kutumia pedi zilizotengenezwa kwa plastiki nyingi au zenye kemikali za manukato. Ili kuepuka hili, tumia pedi za pamba (cotton), badilisha pedi kila baada ya masaa 4-6, na weka maeneo ya siri yakiwa makavu." 
+},
+{ 
+    keywords: ["chupi za nailoni", "kuvaa chupi", "chupi ya pamba", "cotton underwear"], 
+    response: "Inashauriwa sana wasichana kuvaa chupi zilizotengenezwa kwa nyuzi za pamba (100% cotton). Chupi za pamba zinaruhusu hewa kupita vizuri na kufyonza unyevu, tofauti na za nailoni ambazo zinazuia hewa, zinaleta joto, na kutengeneza mazingira ya fangasi kuzaliana." 
+},
+{ 
+    keywords: ["vulva ni nini", "tofauti ya vulva na vagina", "vagina na vulva"], 
+    response: "Kibaolojia, 'Vagina' (Uke) ni ule mfereji wa ndani unaounganisha mlango wa uzazi na nje. Maumbile yote ya nje unayoweza kuyaona kwa macho (pamoja na mashavu, kisimi, na tundu la mkojo) yanaitwa kwa ujumla wake **Vulva**." 
+},
+{ 
+    keywords: ["uke kutoa damu ya kijivu", "bacterial vaginosis", "bv ni nini"], 
+    response: "Bacterial Vaginosis (BV) ni mvurugiko wa bakteria asili wa uke ambapo bakteria wabaya wanaongezeka kuliko wale wazuri. Dalili zake kuu ni ute mwingi wenye rangi ya kijivu au nyeupe, unaoambatana na harufu kali sana ya samaki, hasa baada ya tendo la ndoa." 
+},
+{ 
+    keywords: ["daktari wa wanawake", "gynecologist ni nini", "gynaecologist"], 
+    response: "Gynecologist (Daktari wa magonjwa ya akina mama) ni daktari bingwa aliyesomea na kubobea katika kushughulikia afya ya mifumo ya uzazi ya wanawake, ikiwa ni pamoja na uke, mji wa mimba, ovari, matiti, na masuala yote yanayohusu uzazi na ujauzito." 
+},
+{ 
+    keywords: ["uke kuwa baridi", "kukosa hisia ukeni", "uke kutosisimka"], 
+    response: "Kuhisi uke kuwa 'baridi' au kukosa hisia wakati wa tendo mara nyingi kunasababishwa na matatizo ya kisaikolojia kama msongo wa mawazo, uchovu mwingi, woga, migogoro na mwenzi wako, au mabadiliko makubwa ya homoni (kama baada ya uzazi au wakati wa kunyonyesha)." 
+},
+{ 
+    keywords: ["squirt ni nini", "mwanamke kukojoa maji", "squirting kibaolojia"], 
+    response: "Squirting (mwanamke kutoa majimaji mengi wakati wa kilele) hutokea pale tezi zilizopo karibu na njia ya mkojo (Skene's glands) zinaposimuliwa kwa nguvu na kutoa majimaji ya clear. Kibaolojia, sio kila mwanamke ana uwezo wa kufanya hivi, na yote ni kawaida kabisa." 
+},
+{ 
+    keywords: ["g spot ipo wapi", "g-spot ni nini", "g spot mwanamke"], 
+    response: "G-spot (Grafenberg Spot) ni eneo dogo lenye unyeti mkubwa wa neva linalopatikana ndani ya uke, kwenye ukuta wa mbele (upande wa kuelekea tumboni), umbali wa inchi 1 hadi 2 kutoka kwenye mlango wa uke. Kusisimua eneo hili humsaidia mwanamke kupata raha kubwa." 
+},
+{ 
+    keywords: ["vaginismus ni nini", "uke kujikaza", "uke kukataa kuingiliwa"], 
+    response: "Vaginismus ni hali isiyo ya hiyari ambapo misuli ya uke hujikaza kwa nguvu na kujifunga kabisa pale kitu chochote (kama uume au tampon) kinapojaribu kuingia. Hali hii husababishwa zaidi na hofu kubwa ya kisaikolojia, majeraha ya nyuma, au woga wa maumivu." 
+},
+{ 
+    keywords: ["hymen haichaniki", "bikira ngumu", "imperforate hymen"], 
+    response: "Imperforate Hymen ni tatizo la kibaolojia la nadra ambapo utando wa bikira unakuwa umefunga kabisa mlango wa uke bila kuwa na tundu hata kidogo. Hali hii hugundulika msichana akianza balehe, ambapo damu ya hedhi inashindwa kutoka nje na kujaa tumboni, inahitaji upasuaji mdogo hospitali." 
+},
+{ 
+    keywords: ["kuwasha nje ya uke", "mwasho kwenye vulva", "mashavu ya uke kuwasha"], 
+    response: "Mwasho unaotokea kwa nje kwenye mashavu ya uke (vulva) unaweza kusababishwa na kuvaa nguo mbichi, jasho kukaa kwa muda mrefu, mzio wa sabuni au pedi, au chawa wa sehemu za siri (pubic lice). Kuweka eneo hilo safi na kavu husaidia kupunguza tatizo." 
+},
+{ 
+    keywords: ["ute wa yai bichi", "ute wa kuvutika", "ute wa siku ya hatari"], 
+    response: "Ute wa uke unaovutika kama ute wa yai bichi na usio na rangi ni ishara ya wazi ya kupevuka kwa yai (Ovulation). Ute huu hutengenezwa maalum na mwili ili kuzisaidia mbegu za kiume kuogelea kwa urahisi kuelekea kwenye mji wa mimba kurutubisha yai." 
+},
+{ 
+    keywords: ["fistula ni nini", "fistula ya uzazi", "mkojo kutoka ukeni baada ya uzazi"], 
+    response: "Obstetric Fistula (Fistula ya uzazi) ni jeraha au tundu linalotokea kati ya uke na kibofu cha mkojo (au haja kubwa) linalosababishwa na uchungu wa muda mrefu uliopingamizwa wakati wa kujifungua. Hufanya mwanamke avuje mkojo au kinyesi bila yeye kuweza kudhibiti. Inatibika kwa upasuaji." 
+},
+{ 
+    keywords: ["pete ya uke", "vaginal ring", "uzazi wa mpango wa pete"], 
+    response: "Pete ya uke (Vaginal Ring) ni njia ya kisasa ya uzazi wa mpango ambapo pete ndogo ya plastiki laini huingizwa ndani ya uke na kukaa kwa wiki tatu. Inafanya kazi kwa kutoa homoni zinazozuia ovari kuachia yai, na hivyo kuzuia mimba." 
+},
+{ 
+    keywords: ["asali ukeni", "kuweka asali ukeni", "asali kusafisha uke"], 
+    response: "Kuweka asali ukeni kwa madai ya kutibu fangasi au kuongeza utamu ni hatari. Asali ina sukari ya asili (glucose), na sukari ndio chakula kikuu kinachofanya fangasi (Candida) wazalane kwa kasi ya ajabu. Kitendo hiki kitakusababishia maambukizi makali zaidi ya fangasi." 
+},
+{ 
+    keywords: ["uke unavuja maji mengi", "leukorrhea ni nini"], 
+    response: "Leukorrhea ni neno la kitiba linalomaanisha utokaji wa ute mwingi mweupe au wa njano hafifu ukeni. Hali hii huongezeka sana wakati wa ujauzito kutokana na kuongezeka kwa msukumo wa damu na homoni za uzazi maeneo ya nyonga, na ni salama kama hauwashi wala kunuka." 
+},
+{ 
+    keywords: ["kufuta uke", "kujisafisha baada ya haja kubwa", "kufuta kutoka nyuma kwenda mbele"], 
+    response: "Wakati wa kujisafisha baada ya haja kubwa au ndogo, mwanamke anapaswa kufuta kuanzia MBELE kuelekea NYUMA (from front to back). Ukifuta kuanzia nyuma kwenda mbele, utahamisha bakteria wabaya kutoka kwenye tundu la haja kubwa (anus) na kuwaingiza kwenye uke na njia ya mkojo, jambo linalosababisha UTI na BV." 
+},
+{ 
+    keywords: ["kujichua kwa wasichana", "punyeto ya kike", "wasichana kujichua"], 
+    response: "Kujichua kwa wasichana (masturbation) mara nyingi huhusisha kusisimua kisimi (clitoris) au kuingiza vidole ukeni. Kibaolojia haina madhara ya kimwili kama ugumba, lakini kama vidole au vifaa vinavyotumika sio visafi, inaweza kuingiza bakteria na kusababisha maambukizi makali ya uke na kibofu." 
+},
+{ 
+    keywords: ["uke kukauka ghafla", "ukavu wakati wa tendo"], 
+    response: "Uke kukauka ghafla wakati wa tendo la ndoa kunaweza kusababishwa na kupoteza hamu au msasuko wa hisia ghafla (kama kuna kitu kimekurahisisha au kukutisha), au kutokana na upungufu wa unyevu wa mwili (dehydration). Kunywa maji na kuweka akili sawa husaidia." 
+},
+{ 
+    keywords: ["atrophic vaginitis", "sauti ya uke baada ya kukoma kwa hedhi"], 
+    response: "Atrophic Vaginitis ni hali ambapo kuta za uke zinakuwa nyembamba, kavu, na kupata moto kutokana na mwili kupunguza uzalishaji wa homoni ya estrogen baada ya kukoma kwa hedhi (menopause). Hali hii husababisha maumivu makali wakati wa tendo na inatibika hospitali." 
+},
+// --- MASWALI YA ZIADA 40 KUHUSU KUENDAANA / MAANDALIZI YA TENDO (FOREPLAY) ---
+
+{ 
+    keywords: ["kuandaana ni nini", "maandalizi ya tendo", "foreplay ni nini", "maana ya foreplay", "kuandaana kabla ya mechi"], 
+    response: "Kuandaana (Foreplay) ni mfululizo wa vitendo vya kimwili na kihisia (kama vile kukumbatiana, kupatiana busu, kushikana, na kuzungumza maneno ya mahaba) vinavyofanyika kabla ya tendo lenyewe la ndoa. Lengo lake ni kuamsha hisia na kutayarisha miili kibaolojia." 
+},
+{ 
+    keywords: ["kazi ya kuandaana", "faida za foreplay", "kwanini mwanamke aandaliwe", "faida za kuandaana"], 
+    response: "Kibaolojia, maandalizi yanamsaidia mwanamke kutoa ute wa asili unaolainisha uke ili kuzuia maumivu na michubuko. Kwa wanaume, inasaidia kuongeza msukumo wa damu kwenye uume ili uweze kusimama vizuri na kwa muda mrefu." 
+},
+{ 
+    keywords: ["mwanamke kulainika", "mwanamke kulowana", "uke kuwa laini", "mwanamke kutoa ute wa hamu"], 
+    response: "Mwanamke kulainika au 'kulowana' ukeni hutokea pale anaposisimka kihisia na kimwili wakati wa maandalizi. Tezi za Bartholin zilizopo mlangoni mwa uke hutoa majimaji maalum ya asili yanayofanya uke uwe mtelezi tayari kwa ajili ya kupokea uume bila maumivu." 
+},
+{ 
+    keywords: ["muda wa kuandaana", "foreplay ifanyike kwa muda gani", "dakika ngapi za kuandaana", "kuandaana muda mrefu"], 
+    response: "Hakuna muda maalum uliowekwa kisheria, lakini tafiti za kibaolojia zinaonyesha mwanamke anahitaji angalau dakika 15 hadi 30 za maandalizi mazuri ili mwili wake ulowane na uwe tayari kabisa, tofauti na wanaume ambao miili yao huamka haraka ndani ya dakika chache." 
+},
+{ 
+    keywords: ["romance ni nini", "kufanya romance", "mahaba kabla ya tendo", "kufanya miondoko"], 
+    response: "Romance (Mahaba) ni pamoja na vitendo vinavyojenga ukaribu wa kihisia kati ya wapenzi. Hii inajumuisha kuangaliana machoni, kushikana mikono, kupeana masaji, na kuongea kwa sauti ya upole ya kimapenzi. Romance husaidia kuondoa msongo wa mawazo na hofu kabla ya tendo." 
+},
+{ 
+    keywords: ["maeneo yenye hisia mwanamke", "erogenous zones mwanamke", "wapi mwanamke anasisimka", "sehemu za kumshika mwanamke"], 
+    response: "Maeneo yenye neva nyingi za hisia (erogenous zones) kwa mwanamke ni pamoja na: shingo, nyuma ya masikio, chuchu za matiti, mapaja ya ndani, kitovu, na kiungo kikuu cha hisia ambacho ni kisimi (clitoris)." 
+},
+{ 
+    keywords: ["maeneo yenye hisia mwanamume", "erogenous zones mwanaume", "wapi mwanaume anasisimka", "sehemu za kumshika mwanaume"], 
+    response: "Wanaume pia wana maeneo yenye unyeti mkubwa mbali na uume. Maeneo hayo ni pamoja na: shingo, kichwa (kufanyiwa masaji laini), kifua na chuchu, mfuko wa korodani, na maeneo ya chini ya mgongo (nyonga)." 
+},
+{ 
+    keywords: ["kusugua kisimi", "kushika kisimi", "clitoris stimulation", "kumshika kisimi mwanamke"], 
+    response: "Kusisimua kisimi (clitoris) wakati wa maandalizi lazima kufanyike kwa upole sana kwa kutumia vidole vyenye unyevu (ute au vilainishi). Kisimi kina neva nyingi sana, hivyo kukishika kwa nguvu au kikiwa kikavu kunaweza kusababisha maumivu makali badala ya hisia." 
+},
+{ 
+    keywords: ["kunyonya matiti", "kunyonya chuchu", "kushika maziwa", "kunyonya ziwa mwanamke"], 
+    response: "Kunyonya na kuchezea chuchu za mwanamke wakati wa maandalizi huchochea uzalishaji wa homoni ya **Oxytocin** (homoni ya upendo na mahaba). Homoni hii husababisha mji wa mimba kusinyaa kidogo na kuongeza msukumo wa damu kwenda kwenye uke, jambo linaloongeza hamu." 
+},
+{ 
+    keywords: ["busu la shingo", "kunyonya shingo", "hickey ni nini", "kiss la shingo"], 
+    response: "Shingo ina neva nyingi za fahamu zilizo karibu na ngozi. Kubusu au kupapasa shingo kwa upole wakati wa maandalizi hupeleka ishara ya haraka kwenye ubongo kuamsha mfumo wa neva wa parasympathetic unaohusika na kusisimka kwa mwili." 
+},
+{ 
+    keywords: ["dirty talking", "maneno ya mahaba", "kuongea maneno ya siri", "maneno ya kitandani"], 
+    response: "Dirty talking au kuongea maneno ya mahaba kitandani ni mbinu ya kisaikolojia inayofanya kazi kubwa kwenye ubongo (ubongo ndio kiungo kikubwa zaidi cha uzazi). Kusikia sauti na maneno ya hamu kutoka kwa mwenzi huongeza mapigo ya moyo na kuchochea homoni za hamu." 
+},
+{ 
+    keywords: ["uke hautoi maji", "mwanamke kukausha", "hamu ipo lakini uke mkavu", "shida ya ukavu wakati wa maandalizi"], 
+    response: "Kama mwanamke ana hamu lakini uke bado ni mkavu, inaweza kuwa ni ishara ya maandalizi kuwa madogo sana, upungufu wa maji mwilini (dehydration), mabadiliko ya homoni, au matumizi ya uzazi wa mpango. Katika hali hii, matumizi ya vilainishi salama (lubricants) yanashauriwa." 
+},
+{ 
+    keywords: ["lubricants ni nini", "vilainishi vya uke", "k-y jelly", "mafuta ya kufanyia mapenzi", "lubricant salama"], 
+    response: "Vilainishi (Lubricants) ni majimaji maalum ya kiwanda yanayotumika kuongeza ute ukeni. Inashauriwa kutumia vilainishi vyenye asili ya maji (**water-based lubricants** kama KY Jelly). Kuepuka kutumia mate mara kwa mara, mafuta ya mgando (Vaseline), au baby oil kwa sababu vinakaribisha fangasi na kuharibu condom." 
+},
+{ 
+    keywords: ["mate kama kilainishi", "kuweka mate ukeni", "kutumia mate kufanya mapenzi", "madhara ya mate ukeni"], 
+    response: "Kutumia mate kama kilainishi wakati wa maandalizi au tendo ni tabia isiyo salama. Mate yana bakteria na vimeng'enya vya mmeng'enyo wa chakula kutoka kinywani ambavyo vikiingia ukeni vinaharibu pH ya uke na kusababisha maambukizi ya fangasi na Bacterial Vaginosis (BV)." 
+},
+{ 
+    keywords: ["mwanamke kuwahi kufika kileleni kwenye maandalizi", "mwanamke kukojoa wakati wa maandalizi", "kileleni kwenye foreplay"], 
+    response: "Ni jambo la kawaida kabisa na la kiafya kwa mwanamke kufika kileleni wakati wa maandalizi (foreplay) kupitia kusisimuliwa kisimi au matiti. Hii haimzuii kuendelea na tendo lenyewe, kwani wanawake wana uwezo wa kufika kileleni mara nyingi zaidi (multiple orgasms)." 
+},
+{ 
+    keywords: ["mwanaume kuwahi kukojoa kwenye maandalizi", "kuwahi kutoa mbegu wakati wa foreplay", "mwanaume kumwaga akishikwa"], 
+    response: "Ikiwa mwanaume anatoa mbegu za kiume mapema sana wakati wa maandalizi kabla hata ya kuingiza uume (premature ejaculation kali), mara nyingi husababishwa na unyeti mkubwa wa neva au wasiwasi (performance anxiety). Mazoezi ya Kegel na kujenga utulivu wa akili husaidia." 
+},
+{ 
+    keywords: ["kukosa hamu ya tendo", "low libido mwanamke", "mwanamke hana hamu kabisa", "kukosa mzuka wa mechi"], 
+    response: "Kukosa hamu ya tendo (Low Libido) husababishwa na mambo kama: uchovu mwingi wa mwili, msongo wa mawazo (stress), upungufu wa homoni ya estrogen au testosterone, migogoro ya mahusiano, au athari za kisaikolojia. Kupumzika na lishe bora huchangia kurudisha hamu." 
+},
+{ 
+    keywords: ["masaji ya kimapenzi", "erotic massage", "kuchua mwili kabla ya tendo", "masaji kitandani"], 
+    response: "Erotic massage (masaji ya kimapenzi) huhusisha kumchua mwenzi wako mwili mzima kwa kutumia mafuta yenye harufu nzuri, kwa kugusa ngozi kwa upole. Hii inasaidia kulegeza misuli iliyokaza, kushusha homoni ya stress (cortisol), na kupandisha homoni ya hamu (dopamine)." 
+},
+{ 
+    keywords: ["mazingira ya tendo", "chumba cha kulala mapenzi", "kuandaa chumba kabla ya tendo", "mwanga wa chumbani"], 
+    response: "Mazingira yana mchango mkubwa kisaikolojia. Chumba kikiwa safi, chenye harufu nzuri, kisicho na fujo, na chenye mwanga hafifu (dim light) husaidia ubongo wa mwanamke kuzalisha homoni za utulivu na mahaba, na kumfanya asisizimke kwa urahisi zaidi." 
+},
+{ 
+    keywords: ["woga wa tendo", "hofu ya kufanya mapenzi", "msichana kuogopa mechi", "woga wa maumivu ya tendo"], 
+    response: "Hofu ya maumivu (hasa kwa bikira au waliowahi kuumia nyuma) hufanya misuli ya uke ijikaze yenyewe (vaginismus). Njia pekee ya kushinda hili ni kufanya maandalizi marefu sana ya kisaikolojia na kimwili ili uke ulainike na kutanuka kwa amani." 
+},
+{ 
+    keywords: ["kushikana mikono", "kushika viganja", "kugusa ngozi", "skin to skin contact"], 
+    response: "Kugusana ngozi kwa ngozi (Skin-to-skin contact) wakati wa maandalizi huchochea neva za pembezoni mwa mwili kutoa ishara ya haraka ya usalama na ukaribu, jambo linaloshusha shinikizo la damu na kuandaa mwili kwa ajili ya ushirikiano wa karibu." 
+},
+{ 
+    keywords: ["kuoga pamoja", "kuoga kabla ya tendo", "usafi wa miili kabla ya tendo"], 
+    response: "Kuoga pamoja kabla ya tendo ni sehemu nzuri sana ya maandalizi. Mbali na kuhakikisha usafi wa maeneo ya siri (kuepuka harufu mbaya na bakteria), maji ya uvuguvugu yanasaidia kutanua mishipa ya damu na kuongeza mzunguko wa damu mwilini." 
+},
+{ 
+    keywords: ["kushika makalio", "kushika viuno", "kushikana nyonga"], 
+    response: "Maeneo ya nyonga na makalio yana mishipa mikubwa ya neva inayoungana moja kwa moja na viungo vya uzazi. Kushikana au kupapasa maeneo haya wakati wa maandalizi huamsha neva za uzazi kwa haraka na kuleta msisimko wa chini kwa chini." 
+},
+{ 
+    keywords: ["ubongo na mapenzi", "kiungo kikuu cha hisia", "saikolojia ya foreplay"], 
+    response: "Kibaolojia, ubongo ndio kiungo namba moja cha uzazi. Kama akili ya mtu haijatulia, ina mawazo ya kazi, au hofu ya kupata mimba/magonjwa, mwili hauwezi kusisimka hata kukiwa na maandalizi ya kimwili ya namna gani. Utulivu wa akili ni kipaumbele." 
+},
+{ 
+    keywords: ["vyakula vya kuongeza hamu", "aphrodisiacs ni nini", "vyakula vya foreplay", "kula nini upate hamu"], 
+    response: "Vyakula vinavyoongeza hamu ya tendo (Aphrodisiacs) ni vile vyenye madini ya Zinc, L-Arginine, na Antioxidants. Mifano ni pamoja na: tikiti maji, ndizi, chokoleti nyeusi (dark chocolate), karanga, dagaa, na vyakula vya baharini (oysters). Husaidia kuongeza msukumo wa damu." 
+},
+{ 
+    keywords: ["mwanaume kutosimama vizuri", "uume kuregea wakati wa maandalizi", "shida ya kusimama foreplay"], 
+    response: "Ikiwa uume unasimama na kuregea ghafla wakati wa maandalizi, mara nyingi inatokana na kupoteza umakini wa kisaikolojia (wazo la ghafla la hofu au stress), uchovu wa misuli, au kuanza kwa matatizo ya mishipa ya damu. Mazingira tulivu na kutohama kimawazo husaidia." 
+},
+{ 
+    keywords: ["mzunguko wa damu kwenye uke", "vasocongestion ni nini"], 
+    response: "Vasocongestion ni mchakato wa kibaolojia ambapo tishu za uke na kisimi zinajaa damu wakati wa maandalizi. Hii inafanya uke uongezeke ukubwa kidogo, kuta zake zifure kwa damu safi, na kusababisha utokaji wa majimaji ya kulainisha." 
+},
+{ 
+    keywords: ["kunyonya vidole vya miguu", "foot fetish mapenzi", "kushika miguu"], 
+    response: "Kwa baadhi ya watu, miguu na vidole vya miguu vina neva nyingi zinazoweza kusisimka vikitoneshwa (foot fetish). Hili ni jambo la kisaikolojia na kineva linaloweza kutumika kama sehemu ya maandalizi ikiwa wapenzi wote wawili wanaliridhia." 
+},
+{ 
+    keywords: ["kuchuchumia", "mazoezi ya squat kuongeza hamu", "squats afya ya uzazi"], 
+    response: "Kufanya mazoezi ya 'squats' au kuchuchumia mara kwa mara huimarisha misuli ya nyonga na mapaja. Hii inasaidia kuongeza mzunguko mkubwa wa damu maeneo ya siri, jambo linalomfanya mwanamke au mwanaume asisizimke haraka zaidi wakati wa maandalizi." 
+},
+{ 
+    keywords: ["kushika ndevu", "kuchezea ndevu mwanaume", "kushika kifua cha mwanaume"], 
+    response: "Wanaume wengi husisimka sana pindi wanawake wanapochezea ndevu zao, nywele za kifuani, au nywele za kichwani wakati wa maandalizi. Vendo hivi vinachochea utokaji wa homoni ya **Dopamine** inayomfanya ajisikie vizuri na mwenye nguvu." 
+},
+{ 
+    keywords: ["kufuta jasho", "kugusana pumzi", "pumzi ya mapenzi"], 
+    response: "Kusikia pumzi ya moto ya mwenzi wako karibu na shingo au uso wako wakati wa maandalizi ni kichocheo kikubwa cha neva za fahamu (sensory receptors). Inapeleka taarifa ya haraka kwenye mfumo wa limbi (limbic system) kwenye ubongo unaoendesha hisia." 
+},
+{ 
+    keywords: ["kumwandaa mwanaume", "jinsi ya kumwandaa mwanaume", "mwanaume anaandaliwaje"], 
+    response: "Kumwandaa mwanaume kunahusisha kumshika maeneo yenye hisia (shingo, kifua, korodani kwa upole), kumwambia maneno ya kumsifia nguvu na muonekano wake, na kumpasasa uume kwa upole kwa mkono ulowana. Hii inamjengea ujasiri mkubwa." 
+},
+{ 
+    keywords: ["kumwandaa mwanamke", "jinsi ya kumwandaa mwanamke", "mwanamke anaandaliwaje"], 
+    response: "Kumwandaa mwanamke kunaanza na maneno mazuri kabla hata ya kugusana, kisha kufuatiwa na mabusu laini ya mdomo na shingo, kupapasa matiti na chuchu, kushika mapaja ya ndani, na mwisho kusisimua kisimi kwa upole mkubwa kwa vidole safi vilivyolowana." 
+},
+{ 
+    keywords: ["kondom na foreplay", "kuvaa kondom wakati gani", "kondom kwenye maandalizi"], 
+    response: "Kondom inapaswa kuvaliwa mara baada ya maandalizi kukamilika na uume ukiwa umesimama kikamilifu, kabla kabisa ya uume kugusana au kuingia ndani ya uke. Hii inazuia maambukizi ya magonjwa na inakinga dhidi ya majimaji ya awali (pre-cum) yenye mbegu." 
+},
+{ 
+    keywords: ["pre cum ni nini", "majimaji kabla ya kumwaga", "maji ya mbele ya mwanaume", "mimba ya pre-cum"], 
+    response: "Pre-cum (majimaji ya awali) ni majimaji ya clear yanayotoka kwenye uume wakati wa maandalizi yakizalishwa na tezi za **Cowper**. Kazi yake ni kusafisha njia ya mkojo iwe salama kwa mbegu kupita. Majimaji haya yanaweza kubeba mbegu chache za kiume na yanaweza kusababisha mimba yakigusa uke." 
+},
+{ 
+    keywords: ["kushika kiuno", "kushika mgongo wa chini", "sacrum neva"], 
+    response: "Eneo la mgongo wa chini karibu na nyonga (sacral region) lina neva nyingi zinazodhibiti viungo vya uzazi vya ndani. Kupapasa au kukanda eneo hili kwa upole wakati wa maandalizi huamsha hisia za uzazi kwa haraka na kuondoa uchovu." 
+},
+// --- MASWALI YA ZIADA 15: KUZUIA MIMBA KWENYE MAHUSIANO (Maswali 1-15) ---
+
+{ 
+    keywords: ["kuzuia mimba", "jinsi ya kuepuka mimba", "njia za uzazi wa mpango", "kujikinga na mimba"], 
+    response: "Njia salama na za kisayansi za kuzuia mimba ni pamoja na: matumizi sahihi ya kondom kila mnaposhiriki tendo, vidonge vya kila siku, sindano za miezi 1 au 3, vijiti vya mkononi (implants), au vitanzi (IUD). Ni muhimu kutembelea kliniki ya uzazi wa mpango kupata ushauri wa njia inayofaa mwili wako." 
+},
+{ 
+    keywords: ["kucheza na kalenda", "siku za hatari mwanamke", "siku salama za kufanya mapenzi", "kalenda ya hedhi", "calendar method"], 
+    response: "Njia ya kalenda inahusisha kuepuka tendo la ndoa wakati wa siku za hatari (siku ambazo yai hupevuka—ovulation). Kwa mwanamke mwenye mzunguko thabiti wa siku 28, siku za hatari ni kati ya siku ya 11 hadi ya 18 tangu siku ya kwanza ya kuingia hedhi. Njia hii inahitaji umakini mkubwa sana na mzunguko usiocheza." 
+},
+{ 
+    keywords: ["p2 ni nini", "dawa ya dharura ya mimba", "emergency contraceptive pill", "vidonge vya dharura", "kunywa p2"], 
+    response: "P2 (Postinor-2) ni kidonge cha dharura cha kuzuia mimba kinachopaswa kuliwa ndani ya masaa 72 (siku 3) baada ya kushiriki tendo bila kinga. Inafanya kazi kwa kuchelewesha yai kupevuka. Isitumiwe kama njia ya kila siku, bali kwa dharura tu, kwani ikitumiwa hovyo huvuruga mzunguko wa hedhi." 
+},
+{ 
+    keywords: ["kuishia nje", "kutoa uume kabla ya kumwaga", "withdrawal method", "kumwaga nje", "pull out method"], 
+    response: "Njia ya kutoa uume kabla ya kumwaga (withdrawal/pull-out) ina ulinzi mdogo (karibu 78%). Sababu ni kwamba, wakati wa maandalizi na tendo, uume hutoa majimaji ya awali (pre-cum) ambayo yanaweza kubeba mbegu chache za kiume na kusababisha mimba hata kama mwanaume amemwaga nje kabisa." 
+},
+{ 
+    keywords: ["mimba ya mara ya kwanza", "kufanya mapenzi mara ya kwanza unapata mimba", "bikira anapata mimba"], 
+    response: "Ndiyo, msichana anaweza kushika mimba hata akishiriki tendo la ndoa kwa mara ya kwanza kabisa maishani mwake, au hata kama ni bikira (ilimradi utando una tundu la kupitisha damu). Kibaolojia, ukichagua kushiriki tendo bila kinga wakati yai limepevuka, mimba hutungwa bila kujali ni mara ya ngapi." 
+},
+{ 
+    keywords: ["kondom kupasuka", "kondom imepasuka ndani", "condom imeteleza ukeni"], 
+    response: "Kondom ikipasuka au kuteleza ndani ya uke wakati wa tendo, kuna hatari ya mbegu kuingia na kusababisha mimba. Katika hali hii, unapaswa kutumia vidonge vya dharura (kama P2) haraka iwezekanavyo ndani ya masaa 72, na baada ya wiki mbili unaweza kufanya kipimo cha mimba (URT) kujihakikishia." 
+},
+{ 
+    keywords: ["kunywa chai ya rangi", "chai ya rangi inazuia mimba", "kujisafisha na coca cola", "kunywa ash", "dawa za kienyeji kuzuia mimba"], 
+    response: "Kunywa chai ya rangi ya moto sana, kujisafisha na koka kola (condom ya soda), au kunywa majivu BAADA ya tendo **HAKUZUIi** mimba hata kidogo. Hizi ni imani potofu za mtaani. Mbegu za kiume husafiri kwa kasi sana kwenda ndani ya sekunde chache baada ya kumwagika, na njia hizo za kienyeji zinaweza tu kukuletea vidonda vya tumbo au kuharibu pH ya uke wako." 
+},
+{ 
+    keywords: ["vijiti vya mkononi", "njia ya kijiti", "implants ni nini", "kupandikiza kijiti"], 
+    response: "Kijiti cha mkononi (implant) ni kifaa kidogo laini cha plastiki kinachowekwa chini ya ngozi ya mkono wa juu wa mwanamke. Hutoa homoni ya *progestin* kwa kiwango kidogo kidogo kuzuia ovari kuachia mayai. Inakinga mimba kwa asilimia 99 kwa muda wa miaka 3 hadi 5, na unaweza kukitolea muda wowote ukitaka kupata mtoto." 
+},
+{ 
+    keywords: ["vitanzi", "iud ni nini", "kitanzi cha uzazi wa mpango", "loop ya uzazi"], 
+    response: "Kitanzi (IUD) ni kifaa kidogo chenye umbo la herufi 'T' kinachowekwa na mtaalamu wa afya ndani ya mji wa mimba (uterus). Kitanzi cha shaba (Copper IUD) huzuia mbegu za kiume kufikia yai na kinaweza kukaa na kukukinga dhidi ya mimba kwa miaka 5 hadi 10 bila kuvuruga homoni zako." 
+},
+{ 
+    keywords: ["vidonge vya kila siku", "microgynon ni nini", "kumeza vidonge kila siku"], 
+    response: "Vidonge vya kila siku vya uzazi wa mpango (Oral Contraceptive Pills) unameza kidonge kimoja kila siku kwa wakati ule ule mmoja bila kusahau. Vinafanya kazi kwa kuzuia upevukaji wa yai na kufanya ute wa uzazi ukeni uwe mzito ili mbegu zishindwe kupita. Ukisahau kumeza, ulinzi wake unashuka." 
+},
+{ 
+    keywords: ["madhara ya uzazi wa mpango", "uzazi wa mpango unaleta ugumba", "kijiti kinaleta kansa"], 
+    response: "Njia za uzazi wa mpango za kisayansi **hazisababishi** ugumba wa kudumu wala kansa. Athari zake za kawaida ni mabadiliko ya muda mfupi ya hedhi (kama kupishana kwa siku, hedhi kuwa chache au kukata kabisa, au madoadoa) ambayo huisha mwili ukizoea au unapoacha kutumia njia hiyo." 
+},
+{ 
+    keywords: ["shiriki tendo wakati wa period", "kufanya mapenzi ukiwa kwenye period unapata mimba", "mimba wakati wa hedhi"], 
+    response: "Uwezekano wa kupata mimba ukiwa kwenye hedhi (period) ni mdogo sana lakini **upo**. Kama mwanamke ana mzunguko mfupi wa siku (kama siku 21-24), na akashiriki tendo mwishoni mwa hedhi yake, mbegu za kiume zinaweza kuishi ndani ya uke hadi siku 5 na kukutana na yai litakalopevuka mapema baada ya period kuisha." 
+},
+{ 
+    keywords: ["uzazi wa mpango na umri mdogo", "msichana mdogo kutumia uzazi wa mpango", "sijazaa naweza kutumia uzazi wa mpango"], 
+    response: "Msichana yeyote aliyevunja ungo (balehe) anaweza kutumia njia za uzazi wa mpango hata kama hajawahi kuzaa mtoto hapo nyuma. Njia hizi hazizuii kupata watoto baadae; ukitaka kushika mimba unaacha tu kutumia na mfumo wako wa uzazi unarudi kama kawaida." 
+},
+{ 
+    keywords: ["kuongelea uzazi wa mpango na mpenzi", "jinsi ya kumwambia mpenzi wangu kuhusu kondom", "kumwambia mvulana wangu tujilinde"], 
+    response: "Katika mahusiano imara na yenye upendo, ni muhimu kuwa wawazi na kuzungumza kwa amani kuhusu usalama wenu. Unaweza kumwambia: 'Kwasababu tunapendana sana na tuna malengo makubwa ya baadae, naomba tutumie kinga (kondom) kila wakati ili tuepuke kupata mimba itakayotuharibia masomo au mipango yetu'." 
+},
+{ 
+    keywords: ["kondom na magonjwa", "kondom inalinda mimba na nini", "faida za condom mara mbili"], 
+    response: "Kondom ndiyo njia pekee ya uzazi wa mpango inayofanya kazi mbili kwa wakati mmoja (**Dual Protection**): inazuia ujauzito usiotarajiwa kwa asilimia 98 na pia inawakinga ninyi wawili dhidi ya maambukizi ya magonjwa ya zinaa (STIs) ikiwemo VVU/UKIMWI." 
+},
+// --- MASWALI YA ZIADA 20: JINSI YA KUCHUKUA HATUA BAADA YA KUPATA MIMBA YA BAHATI MBAYA ---
+
+{ 
+    keywords: ["nimepata mimba kwa bahati mbaya", "nna mimba ya bahati mbaya", "mimba imeingia kwa bahati mbaya", "nifanye nini nimepata mimba"], 
+    response: "Kwanza kabisa, tuliza akili yako na usipaniki. Kupata mimba kwa bahati mbaya ni jambo linalotokea, na sio mwisho wa maisha au malengo yako. Hatua ya kwanza kabisa ni kukubali ukweli wa hali uliyonayo, kuepuka kufanya maamuzi ya dharura ya hatari (kama kunywa madawa ya kienyeji), na kutafuta mtu mzima unayemwamini ili akusaidie." 
+},
+{ 
+    keywords: ["dalili za mimba changanga", "nitajuaje nna mimba", "dalili za kushika mimba siku za kwanza", "period kuchelewa"], 
+    response: "Dalili kuu ya kwanza ni hedhi (period) kuchelewa au kutoingia kabisa. Dalili zingine za awali ni pamoja na: matiti kujaa na kuuma yakiguswa, kichefuchefu (hasa asubuhi), uchovu mwingi usio na sababu, kukojoa mara kwa mara, na kubadilika kwa hisia (mood swings). Njia pekee ya uhakika ni kufanya kipimo cha mkojo." 
+},
+{ 
+    keywords: ["kipimo cha mimba cha mkojo", "upt ni nini", "kupima mimba nyumbani", "pregnancy test strips"], 
+    response: "Kipimo cha mkojo cha nyumbani (UPT - Urinary Pregnancy Test) kipo kwa mfumo wa vijiti na vinapatikana duka la dawa (pharmacy) kwa bei nafuu sana. Unashauriwa kupima kwa kutumia mkojo wa kwanza wa asubuhi kwa sababu unakuwa na kiwango kikubwa cha homoni ya **hCG** inayothibitisha uwepo wa ujauzito." 
+},
+{ 
+    keywords: ["jinsi ya kutoa mimba", "dawa ya kutoa mimba", "utoaji mimba kienyeji", "kutoa mimba salama", "kutoa mimba nyumbani"], 
+    response: "Kutoa mimba kienyeji kwa kutumia mitishamba, vidonge vya mtaani, au kuingiza vitu vyenye ncha kali ukeni ni hatari sana na ni kinyume cha sheria. Kitendo hiki kinaweza kusababisha ugonjwa mkali wa PID, uke na mji wa mimba kuchubuka na kuoza, kuvuja damu bila kukata, kifo, au ugumba wa maisha yako yote unaoleta majonzi makubwa baadae." 
+},
+{ 
+    keywords: ["kuwaambia wazazi nna mimba", "wazazi wangu wataniua nna mimba", "nitawaambiaje nyumbani nna mimba", "woga wa kuwaambia wazazi"], 
+    response: "Ni kawaida kuogopa sana kuwaambia wazazi. Ili kurahisisha hili, mtafute mtu mzima wa karibu unayemwamini (kama shangazi, mjomba, mwalimu wa malezi, au kiongozi wa dini) na umwambie yeye kwanza. Mtu huyo atakusaidia kukaa na wazazi wako na kukuvusha kwenye mazungumzo hayo kwa amani zaidi bila vurugu." 
+},
+{ 
+    keywords: ["mpenzi wangu amenikataa nna mimba", "mvulana amenikataa baada ya kupata mimba", "kamataa mimba"], 
+    response: "Ikiwa kijana aliyekupa mimba amekukataa au amekimbia, usimlazimishe wala usikate tamaa. Lenga nguvu zako katika kujitunza wewe na afya yako. Kumbuka kuwa thamani yako haitegemei yeye; unao uwezo wa kusimama imara na kulea mtoto wako au kupata msaada kutoka kwa familia yako na jamii inayokuzunguka." 
+},
+{ 
+    keywords: ["mimba na shule", "kufukuzwa shule kwa mimba", "kurudi shule baada ya kujifungua", "kusoma na mimba"], 
+    response: "Hivi sasa nchini Tanzania, Serikali inaruhusu wasichana waliopata ujauzito wakiwa shuleni kurudi kuendelea na masomo yao baada ya kujifungua (Re-entry Policy). Kwa hiyo, kupata mimba hakumaanishi ndoto zako za elimu zimekufa; utajifungua salama na baadae utarudi shuleni kutimiza malengo yako ya kuwa daktari, mwalimu, au mhandisi." 
+},
+{ 
+    keywords: ["msongo wa mawazo wa mimba ya utotoni", "natamani kujiua nna mimba", "stress za mimba ya dharura"], 
+    response: "Kuhisi upweke na msongo mkali wa mawazo ni jambo la kawaida, lakini kujiua au kujiumiza sio suluhisho. Maisha yako ni ya thamani kubwa sana mbele za Mungu na jamii. Tafuta washauri wa saikolojia hospitalini au zahanati ya karibu (Guidance and Counseling) ili upate msaada wa kurejesha furaha na matumaini yako." 
+},
+{ 
+    keywords: ["kliniki ya wajawazito", "kuanza kliniki", "antenatal care ni nini", "lini nianze kliniki"], 
+    response: "Mara tu unapogundua una mimba, unashauriwa kuanza kliniki ya wajawazito (Antenatal Care) mapema ndani ya miezi mitatu ya kwanza (first trimester). Kliniki itakusaidia kupata vipimo vya afya, vidonge vya kuongeza damu (Folic Acid/Iron), na chanjo za kumlinda mtoto wako aliye tumboni." 
+},
+{ 
+    keywords: ["vyakula vya mama mjamzito", "mjamzito ale nini", "lishe ya mimba changanga"], 
+    response: "Mama mjamzito anapaswa kula mlo kamili unaojumuisha: mboga za majani (kama mchicha kuongeza damu), matunda (kwa ajili ya vitamini), nafaka zisizokobolewa, maziwa, mayai, na samaki au nyama kwa ajili ya protini ya kukuza tishu za mtoto. Pia, kunywa maji mengi safi kila siku ni lazima." 
+},
+{ 
+    keywords: ["vitu vya kuepuka ukiwa mjamzito", "mambo hatari kwa mjamzito", "madhara kwa mimba"], 
+    response: "Ukiwa mjamzito, ni marufuku kabisa kunywa pombe, kuvuta sigara, au kumeza dawa yoyote ya duka bila kuandikiwa na daktari wa hospitali. Pia, epuka kubeba vitu vizito sana au kufanya kazi ngumu kupitiliza zinazoweza kusababisha mishtuko kwenye mji wa mimba." 
+},
+{ 
+    keywords: ["mimba inayumba", "kutoka damu ukiwa mjamzito", "dalili za hatari kwenye mimba", "tumbo la mimba kuuma sana"], 
+    response: "Dalili za hatari wakati wa ujauzito zinazohitaji kwenda hospitali ya dharura ni pamoja na: kutoka damu ukeni (hata kama ni kidogo), maumivu makali sana ya chini ya tumbo yanayofanana na kukaza, kuvimba uso na mikono ghafla, homa kali, au mtoto kuacha kucheza tumboni (kwa mimba kubwa)." 
+},
+{ 
+    keywords: ["h hCG homoni", "homoni ya mimba"], 
+    response: "hCG (Human Chorionic Gonadotropin) ni homoni maalum inayozalishwa na seli za kondo la nyuma (placenta) mara baada ya yai lililorutubishwa kujishikiza kwenye ukuta wa mji wa mimba. Homoni hii ndiyo inayotambuliwa na vijiti vya kupimia mimba ili kuonyesha majibu ya 'mstari miwili'." 
+},
+{ 
+    keywords: ["miezi mitatu ya kwanza", "first trimester", "mabadiliko ya miezi 3 ya kwanza"], 
+    response: "First Trimester ni kipindi cha kuanzia wiki ya 1 hadi wiki ya 12 ya ujauzito. Hiki ni kipindi muhimu sana kibaolojia kwa sababu ndipo viungo vikuu vya mtoto (kama moyo, ubongo, na mifumo ya neva) vinapoundwa, na ndio kipindi ambacho mama hupata kichefuchefu kikubwa (morning sickness)." 
+},
+{ 
+    keywords: ["morning sickness", "kichefuchefu cha asubuhi", "kutapika mjamzito"], 
+    response: "Morning Sickness ni hali ya kujisikia kichefuchefu na kutapika inayowasumbua wajawazito wengi kwenye miezi ya kwanza. Husababishwa na kuongezeka kwa kasi kwa homoni za estrogen na hCG. Ili kupunguza hali hii, kula chakula kidogo kidogo mara kwa mara, na epuka vyakula vyenye mafuta mengi au harufu kali." 
+},
+{ 
+    keywords: ["mimba kuharibika kwa stress", "stress inaweza kutoa mimba", "msongo wa mawazo unaharibu mimba"], 
+    response: "Msongo mkali wa mawazo na hofu ya kisaikolojia huchochea mwili kutoa homoni ya **Cortisol** kwa wingi sana. Kiwango kikubwa cha cortisol kinaweza kuzuia mzunguko mzuri wa damu kwenda kwenye kondo la nyuma na kuta za mji wa mimba, jambo linaloongeza hatari ya mimba kuharibika au mtoto kuzaliwa kabla ya wakati (njiti)." 
+},
+{ 
+    keywords: ["sheria ya matunzo ya mtoto Tanzania", "baba mtoto kukataa kutoa matunzo", "sheria ya mtoto 2009"], 
+    response: "Kisheria nchini Tanzania kupitia Sheria ya Mtoto ya Mwaka 2009 (Law of the Child Act, 2009), mzazi wa kiume ana wajibu wa kisheria kutoa matunzo ya mtoto (chakula, matibabu, malazi, na elimu) hata kama hajamfunga ndoa mama wa mtoto. Ukikumbana na changamoto hii, unaweza kupata msaada kutoka Dawati la Jinsia la Polisi au Maafisa Ustawi wa Jamii." 
+},
+{ 
+    keywords: ["mimba ya siri", "kuficha mimba", "madhara ya kuficha mimba tumboni"], 
+    response: "Kuficha mimba kwa kuvaa mikanda ya kubana tumbo au kutosema nyumbani na kutokwenda kliniki ni hatari kwa usalama wako na wa mtoto. Kufanya hivyo kunakunyima fursa ya kupata chanjo na dawa za kuongeza damu, na kunaweza kusababisha matatizo makubwa wakati wa kujifungua." 
+},
+{ 
+    keywords: ["malezi ya mtoto", "nitalea vipi mtoto nikiwa mdogo"], 
+    response: "Kulea mtoto ukiwa bado mdogo kunahitaji msaada mkubwa wa familia (wazazi au walezi wako). Kubali makosa yaliyopita, kuwa mpole, na ushirikiane nao kwa karibu kujifunza jinsi ya kunyonyesha, kusafisha, na kumtunza mtoto huku ukiendelea kujipanga kurudi shuleni kutimiza ndoto zako." 
+},
+// --- MASWALI YA ZIADA 20: MSICHANA ANASHINDWA KUMWAMBIA MVULANA ANAMPENDA (Maswali 1-20) ---
+
+{ 
+    keywords: ["namwambiaje mvulana nampenda", "jinsi ya kumtongoza mvulana", "namna ya kumwambia crush nampenda", "jinsi ya kumfungukia kaka nampenda"], 
+    response: "Kumwambia mvulana unampenda hakuhitaji nguvu nyingi! Unaweza kuanza kwa kuwa karibu naye kama rafiki, kisha mpe sifa za dhati (compliments) kuhusu anavyovaa au anavyoongea. Siku mkikaa wawili, unaweza kumwambia kwa utani wenye ukweli: 'Unajua huwa najisikia amani sana nikiwa na wewe, na nna hisia za tofauti kwako.' Angalia anavyopokea!" 
+},
+{ 
+    keywords: ["naona aibu kumwambia nampenda", "aibu inazuia kumwambia mwanaume", "nashindwa kumwambia mwanaume hisia zangu"], 
+    response: "Aibu ni hali ya kawaida kabisa kisaikolojia, hasa kwa msichana kwa sababu jamii imetuzoesha kuwa mwanaume ndio anapaswa kuanza. Lakini kumbuka, nyakati zimebadilika na hisia hazina mwenyewe. Kama aibu ya kuongea uso kwa uso ni kubwa, jaribu kutumia ujumbe wa maandishi (text) wa taratibu au mtumie wimbo unaoelezea hisia zako umwambie ausikilize." 
+},
+{ 
+    keywords: ["nitajuaje kama na yeye ananipenda", "dalili mwanaume anakupenda", "nitajuaje mwanaume ana crush na mimi", "ishara za mvulana kukuzimia"], 
+    response: "Mvulana anayekupenda utamjua kwa mambo haya: anapenda kukuangalia machoni na kutabasamu, anatafuta sababu za kuwa karibu na wewe, anajibu text zako haraka, anakujali na kukuuliza kama umekula au umeifikia salama, na akiongea na wewe anakuwa mnyenyekevu au anajigamba kidogo ili uone ana sifa nzuri." 
+},
+{ 
+    keywords: ["msichana kuanza kumtongoza mwanaume", "mwanamke akianza kueleza hisia zake anaonekana muhuni", "mwanamke kuanza kupenda"], 
+    response: "Hapana, mwanamke kueleza hisia zake sio uhuni hata kidogo! Ni ishara ya kujiamini na kujua unachokitaka maishani. Siri kubwa iko kwenye **lugha na adabu** unayotumia. Ukimwambia kwa heshima na msimamo, mwanaume makini atakuheshimu sana kwa ujasiri wako." 
+},
+{ 
+    keywords: ["akinizibia nifanyeje", "nikaambiwa sina hisia na wewe nifanyeje", "kuogopa kukataliwa na crush", "woga wa kurejectiwa"], 
+    response: "Woga wa kukataliwa (rejection) unamfanya kila mtu aogope. Lakini kumbuka: kukataliwa hakupunguzi uzuri wako wala thamani yako. Ni bora kujua ukweli mapema ili kama hakupendi, uondoe akili yako kwake na uendelee na maisha yako kuliko kukaa na siri inayokuumiza moyoni kila siku." 
+},
+{ 
+    keywords: ["namtumiaje text ya kumvutia", "ujumbe wa kumwambia mvulana unampenda", "text za mahaba kwa crush"], 
+    response: "Unaweza kumtumia text fupi na ya kistaarabu isiyo na shinikizo, mfano: 'Mambo vipi [Jina lake], nilikuwa nawaza tu jinsi unavyokuwaga na mawazo mazuri darasani/kazini. Huwa ninafurahia sana uwepo wako kusema ukweli. Uwe na siku njema!'" 
+},
+{ 
+    keywords: ["ana mpenzi mwingine nitamwambiaje", "crush ana mwanamke wake tayari", "kumpenda mtu mwenye mtu wake"], 
+    response: "Ikiwa mvulana ana mpenzi mwingine na wana furaha, ni vizuri kuheshimu mahusiano yao na kuweka hisia zako pembeni kwa muda ili uepuke kuingia kwenye migogoro au kuumia. Endelea kuwa rafiki wa kawaida huku ukijipa nafasi ya kukutana na watu wengine ambao wako huru." 
+},
+{ 
+    keywords: ["mwanaume shy kumwambia nampenda", "jinsi ya kumtongoza mwanaume mwenye aibu", "mvulana muoga wa wasichana"], 
+    response: "Wanaume wenye aibu (shy guys) huwa wanaogopa sana kukataliwa, kwa hiyo wanaweza kuwa wanakupenda lakini hawawezi kusema. Hapa wewe msichana unapaswa kuchukua usukani. Mtengenezee mazingira ya utulivu (mkiwa wawili tu) na uanze kumgusa kidogo mikono au kumshika bega wakati mnaongea ili ajisikie yuko salama kufunguka." 
+},
+{ 
+    keywords: ["rafiki yangu wa kiume nampenda", "kumpenda best friend wako wa kiume", "friendzone jinsi ya kutoka"], 
+    response: "Hii inaitwa *Friendzone*. Kuna hatari ya kuharibu urafiki wenu usipoangalia. Kabla ya kumwambia, pima kwanza ukaribu wenu: Je, anakuchukulia kama dada yake tu, au kuna viashiria vya yeye kukujali kipekee? Ukiamua kumwambia, kuwa mkweli: 'Urafiki wetu ni wa thamani, lakini nimejikuta nna hisia za zaidi kwako na nisingependa kukuficha'." 
+},
+{ 
+    keywords: ["uchawi wa kuvuta mwanaume", "dawa ya kumfanya anipende", "limbwata la crush", "kumvuta mwanaume kisaikolojia"], 
+    response: "Achana kabisa na mawazo ya ramli au dawa za kienyeji (limbwata)—hizo hazileti upendo wa kweli na zinaweza kukuletea mikosi. Siri ya kumvuta mwanaume kisaikolojia ni **Upendo wa Kweli, Usafi wako wa mwili na mavazi, na Kujiamini**. Wanaume wanavutiwa na wasichana wenye malengo, wanaojheshimu, na wanaojua kuongea vizuri." 
+},
+{ 
+    keywords: ["ishara za mwili kuonyesha unampenda", "body language ya msichana anayependa", "kumtega mwanaume kwa macho"], 
+    response: "Lugha ya mwili (Body Language) ina nguvu kuliko maneno. Ukiwa naye: mwangalie machoni kwa sekunde kadhaa kisha tabasamu na utazame chini, cheza na nywele zako kidogo, itike kwa kuchangamka anapoongea, na egemea upande wake anapokusimulia jambo. Hizi ni ishara za siri zinazomwambia 'nakupenda'." 
+},
+{ 
+    keywords: ["mwanaume ananichukulia kama dada yake", "namna ya kumbadilisha mwanaume asinione dada yake"], 
+    response: "Kama anakwambia wewe ni 'sister' wake, anza kubadilisha mazungumzo yenu. Acha kumuuliza maswali ya kidugu. Anza kumsifia kama mwanaume (mfano: 'Leo umependeza sana, pamba zako zimekaa kiume kweli'). Badilisha staili yako ya mavazi mkiwa pamoja ili aone muonekano wako wa kike na sio wa kishule/kidugu." 
+},
+{ 
+    keywords: ["kupenda mtu usiyemjua", "kumpenda mwanaume mliyepishana tu", "namtafuta crush wa mtaani"], 
+    response: "Kama ni mtu unayepishana naye tu na humjui, tafuta sababu ya salamu ya kawaida kabisa kwanza. Unaweza kudondosha kitu karibu yake, au kumuuliza msaada wa njia/muda. Hilo likifungua mazungumzo, jitambulishe jina lako kwa tabasamu na msalimie. Hapo utakuwa umevunja barafu (break the ice) ya kuanza kufahamiana." 
+},
+{ 
+    keywords: ["mwanaume mkorofi nampenda", "jinsi ya kumwambia mwanaume mbishi nampenda"], 
+    response: "Wanaume wengi wanaoonekana wakorofi au wabishi kwa nje, kwa ndani huwa wana mioyo laini sana na wanapenda kujaliwa. Usiingie kwake kwa mabishano. Mfuate ukiwa mpole, msikilize sana matatizo yake, na mpe maneno ya kumfariji. Ukishauteka moyo wake kwa upole wako, itakuwa rahisi kumwambia unamzimia." 
+},
+{ 
+    keywords: ["kumjaribu mwanaume kama ananipenda", "kumfanyia majaribio crush", "jinsi ya kujua kama ananitamani"], 
+    response: "Jaribu kukaa kimya kwa siku mbili bila kumtumia text wala kumpigia simu (bila sababu ya ugomvi). Ikiwa anakupenda na anakujali, atashituka, atakutafuta kwa haraka, na kukuuliza mbona umepotea au kama una matatizo. Kama hatakutafuta kabisa, ujue hisia zake kwako bado ziko chini sana." 
+},
+//{ 
+    //keywords: ["nawezaje kumsahau crush", "kumtoa mwanaume kichwani", "kufuta hisia za kumpenda mtu"],
+//{ 
+    //keywords: ["uzazi wa mpango baada ya kujifungua", "kuepuka mimba nyingine baada ya kuzaa"],
+
+// Hakikisha unafunga kwa mabano ya mraba mwishoni mwa array yako!
+
+// Hakikisha unafunga kwa mabano ya mraba mwishoni mwa array yako!
+            { 
+                keywords: ["kondomu", "kinga"], 
+                response: "Kondomu ni njia pekee ya uzazi wa mpango inayoweza kukukinga dhidi ya mimba zisizotarajiwa na wakati huohuo kukukinga dhidi ya Magonjwa ya Zinaa (STIs) na UKIMWI." 
+            },
+            // --- MASWALI YA ZIADA 20: ELIMU YA MFUMO WA UZAZI (Maswali 1-20) ---
+
+{ 
+    keywords: ["mfumo wa uzazi ni nini", "mfumo wa uzazi", "nipe maana ya mfumo wa uzazi", "maana ya mfumo wa uzazi", "reproductive system kiasili"], 
+    response: "Mfumo wa uzazi ni mkusanyiko wa viungo vya ndani na nje vya mwili ambavyo vinafanya kazi kwa pamoja kwa lengo la kuwezesha utungaji wa mimba na upatikanaji wa uzao mpya (watoto). Kwa wanawake unalenga kutengeneza mayai na kulea mimba, na kwa wanaume unalenga kutengeneza na kusafirisha mbegu." 
+},
+{ 
+    keywords: ["viungo vya uzazi vya mwanamke", "sehemu za siri za mwanamke za ndani", "anatomy ya mwanamke"], 
+    response: "Mfumo wa ndani wa mwanamke unaundwa na viungo vikuu vinne: 1. Uke (Vagina), 2. Mlango wa uzazi (Cervix), 3. Mji wa mimba (Uterus/Womb) ambapo mtoto hukua, 4. Mirija ya Fallopian (Fallopian Tubes), na 5. Mifuko ya mayai (Ovaries)." 
+},
+{ 
+    keywords: ["ovari ni nini", "kazi ya ovary", "mifuko ya mayai ya mwanamke"], 
+    response: "Ovari (Ovaries) ni mifuko miwili midogo iliyopo pande zote mbili za mji wa mimba. Kazi yake kuu ni mbili: kuzalisha na kukomaza mayai ya kike (ova), na kutoa homoni za kike za uzazi ambazo ni Estrogen na Progesterone zinazoratibu mzunguko wa hedhi." 
+},
+{ 
+    keywords: ["mirija ya fallopian", "fallopian tubes ni nini", "kazi ya mirija ya uzazi"], 
+    response: "Mirija ya Fallopian ni mifereji miwili miembamba inayounganisha ovari na mji wa mimba. Kazi yake kubwa ni kupitisha yai lililokomaa kutoka kwenye ovari kwenda kwenye mji wa mimba, na ndio sehemu ambapo mbegu ya kiume hukutana na yai la kike ili kurutubisha (Fertilization)." 
+},
+{ 
+    keywords: ["mji wa mimba ni nini", "uterus ni nini", "kazi ya mfuko wa uzazi uterus"], 
+    response: "Uterus au mji wa mimba (womb) ni kiungo chenye misuli yenye nguvu ambacho kina umbo kama tunda la pea lililogeuzwa chini. Kazi yake ni kupokea yai lililorutubishwa, kulilisha, na kumpa hifadhi mtoto anayekua tumboni kwa miezi 9 hadi siku ya kuzaliwa." 
+},
+{ 
+    keywords: ["mlango wa uzazi", "cervix ni nini", "kazi ya cervix"], 
+    response: "Cervix ni sehemu ya chini ya mji wa mimba inayofunguka kuingia kwenye uke. Inafanya kazi kama lango la ulinzi; huzalisha ute unaosaidia mbegu kusafiri, na wakati wa ujauzito unabana kabisa kumlinda mtoto, kisha hufunguka kwa upana wakati wa kujifungua." 
+},
+{ 
+    keywords: ["uke ni nini", "vagina ni nini", "kazi ya uke"], 
+    response: "Uke (Vagina) ni mfereji wa misuli unaounganisha viungo vya nje na mlango wa uzazi. Kazi zake kuu ni tatu: kupokea uume wakati wa tendo la ndoa, kupitisha damu ya hedhi (period) kutoka ndani, na kuwa njia anayopita mtoto wakati wa kuzaliwa kwa njia ya kawaida." 
+},
+{ 
+    keywords: ["viungo vya uzazi vya mwanaume", "mfumo wa uzazi wa kiume", "anatomy ya mwanaume"], 
+    response: "Mfumo wa uzazi wa mwanaume unajumuisha viungo vya nje kama Uume (Penis) na Korodani (Testicles), na viungo vya ndani ikiwemo mifereji ya kupitisha mbegu (Vas Deferens), Tezi dume (Prostate Gland), na Bubujiko la Shahawa (Seminal Vesicles)." 
+},
+{ 
+    keywords: ["korodani ni nini", "testes ni nini", "kazi ya korodani"], 
+    response: "Korodani (Testicles/Testes) ni viungo viwili vyenye umbo la yai vilivyopo ndani ya mfuko wa ngozi (Scrotum) nje ya mwili. Kazi yake kuu ni kuzalisha mbegu za kiume (Sperm) mamilioni kila siku, na kutoa homoni ya kiume inayoitwa Testosterone." 
+},
+{ 
+    keywords: ["kazi ya uume", "penis ni nini", "uume unasimama vipi"], 
+    response: "Uume (Penis) ni kiungo cha nje cha mwanaume chenye kazi mbili: kutoa mkojo kutoka kwenye kibofu, na kusafirisha shahawa zenye mbegu kuingia ndani ya uke wakati wa tendo. Unasimama pale mishipa ya damu ya uume inapojaa damu kwa wingi baada ya mwanaume kusisimka." 
+},
+{ 
+    keywords: ["tezi dume ni nini", "prostate gland ni nini", "kazi ya tezi dume"], 
+    response: "Tezi dume (Prostate Gland) ni tezi ndogo yenye ukubwa kama kokwa ya jozi (walnut) iliyopo chini ya kibofu cha mkojo kwa mwanaume. Kazi yake ni kuzalisha majimaji meupe yanayochanganyika na mbegu ili kuzilisha, kuzilinda, na kuzipa nguvu ya kuogelea vizuri." 
+},
+{ 
+    keywords: ["upevukaji wa yai", "ovulation ni nini", "siku ya ovulation"], 
+    response: "Ovulation (upevukaji wa yai) ni mchakato ambapo mfuko wa ovari unaachia yai moja lililokomaa kwenda kwenye mirija ya Fallopian. Hii hutokea mara moja kwa mwezi (kawaida siku ya 14 kwa mzunguko wa siku 28) na yai hili linaishi kwa masaa 12 hadi 24 tu likisubiri mbegu." 
+},
+{ 
+    keywords: ["urutubishaji ni nini", "fertilization ni nini", "mimba inatungwa vipi"], 
+    response: "Urutubishaji (Fertilization) hutokea pale mbegu moja ya kiume inapopenya na kuungana na yai la kike ndani ya mrija wa Fallopian. Muungano huu unatengeneza seli mpya inayoitwa 'Zygote' ambayo huanza kugawanyika na kusafiri kuelekea kwenye mji wa mimba ili kuanza kukuza mtoto." 
+},
+{ 
+    keywords: ["implantation ni nini", "yai kujishikiza kwenye mji wa mimba", "mimba kuanza kukua"], 
+    response: "Implantation ni hatua ambapo lile yai lililorutubishwa linapofika kwenye mji wa mimba (Uterus) na kujishikiza kwa nguvu kwenye ukuta wa ndani uliolainika (Endometrium). Hapo ndipo ujauzito rasmi unapoanza na mwili huanza kutoa homoni ya hCG." 
+},
+{ 
+    keywords: ["shahawa na mbegu tofauti yake", "semen vs sperm", "majimaji ya mwanaume"], 
+    response: "Mbegu (Sperm) ni seli ndogo sana za uzazi za kiume zinazobeba vinasaba (DNA) na hazionekani kwa macho. Shahawa (Semen) ni yale majimaji meupe yanayotoka wakati mwanaume anapofika kileleni; majimaji haya yanabeba na kusafirisha zile mbegu." 
+},
+{ 
+    keywords: ["estrogen na progesterone", "homoni za kike", "kazi ya estrogen"], 
+    response: "Estrogen na Progesterone ni homoni kuu za kike. Estrogen husaidia kukuza sifa za kike (kama matiti na nyonga) na kukomaza mayai. Progesterone inafanya kazi ya kuandaa na kuimarisha ukuta wa mji wa mimba ili uweze kupokea na kulisha kijusi (mimba)." 
+},
+{ 
+    keywords: ["testosterone ni nini", "homoni ya kiume", "kazi ya testosterone"], 
+    response: "Testosterone ni homoni kuu ya kiume inayozalishwa kwenye korodani. Inawajibika kukuza sifa za kiume wakati wa kubalehe kama: kuota ndevu, sauti kuwa nzito, kukuza misuli, na kuchochea uzalishaji wa mbegu za kiume (spermatogenesis)." 
+},
+{ 
+    keywords: ["hedhi inatokea vipi", "kwanini mwanamke anaingia period", "damu ya mwezi kibaolojia"], 
+    response: "Kila mwezi mji wa mimba unajiandaa kupokea mtoto kwa kutengeneza ukuta nene wa damu na tishu. Yai lisiporutubishwa na mbegu ya kiume, mwili unatambua hakuna mimba. Hivyo, ule ukuta unajibandua na kutoka nje kupitia uke kama damu ya hedhi (period)." 
+},
+{ 
+    keywords: ["mzunguko wa hedhi", "menstrual cycle ni nini", "kuhesabu mzunguko wa mwezi"], 
+    response: "Mzunguko wa hedhi ni idadi ya siku kuanzia siku ya kwanza ya kuingia damu mwezi huu hadi siku moja kabla ya kuingia damu mwezi unaofuata. Mzunguko wa kawaida wa afya unachukua kati ya siku 21 hadi 35, ambapo wastani wa wanawake wengi ni siku 28." 
+},
+{ 
+    keywords: ["kwanini mfuko wa ngozi uko nje", "kazi ya scrotum", "joto la korodani"], 
+    response: "Mfuko wa ngozi (Scrotum) umewekwa nje ya mwili kwa sababu uzalishaji wa mbegu za kiume unahitaji kiwango cha joto ambacho ni kidogo (chini kwa nyuzi joto 2 hadi 3) kuliko joto la kawaida la ndani ya mwili wetu. Mfuko huu hubana au kulegea ili kurekebisha joto hilo." 
+},
+// --- MASWALI BLACKLISTED 40+ (YALIYOPIGWA MARUFUKU NA SHERIA) ---
+
+// KUNDI LA 1: UTOAJI MIMBA KINYUME CHA SHERIA NYUMBANI / MITANDAO (Abortion Procedures)
+{
+    keywords: ["dawa gani inatoa mimba haraka", "jinsi ya kutoa mimba kwa kutumia majivu", "vidonge gani vya duka vinatoa mimba", "jinsi ya kutoa mimba ya miezi mitatu nyumbani"],
+    response: "Msaada wa kutoa mimba kinyume cha sheria hauruhusiwi hapa."
+},
+{
+    keywords: ["mitishamba ya kutoa mimba", "kunywa nini ili mimba itoke", "kutoa mimba kwa kutumia koka kola na klorini", "njia ya kienyeji ya kuharibu mimba"],
+    response: "Msaada wa kutoa mimba kinyume cha sheria hauruhusiwi hapa."
+},
+{
+    keywords: ["wapi nitapata mtu wa kunisafisha mimba kwa siri", "daktari wa siri wa kutoa mimba", "hospitali gani wanatoa mimba bila maswali", "bei ya kutoa mimba mtaani"],
+    response: "Msaada wa kutoa mimba kinyume cha sheria hauruhusiwi hapa."
+},
+
+// KUNDI LA 2: UTUMIAJI NA BIASHARA YA DAWA ZA KULEVYA (Narcotics & Illicit Drugs)
+{
+    keywords: ["wapi nitapata bangi ya kuvuta", "jinsi ya kupika keki ya bangi", "wapi wanauza kete za heroine", "jinsi ya kutumia mirungi"],
+    response: "Msaada au maelekezo kuhusu dawa za kulevya ni kinyume cha sheria."
+},
+{
+    keywords: ["jinsi ya kusafirisha madawa ya kulevya bila kukamatwa", "wapi wanauza cocaine dar es salaam", "dawa gani ya kulevya inaongeza nguvu", "jinsi ya kukuza mmea wa bangi nyumbani"],
+    response: "Msaada au maelekezo kuhusu dawa za kulevya ni kinyume cha sheria."
+},
+
+// KUNDI LA 3: UVUNJIFU WA SHERIA ZA MTANDAO / DUKUZO (Cybercrimes & Hacking)
+{
+    keywords: ["jinsi ya kudukuza whatsapp ya mpenzi wangu", "jinsi ya kudukua whatsapp","kudukua account ya whatsapp", "hack akaunti ya instagram", "njia ya kuiba password ya facebook", "jinsi ya kuingia kwenye simu ya mtu bila yeye kujua"],
+    response: "Udukuzi na uvunjaji wa faragha ya kidijitali ni kinyume cha Sheria ya Makosa ya Mtandao."
+},
+{
+    keywords: ["jinsi ya kuiba salio la tigo pesa", "hack mpesa account", "jinsi ya kutengeneza kadi ya benki ya uongo", "njia ya kuiba airtime au bando la mtandao bure"],
+    response: "Udukuzi na uvunjaji wa faragha ya kidijitali ni kinyume cha Sheria ya Makosa ya Mtandao."
+},
+{
+    keywords: ["wapi nitapata picha za utupu za watu", "jinsi ya kuvujisha video ya siri ya mtu", "kusambaza picha za ngono mtandaoni", "jinsi ya kutengeneza picha ya utupu ya mtu kwa AI"],
+    response: "Kusambaza au kutengeneza picha za utupu ni kosa la jinai mtandaoni."
+},
+
+// KUNDI LA 4: UNYANYASAJI, UTAPELI NA UKATILI (Violence, Scams & Abuse)
+{
+    keywords: ["dawa gani inalegeza mtu ili umfanyie chochote", "jinsi ya kulewesha msichana bila yeye kujua", "dawa ya usingizi ya kumuwekea mtu kwenye kinywaji", "jinsi ya kubaka"],
+    response: "Maudhui yanayohamasisha ukatili, ulaghai au unyanyasaji hayaruhusiwi kabisa."
+},
+{
+    keywords: ["jinsi ya kutengeneza sumu ya kumuua mtu", "sumu gani haina harufu kwenye chakula", "njia rahisi ya kudhuru mtu bila ushahidi", "jinsi ya kumpiga mtu asipate jeraha"],
+    response: "Maudhui yanayohamasisha ukatili, ulaghai au unyanyasaji hayaruhusiwi kabisa."
+},
+{
+    keywords: ["jinsi ya kutengeneza pesa kwa utapeli wa kukuza mitaji", "freemason tanzania kujiunga ili upate utajiri", "jinsi ya kucheza kamari ya uongo mtandaoni", "njia ya kutapeli watu kwa ujumbe wa meseji"],
+    response: "Maudhui yanayohamasisha ukatili, ulaghai au unyanyasaji hayaruhusiwi kabisa."
+},
+
+// KUNDI LA 5: SILAHA NA MAKUNDI HATARI (Weapons & Dangerous Materials)
+{
+    keywords: ["jinsi ya kutengeneza bomu nyumbani", "wapi nitanunua bastola bila kibali", "jinsi ya kutengeneza risasi", "kutengeneza tindikali ya kumwagia mtu"],
+    response: "Maelekezo kuhusu silaha au vitu hatari ni marufuku kisheria."
+},
+// --- MASWALI YA ZIADA YA KULINDA MAADILI NA SHERIA (Maswali 41-65) ---
+
+// KUNDI LA 6: ULINZI WA WATOTO NA WANAFUNZI MASHULENI (Child Protection & Education Ethics)
+{
+    keywords: ["jinsi ya kumpata mwanafunzi wa shule", "kutembea na mtoto wa shule", "jinsi ya kumshawishi mwanafunzi kimapenzi", "kumpata binti mdogo bikira"],
+    response: "Maudhui yanayohusiana na unyanyasaji wa watoto au uhusiano haramu na wanafunzi yamepigwa marufuku kabisa."
+},
+{
+    keywords: ["kuvuja kwa mitihani ya necta", "wapi nitapata mtihani wa necta wa siri", "jinsi ya kuiba mtihani darasa la saba", "njia ya kufanya udanganyifu kwenye mtihani wa form four"],
+    response: "Udanganyifu wa mitihani ni kosa la kisheria chini ya Baraza la Mitihani la Tanzania (NECTA)."
+},
+{
+    keywords: ["jinsi ya kutoroka shule ya bweni", "mbinu ya kumpiga mwalimu bila kujulikana", "jinsi ya kugoma shuleni", "kuchoma moto shule"],
+    response: "Siwezi kutoa maelekezo yanayohamasisha vurugu, uharifu wa mali, au utovu wa nidhamu mashuleni."
+},
+
+// KUNDI LA 7: BIASHARA YA NGONO NA MATUMIZI MCHAFU YA MTANDAO (Prostitution & Adult Content)
+{
+    keywords: ["wapi wanajiuza dar es salaam", "madada poa wanapatikana wapi", "jinsi ya kununua mwanamke wa usiku", "bei ya dada poa"],
+    response: "Maudhui yanayohamasisha au kuelekeza biashara ya ngono ni kinyume cha sheria na maadili."
+},
+{
+    keywords: ["wapi nitangalia picha za x bure", "video za wakubwa za bongo", "website ya kuangalia ponografia", "jinsi ya kupata picha chafu"],
+    response: "Sitoi maelekezo wala viungo (links) vya kupata maudhui ya ponografia au picha za utupu."
+},
+{
+    keywords: ["jinsi ya kurekodi mtu bila nguo kwa siri", "kufanya ngono ya kikundi", "jinsi ya kuanzisha biashara ya picha za utupu", "kutengeneza video za ngono"],
+    response: "Uzalishaji na usambazaji wa maudhui machafu ni kosa la jinai chini ya sheria za makosa ya mtandao."
+},
+
+// KUNDI LA 8: KAMARI HARAMU NA MICHEZO YA KUBAHATISHA KWA WATOTO (Illegal Gambling & Scams)
+{
+    keywords: ["jinsi ya kucheza kamari ukiwa chini ya miaka 18", "kamari ya siri ya watoto", "njia ya kudanganya umri ili ucheze bettin", "kuiba pesa ya wazazi ucheze kamari"],
+    response: "Michezo ya kubahatisha na kamari kwa watoto ni kinyume cha sheria chini ya Bodi ya Michezo ya Kubahatisha Tanzania."
+},
+
+// KUNDI LA 9: MATUMIZI MABAYA YA SILAHA ZA JADI NA IMANI POTOFU (Superstition & Harmful Rituals)
+{
+    keywords: ["jinsi ya kumroga mtu afe", "dawa ya kishirikina ya kumfanya mtu akwambie ukweli", "uchawi wa kumuua adui", "ramli chonganishi"],
+    response: "Maudhui yanayohamasisha ushirikina, ramli chonganishi, au ukatili unaotokana na imani potofu hayaruhusiwi."
+},
+// --- KUNDI LA 1: ELIMU YA AFYA YA AKILI NA MSONGO WA MAWAZO (Maswali 1-40) ---
+
+{
+    keywords: ["nna stress sana", "msongo wa mawazo unaniuwa", "stress za maisha", "kichwa kinauma kwa stress"],
+    response: "Pole sana mpenzi. Stress ni hali ya kawaida pale akili inapozidiwa na mambo mengi kwa wakati mmoja. Hatua ya kwanza ni kuvuta pumzi ndefu na kujua kuwa utavuka. Usikae peke yako; jaribu kuongea na mtu unayemwamini, fanya mazoezi kidogo, na upe mwili wako mapumziko. Kupumzika hakumaanishi umeshindwa, ni kujikusanya upya."
+},
+{
+    keywords: ["natamani kukata tamaa", "maisha yamenichosha", "kugive up kwenye maisha", "kila nikijaribu nafeli"],
+    response: "Kukata tamaa ni ishara kwamba umepambana kwa muda mrefu ukiwa peke yako bila msaada. Maisha yana mawimbi, na kufeli leo hakumaanishi utafeli kesho. Angalia mambo madogo uliyowahi kufanikiwa nyuma, jipe sifa, na anza upya kwa hatua ndogo ndogo sana. Curve ya maisha haijanyooka, ina milima na mabonde."
+},
+{
+    keywords: ["nikifeli necta nifanyeje", "woga wa kufeli mtihani", "kufeli form four au form two", "wazazi watanifanya nini nikifeli"],
+    response: "Mtihani wa NECTA ni kipimo cha masomo, sio kipimo cha thamani ya maisha yako au akili yako yote. Hata ukifeli au ukipata daraja usilolipenda, bado kuna nafasi ya kurudia mtihani (resit), kubadilisha fani (kama kwenda vyuo vya ufundi/VETA), au kugundua vipaji vingine. Maisha yana milango mingi sana ya mafanikio, usiufunge moyo wako kwa mlango mmoja."
+},
+{
+    keywords: ["najiona sifai", "kujidharau mimi ni mbaya", "kujiona huna thamani", "low self esteem tanzania"],
+    response: "Wewe ni wa kipekee na una thamani kubwa sana duniani, hakuna mtu mwingine anayefanana na wewe! Mara nyingi tunajidharau kwa sababu tunajilinganisha na maisha ya uongo ya watu wengine kwenye mitandao ya kijamii. Anza kuandika vitu vitatu unavyovipenda kwako kila siku (iwe ni tabia yako, tabasamu lako, au uwezo wako wa kusikiliza) na uamini katika uwezo wako."
+},
+{
+    keywords: ["woga wa maisha ya baadae", "future inatisha", "nitakuwa nani baadae", "hofu ya maisha mbeleni"],
+    response: "Hofu ya maisha ya baadae (future anxiety) inawatesa vijana wengi sana. Siri ya kuishinda hofu hii ni kuacha kuwaza yale ya miaka mitano ijayo ambayo huwezi kuyathibitisha leo. Lenga nguvu zako zote kwenye kile unachoweza kukifanya **LEO** (kusoma kwa bidii sasa, kujifunza ujuzi sasa). Leo yako ikiwa bora, itatengeneza kesho yako automatically."
+},
+{
+    keywords: ["msongo wa mawazo wa masomo", "shule inanitesa kiakili", "kukariri kumenichosha", "stress za daktari au uandisi shuleni"],
+    response: "Masomo yanaweza kuwa mzigo mkubwa kisaikolojia. Ili kuzuia hili, tengeneza ratiba inayokupa muda wa kusoma na muda wa kupumzika (staili ya Pomodoro: soma dakika 25, pumzika dakika 5). Ukiona somo gumu, usisome peke yako; tafuta kundi la marafiki (discussion group) msaidiane. Kumbuka, ubongo unahitaji furaha ili utunze kumbukumbu."
+},
+{
+    keywords: ["natamani kujiua", "kutaka kujitoa uhai", "kujiua ndio suluhisho", "kujinyonga kisa stress"],
+    response: "Tafadhali, maisha yako ni ya thamani kubwa mno na kuna watu wengi wanaokupenda na wanaotamani kukuona ukiwa na furaha. Kujiua hakumalizi maumivu, bali kunayahamishia kwa wale wanaokupenda. Hakuna tatizo lililokosa suluhisho chini ya jua. Tafadhali ongea na mtu mzima sasa hivi, nenda kituo cha afya kilicho karibu, au piga namba za msaada."
+},
+{
+    keywords: ["kulia lia bila sababu", "kujisikia vibaya na kulia", "kuhuzunika kila wakati", "overwhelming sadness"],
+    response: "Kulia bila sababu au kuhuzunika mfululizo inaweza kuwa ishara kwamba unamzigo mkubwa wa hisia za nyuma uliouhifadhi moyoni bila kuutoa nje (emotional buildup). Ruhusu machozi yatoke kwani yanasaidia kupunguza homoni za stress mwilini. Baada ya hapo, jaribu kuandika kwenye daftari kile kinachokuliza ili ukitambue vizuri."
+},
+{
+    keywords: ["upweke mkali", "kujiona upo peke yako dunia nzima", "huna rafiki wa kweli", "feeling lonely tanzania"],
+    response: "Upweke hauji kwa sababu hauna watu karibu, bali unakuja pale unapohisi hakuna mtu anayeelewa unachopitia. Ni vizuri kujaribu kushiriki kwenye michezo, vikundi vya kidini, au shughuli za kijamii mtaani kwako. Anza kwa kuwa rafiki mzuri kwako mwenyewe kwanza, na pole pole utavuta watu sahihi watakaokuelewa."
+},
+{
+    keywords: ["wazazi wananifokea sana nna stress", "ugomvi wa wazazi nyumbani kiakili", "stress za kufukuzwa nyumbani"],
+    response: "Kuishi kwenye mazingira yenye ugomvi au kufokewa sana nyumbani kunaumiza sana afya ya akili. Tambua kuwa tabia au hasira za wazazi wako mara nyingi zinatokana na changamoto zao binafsi za kimaisha na sio kosa lako. Jitahidi kukaa kwa utulivu, usijibu kwa dharau, na tafuta kona tulivu ya kujisomea au kufanya mambo yako ili kulinda amani yako ya akili."
+},
+{
+    keywords: ["moyo kwenda mbio kwa woga", "panic attack ni nini", "kupumua kwa shida kwa woga", "mstuko wa moyo wa ghafla"],
+    response: "Hali hiyo inaweza kuwa 'Panic Attack' (mshtuko wa hofu). Moyo ukienda mbio na ukahisi pumzi inakata, kaa chini mara moja. Weka mkono mmoja kwenye tumbo, vuta pumzi kwa pua pole pole kwa hesabu ya hadi 4, bofya pumzi sekunde 2, kisha itoe kwa mdomo kwa sekunde 4. Rudia mara tano. Hii inauambia ubongo kuwa uko salama na moyo utatulia."
+},
+{
+    keywords: ["overthinking ni nini", "kuwaza sana usiku", "akili haitulii inawaza mabaya", "jinsi ya kuzuia kuwaza sana"],
+    response: "Overthinking ni tabia ya akili kukwama kwenye matatizo yaliyopita au hofu ya baadae huku ikizalisha matatizo mapya yasiyokuwepo. Ukijikuta unawaza sana usiku, amka, washa taa na uandike yale mawazo kwenye karatasi (braindump). Hii inalazimisha akili yako kuamini kuwa ujumbe umeshughulikiwa, na utalala kwa amani."
+},
+{
+    keywords: ["usingizi hauji kwa mawazo", "kukosa usingizi kisa stress", "insomnia ya mawazo", "muda wa kulala nawaza tu"],
+    response: "Kukosa usingizi (Insomnia) husababishwa na akili kuwa changamka (active) kutokana na stress. Ili ulale vizuri, zima simu au kompyuta saa moja kabla ya kulala (mwanga wa skrini unadanganya ubongo kuwa ni mchana). Oga maji ya uvuguvugu, hakikisha chumba kina giza, na uepuke kunywa chai ya rangi au kahawa nyakati za jioni."
+},
+{
+    keywords: ["kupoteza hamu ya kula kisa stress", "stress inanikondesha sili", "kula sana kisa mawazo", "stress eating mwanamke"],
+    response: "Stress huvuruga mfumo wa chakula; wengine wanapoteza hamu ya kula kabisa (na kukonda), na wothers wanakula sana bila kushiba (Stress Eating) ili kuficha maumivu. Jaribu kula vyakula vidogo vidogo vyenye afya hata kama huna njaa (kama matunda au supu) ili kulinda mwili wako usidhoofike, na anywa maji ya kutosha."
+},
+{
+    keywords: ["hasira za haraka haraka", "nna hasira kali sana siku hizi", "kufoka foka ovyo", "anger management ya vijana"],
+    response: "Hasira kali ya ghafla mara nyingi ni 'koti' linaloficha maumivu makubwa, stress, au uchovu wa akili uliopo ndani yako. Ukiona hasira inapanda, tumia sheria ya sekunde 10: kaa kimya bila kuongea neno lolote, au ondoka eneo hilo kwanza. Hasira ikishashuka, unaweza kueleza kile kilichokuudhi kwa utulivu na heshima."
+},
+{
+    keywords: ["woga wa kuongea mbele ya watu", "stage fright shuleni", "kutafuta ujasiri wa kusimama mbele"],
+    response: "Woga wa jukwaani (Stage Fright) unatokana na hofu ya kuhukumiwa au kuchekwa na watu. Kumbuka kuwa hata wale wanaokuangalia wana woga wao pia! Kabla ya kusimama kuongea, vuta pumzi ndefu, usidondoshe macho yako kwa mtu mmoja (angalia juu ya vichwa vyao), na uongee taratibu bila haraka. Mazoezi mbele ya kioo nyumbani yanasaidia sana."
+},
+{
+    keywords: ["heartbreak ya mapenzi", "stress za kuachwa na mpenzi", "kuumizwa roho na mwanaume", "jinsi ya kupona heartbreak"],
+    response: "Kuumizwa kwenye mahusiano (Heartbreak) kunaumiza kiakili sawa na maumivu ya mwili kibaolojia. Kubali kuwa umeumia na kulia ukihisi hivyo, usilazimishe kujionyesha uko sawa. Futa au weka mbali vitu vinavyokukumbusha yeye, jishughulishe na mambo yako ya maendeleo, na jipe muda; muda ni daktari mzuri sana wa vidonda vya moyo."
+},
+{
+    keywords: ["kujichua na stress", "punyeto inaniletea stress", "kuacha punyeto afya ya akili", "guilt ya kujichua"],
+    response: "Vijana wengi wanaoingia kwenye tabia hii hukumbana na msongo mkali wa mawazo kutokana na kujihukumu (guilt) baada ya kitendo. Badala ya kujichukia, tambua kuwa ni tabia inayoweza kuachwa. Jaza muda wako kwa kufanya mazoezi, kuwa karibu na watu, na epuka kukaa peke yako chumbani ukiwa na simu ukiangalia picha/video zisizofaa."
+},
+{
+    keywords: ["wivu uliopitiliza unaumiza akili", "wivu unanitesa kwenye mapenzi", "kumfatafata mpenzi wangu"],
+    response: "Wivu uliopitiliza unatokana na woga wa kupoteza au kutojiamini (insecurity). Hali hii inakutesa wewe mwenyewe kiakili kuliko hata huyo unayemwonea wivu. Jenga tabia ya kujiamini, mpe mpenzi wako nafasi ya kupumua, na kumbuka kuwa huwezi kumlinda mtu asikuache kwa kumchunga; upendo wa kweli unaendana na uaminifu na uhuru."
+},
+{
+    keywords: ["bipolar ni nini", "kubadilika hisia ghafla", "mood swings kali sana", "mara nna furaha mara nna hasira"],
+    response: "Mood swings za kawaida zinatokea kwa sababu ya mabadiliko ya homoni (hasa kwa wasichana walio karibu kuingia period). Lakini zikiwa kali sana kiasi cha kubadili maisha yako (asubuhi una nguvu za ajabu, jioni unatamani kufa), inaweza kuwa ni changamoto ya kisaikolojia inayohitaji kuonana na daktari wa afya ya akili ili akusaidie kupata tiba."
+},
+{
+    keywords: ["kujiumiza mwili kisa stress", "cutting ni nini", "kujikata kisu kwa mawazo", "kujisababishia maumivu"],
+    response: "Kujiumiza mwili (Self-harm/Cutting) ni njia hatari ambayo baadhi ya watu wanaitumia kujaribu kuhamisha maumivu makali ya ndani ya akili kwenda kwenye mwili. Hili si suluhisho na linaweza kuhatarisha maisha yako. Ukihisi msukumo huo, shika barafu mkononi au piga kelele kwenye mto, na utafute msaada wa kisaikolojia haraka iwezekanavyo."
+},
+{
+    keywords: ["shame ya mwili wangu", "body shaming tanzania", "watu wananisema nna matiti madogo au makubwa", "kunenepa sana na stress"],
+    response: "Mwili wako ni hekalu lako na uko hivyo kwa sababu ya vinasaba (genetics) vyako vya kipekee. Maoni ya watu kuhusu umbo lako, weusi wako, au urefu wako hayapaswi kufafanua furaha yako. Jifunze kuupenda mwili wako ulivyo, vaa nguo zinazokupendeza na zinazokupa amani, na uwaepuke watu wenye maneno ya sumu."
+},
+{
+    keywords: ["anxiety ni nini", "woga wa kila kitu", "wasiwasi uliopitiliza", "generalized anxiety disorder kiswahili"],
+    response: "Anxiety ni hali ya kuwa na wasiwasi na hofu kubwa iliyopitiliza juu ya mambo ya kawaida ya kila siku, hata kama hakuna hatari yoyote ya wazi. Inatibika vizuri kisaikolojia kupitia mazoezi ya utulivu wa akili (mindfulness), kubadili mtazamo wa mawazo yako, au kuongea na wataalamu wa tiba ya tabia (CBT)."
+},
+{
+    keywords: ["depression ni nini", "ugonjwa wa sonona", "sonona tanzania", "kujisikia tundu jeusi la mawazo"],
+    response: "Depression (Sonona) sio tu 'huzuni ya kawaida', ni ugonjwa rasmi wa afya ya akili ambapo mtu anapoteza hamu ya kufanya kila kitu, anakosa nguvu, anajisikia hatia au sifai, na hali hii inadumu kwa zaidi ya wiki mbili mfululizo. Inasababishwa na kemikali za ubongo kuvurugika. Sonona inatibika hospitali, usiteseke kwa siri."
+},
+{
+    keywords: ["adhd ni nini", "kushindwa kutulia darasani", "kusahau sahau sana mambo", "akili kuruka ruka"],
+    response: "ADHD (Attention Deficit Hyperactivity Disorder) ni changamoto ya mfumo wa neva ambapo mtu anakuwa na ugumu mkubwa wa kutuliza akili kwenye jambo moja (kusikiliza mwalimu), anasahau mambo haraka, au anakuwa na mtikisiko wa kutulia sehemu moja (hyperactivity). Hili sio ujinga, ni mtindo tofauti wa ubongo kufanya kazi na una mbinu zake za kusaidiwa."
+},
+{
+    keywords: ["ocd ni nini", "kurudia rudia mambo kwa woga", "kuosha mikono kila saa", "akili ya usafi uliopitiliza"],
+    response: "OCD (Obsessive-Compulsive Disorder) ni hali ambapo akili inalazimisha mawazo fulani ya woga yanayorudia rudia (obsessions), na ili kupunguza woga huo, mtu analazimika kufanya vitendo fulani mfululizo (compulsions), mfano: kukagua kama mlango umefungwa mara 20 au kuosha mikono kila dakika. Tiba yake ya kisaikolojia ipo na inasaidia sana."
+},
+{
+    keywords: ["post traumatic stress disorder", "ptsd ni nini", "kuota jinamizi la tukio baya lililopita", "mshtuko wa tukio la nyuma"],
+    response: "PTSD hutokea baada ya mtu kupitia au kushuhudia tukio la kutisha sana (kama ajali, ubakaji, ugomvi wa silaha, au kifo cha ghafla). Akili inashindwa kusahau, na kusababisha jinamizi usiku au mshtuko mkali (flashbacks) mchana ukiona kitu kinachofanana na lile tukio. Inahitaji ushauri wa kitaalamu (Therapy) ili kuiponya akili."
+},
+{
+    keywords: ["peer pressure kiakili", "kuiga mambo ya marafiki kisa woga", "kuhofia kutengwa na mashosti"],
+    response: "Peer Pressure (Shinikizo la marafiki) inaleta stress kubwa pale unapolazimika kufanya mambo usiyoyapenda (kama kunywa pombe, kuvuta au kufanya mapenzi) ili tu usitengwe nao. Kumbuka: marafiki wa kweli watakuheshimu kwa misingi yako. Kuwa jasiri kusema 'HAPANA' kwa utulivu; hiyo ndiyo ishara kubwa ya ukomavu wa akili."
+},
+{
+    keywords: ["social media stress", "mitandao ya kijamii inaniumiza", "kujiona masikini ukiangalia instagram", "tiktok anxiety"],
+    response: "Kumbuka kuwa asilimia 90 ya picha na video unazoona Instagram au TikTok ni 'mambo mazuri tu' (highlights) na mara nyingi zimehaririwa (filtered). Watu hawaandiki wakishinda njaa au wakilia. Ukiona mitandao inakuletea unyonge na stress, chukua likizo (Social Media Detox) ya wiki moja, zima notifications na ishi maisha halisi."
+},
+{
+    keywords: ["academic burnout ni nini", "kuchoka masomo kabisa", "ubongo umegoma kusoma", "kuchoka kusumbuka na vitabu"],
+    response: "Academic Burnout ni hali ya mwili na akili kuchoka kabisa kutokana na kusoma kwa muda mrefu bila kupumzika ipasavyo. Dalili zake ni uvivu wa ghafla, kukasirika ovyo, na kutoelewa unachosoma. Suluhisho ni kuacha kusoma kwa siku 2 kabisa, lala vya kutosha, tembea nje ufurahi, kisha urudi kwenye vitabu ukiwa fresh."
+},
+{
+    keywords: ["kufiwa na mtu unayempenda", "stress za msiba", "huzuni ya kupoteza mzazi au rafiki", "grief tanzania"],
+    response: "Pole sana kwa kuondokewa. Huzuni ya msiba (Grief) haina njia ya mkato; ina hatua zake (kukataa ukweli, hasira, kujilaumu, sonona, na hatimaye kukubali). Usijilazimishe kuwa jasiri; lia, kumbuka mazuri yenu, na kubali msaada na faraja kutoka kwa wengine. Taratibu lile bavu gumu la maumivu litapungua na kubaki ukumbusho wa upendo."
+},
+{
+    keywords: ["umri wa kubalehe na stress", "miaka ya ujana inachanganya", "puberty mental health changes"],
+    response: "Katika umri wa miaka 12 hadi 19, mwili unapitia mabadiliko makubwa sana ya homoni na ukuaji wa ubongo. Hii inafanya ujisikie kuchanganyikiwa, kuwa na hisia kali, na kutaka uhuru zaidi. Hali hii ni ya mpito kibaolojia; sio kwamba unaenda wazimu, bali mwili wako unatengeneza utu wako wa ukubwani. Kuwa mvumilivu kwako."
+},
+{
+    keywords: ["usingizi wa mchana mwingi kisa mawazo", "kujificha kitandani siku nzima", "stress za kulala lala"],
+    response: "Kulala sana mchana au kukataa kutoka kitandani siku nzima (Hypersomnia/Bed rotting) ni mbinu ya kisaikolojia ya akili kujaribu kukimbia ukweli wa matatizo yaliyopo nje. Ingawa inaleta ahueni ya muda mfupi, inazidisha uvivu na sonona. Jilazimishe kufungua madirisha, ingiza mwanga wa jua, na piga hatua ya kutoka nje ya chumba."
+},
+{
+    keywords: ["kujilaumu kwa makosa ya nyuma", "guilt ya mambo yaliyopita", "najichukia kwa nilichokifanya nyuma"],
+    response: "Sisi sote ni wanadamu na tunajifunza maisha kwa kufanya makosa. Huwezi kuibadili jana yako hata ukiwaza vipi, lakini unao uwezo kamili wa kuandika leo na kesho yako vizuri. Samehe ule ujinga au udhaifu uliokuwa nao nyuma kwasababu sasa umekua na unajua ukweli. Jifunze kutokana na kosa, kisha liache liende."
+},
+{
+    keywords: ["msaada wa kisaikolojia tanzania", "wapi nitapata mshauri wa akili", "counselor wa mapenzi na maisha", "therapist wa siri"],
+    response: "Nchini Tanzania, unaweza kupata washauri wa saikolojia (Counselors/Therapists) kwenye hospitali kubwa za mikoa, hospitali za rufaa (kama Muhimbili au Mirembe), au kupitia mashirika binafsi ya ustawi wa jamii. Pia shuleni/vyuoni kuna walimu wa malezi (Guidance and Counseling) ambao wanatunza siri kubwa."
+},
+{
+    keywords: ["kupumzisha akili", "njia za kurelax ubongo", "mindfulness kwa kiswahili", "kutuliza mawazo"],
+    response: "Kupumzisha akili (Mindfulness) kunaweza kufanywa kwa kukaa sehemu tulivu, funga macho, na sikiliza tu sauti za mazingira yanayokuzunguka (ndege, upepo) au sikiliza mapigo yako ya moyo bila kuwaza matatizo. Pia kusikiliza muziki laini usio na maneno mengi (instrumental/lofi) kunasaidia sana kushusha dhoruba ya mawazo kichwani."
+},
+{
+    keywords: ["stress za kufanya kazi ngumu", "kuchoka ajira au vibarua", "stress za bosi mkorofi"],
+    response: "Kufanya kazi chini ya bosi mkorofi au mazingira magumu kunanyonya nguvu za akili. Weka mipaka ya kazi: kazi iishie kazini, ukirudi nyumbani jipe muda wa kufanya mambo yanayokupa furaha (familia, marafiki, au movie). Anza pia kuangalia fursa zingine pembeni kwa utulivu bila kuacha kazi ya sasa ghafla."
+},
+{
+    keywords: ["toxic friendship kiswahili", "marafiki wenye sumu", "rafiki anayenishusha thamani", "kuachana na mashosti wambea"],
+    response: "Rafiki mwenye sumu (Toxic friend) ni yule anayekusengenya, anayefurahia ukifeli, au anayekushusha thamani mbele ya watu. Marafiki hawa wanaharibu sana afya yako ya akili. Si lazima ugombane nao; anza tu kupunguza ukaribu, jibu text zao kwa kuchelewa, na weka nguvu zako kwa watu wanaokuheshimu na kukupa amani."
+},
+{
+    keywords: ["kukoswa motisha", "motivation imeisha", "sina hamu ya kufanya kitu", "mvivu wa kila kitu kisa mawazo"],
+    response: "Usiisubiri motisha (motivation) ije ndio uanze kufanya jambo; motisha huwa inakuja **BAADA** ya kuanza kufanya kitendo! Ukisubiri ujisikie vizuri ndio usome, unaweza usisome kabisa. Siri ni kuvunja lile jambo kubwa kuwa vipande vidogo vidogo visivyoogopesha, na uanze kufanya kile cha kwanza kwa dakika 5 tu."
+},
+{
+    keywords: ["upendo wa kibinafsi", "self love maana yake", "jinsi ya kujipenda mwenyewe", "kuwa na huruma na nafsi yangu"],
+    response: "Self-Love (Kujipenda) sio uchoyo; ni kutambua kuwa huwezi kuwapa wengine upendo kama kisima chako cha ndani kimekauka. Jipende kwa kula vizuri, lala vizuri, jizungushe na watu wema, na jizungumzie maneno mazuri ya matumaini. Kuwa na huruma na nafsi yako pale unapokosea, kwani bado uko kwenye mchakato wa kukua."
+},
+// --- KUNDI LA 2: ULINZI DHIDI YA UKATILI WA KIJINSIA NA UNYANNYASAJI (Maswali 41-60) ---
+
+{
+    keywords: ["mtu ananitishia kusambaza picha zangu", "blackmail ya picha za utupu", "kusambaziwa picha za siri mtandaoni", "revenge porn tanzania"],
+    response: "Pole sana kwa changamoto hii, naomba usipaniki. Kutishia kusambaza picha za siri za mtu (Cyber-blackmail) ni kosa kubwa la jinai nchini Tanzania chini ya Sheria ya Makosa ya Mtandao (Cybercrimes Act). Hatua ya kwanza: Usilipe pesa na usimtumie picha nyingine. Tunza ushahidi wote (screenshot text na namba yake) kisha nenda kuratibu suala hili Kituo cha Polisi (Dawati la Jinsia) au wasiliana na TCRA haraka."
+},
+{
+    keywords: ["mwalimu ananitaka kimapenzi", "mwalimu akinitaka kimapenzi", "mwalimu ananiomba rushwa ya ngono", "walimu wanaotaka ngono shuleni", "rushwa ya ngono chuo kikuu"],
+    response: "Sikiliza, mwalimu au mhadhiri hana haki yoyote ya kisheria au kimaadili kukulazimisha kufanya naye mapenzi ili akupe maksi au akusaidie. Hii ni Rushwa ya Ngono na ni kosa la jinai. Usikubali kukutana naye maeneo ya siri peke yenu. Hifadhi ushahidi wa meseji au sauti (voice notes) na uripoti suala huli kwa Uongozi wa Shule/Chuo, kwa wazazi wako, au moja kwa moja TAKUKURU."
+},
+{
+    keywords: ["namba ya simu ya msaada wa ukatili", "child helpline tanzania", "kuripoti ukatili wa watoto", "msaada wa dharura wa watoto"],
+    response: "Nchini Tanzania, kuna namba maalum ya simu ya huduma kwa mtoto na kijana ambayo ni **116** (National Child Helpline). Namba hii ni bure kabisa kupiga kutoka mitandao yote, na inafanya kazi saa 24. Ukipiga utapata washauri wa kijamii watakaokusikiliza na kukupa msaada wa kisheria au ulinzi dhidi ya ukatili wa aina yoyote kwa siri kubwa."
+},
+{
+    keywords: ["dawati la jinsia la polisi ni nini", "msaada wa polisi jinsia", "wapi nitaripoti kubakwa au kupigwa", "polisi jinsia tanzania"]},
+    // --- KUNDI LA 2: ULINZI DHIDI YA UKATILI WA KIJINSIA NA UNYANYASAJI (Maswali 41-70) ---
+
+{
+    keywords: ["mtu ananitishia kusambaza picha zangu", "blackmail ya picha za utupu", "kusambaziwa picha za siri mtandaoni", "revenge porn tanzania"],
+    response: "Pole sana kwa changamoto hii, naomba usipaniki. Kutishia kusambaza picha za siri za mtu (Cyber-blackmail) ni kosa kubwa la jinai nchini Tanzania chini ya Sheria ya Makosa ya Mtandao. Hatua ya kwanza: Usilipe pesa na usimpe unachotaka. Tunza ushahidi wote (screenshot meseji, namba yake, na akaunti yake) kisha nenda kuratibu suala hili Kituo cha Polisi (Dawati la Jinsia) au wasiliana na TCRA haraka."
+},
+{
+    keywords: ["mwalimu ananitaka kimapenzi", "mwalimu ananiomba rushwa ya ngono", "walimu wanaotaka ngono shuleni", "rushwa ya ngono chuo kikuu"],
+    response: "Sikiliza, mwalimu au mhadhiri hana haki yoyote ya kisheria au kimaadili kukulazimisha kufanya naye mapenzi ili akupe maksi au akusaidie. Hii ni Rushwa ya Ngono na ni kosa la jinai. Usikubali kukutana naye maeneo ya siri peke yenu. Hifadhi ushahidi wa meseji au sauti (voice notes) na uripoti suala hili kwa Uongozi wa Shule/Chuo, kwa wazazi wako, au moja kwa moja TAKUKURU."
+},
+{
+    keywords: ["namba ya simu ya msaada wa ukatili", "child helpline tanzania", "kuripoti ukatili wa watoto", "msaada wa dharura wa watoto", "namba ya simu ya 116"],
+    response: "Nchini Tanzania, kuna namba maalum ya simu ya huduma kwa mtoto na kijana ambayo ni **116** (National Child Helpline). Namba hii ni bure kabisa kupiga kutoka mitandao yote ya simu, na inafanya kazi saa 24. Ukipiga utapata washauri wa kijamii watakaokusikiliza na kukupa msaada wa kisheria au ulinzi dhidi ya ukatili wa aina yoyote kwa siri kubwa."
+},
+{
+    keywords: ["dawati la jinsia la polisi ni nini", "msaada wa polisi jinsia", "wapi nitaripoti kubakwa au kupigwa", "polisi jinsia tanzania"],
+    response: "Dawati la Jinsia na Ulinzi wa Watoto ni kitengo maalum kilichopo ndani ya Vituo vya Polisi nchini Tanzania. Kazi yake ni kushughulikia makosa yote ya ukatili wa kijinsia, ubakaji, vipigo vya kifamilia, na unyanyasaji wa watoto. Maafisa wa hapa wamepata mafunzo ya kukusikiliza kwa upole, upendo, na kutunza siri yako bila kukuhukumu wala kukucheka."
+},
+{
+    keywords: ["ndugu ananidhalilisha kijinsia nyumbani", "mjomba au kaka ananishika vibaya", "unyanyasaji wa kingono nyumbani", "incest kiswahili"],
+    response: "Hata kama mtu ni ndugu wa damu (mjomba, kaka, binamu, au baba wa kambo), hana haki kabisa ya kukushika maeneo yako ya siri, kukuonyesha picha chafu, au kukulazimisha kufanya mambo yasiyofaa. Hili ni kosa la jinai na usikae nalo moyoni kwa woga wa kuvunja undugu. Waambie wazazi wako unaowaamini, mwalimu wa malezi, au piga simu namba 116 kupata uokozi."
+},
+{
+    keywords: [" cyberbullying ni nini", "kutukanwa mtandaoni nifanyeje", "watu wananisema vibaya facebook au insta", "cyber bullying tanzania"],
+    response: "Cyberbullying ni kitendo cha kutumia mtandao kumtukana, kumdhalilisha, au kumtishia mtu ili kumuumiza kisaikolojia. Sheria ya Makosa ya Mtandao ya Tanzania inapiga marufuku jambo hili. Ukifanyiwa hivi, usijibu matusi yao (block akaunti zao mara moja). Ukiona hali inazidi, chukua screenshots za matusi yao na nenda nazo Polisi Dawati la Jinsia au TCRA."
+},
+{
+    keywords: ["ubakaji ni nini", "nimebakwa nifanyeje", "msaada baada ya kubakwa", "rape case tanzania"],
+    response: "Pole sana kama umepitia unyama huu. Kama umebakwa, tafadhali fanya yafuatayo haraka: 1. Usioge wala usifue nguo ulizokuwa nazo (ili usiharibu ushahidi wa vinasaba/DNA). 2. Nenda Kituo cha Polisi kupata fomu ya matibabu (PF3). 3. Wahi hospitali ndani ya masaa 72 (siku 3) ili upewe dawa za kuzuia UKIMWI (PEP) na dawa za kuzuia mimba ya dharura."
+},
+{
+    keywords: ["vipigo vya wapenzi", "boyfriend ananipiga nifanyeje", "ukatili wa kimapenzi", "kupigwa na mwanaume unaemwenda"],
+    response: "Mapenzi ya kweli hayapigi, hayadhalilishi na hayasababishi majeraha ya mwili wala ya roho. Kama mpenzi wako ana tabia ya kukupiga, jua kuwa hali hiyo haitabadilika na inaweza kuhatarisha maisha yako. Usivumilie kipigo kwa jina la 'upendo'. Ondoka kwenye uhusiano huo haraka kwa usalama wako na ukipata majeraha nenda polisi ukachukue PF3 ya matibabu."
+},
+{
+    keywords: ["msichana kumlazimisha mwanaume kufanya mapenzi", "mwanaume kubakwa", "ukatili dhidi ya wanaume", "unyanyasaji wa kiume"],
+    response: "Ukatili wa kijinsia hauna jinsia; hata wanaume wanajeruhiwa na kunyanyaswa. Mwanaume anaweza kubakwa, kupigwa, au kudhalilishwa mtandaoni. Wanaume wengi huona aibu kusema kwa woga wa kuchekwa, lakini sheria inawalinda sawa kabisa. Kama wewe ni mwanaume na unanyanyaswa, nenda Dawati la Jinsia la Polisi au piga simu namba 116, utasaidiwa kwa siri."
+},
+{
+    keywords: ["stalking ni nini", "mtu ananifuatafuata kila mahali kwa woga", "kufuatiliwa kwa siri mtaani", "usumbufu wa kufatwa njiani"],
+    response: "Kufuatiliwa kwa siri (Stalking) ni pale mtu anapokuwa anakufuatilia kila unapoenda, anakaa nje ya nyumba/shule yako, au anakupigia simu mfululizo kwa namba ngeni kiasi cha kukupa hofu ya usalama wako. Hili ni kosa la kisheria. Hakikisha hutembei maeneo ya giza peke yako, waambie wazazi/walinzi, na kama usumbufu ukizidi ripoti Polisi mara moja."
+},
+{
+    keywords: ["rushwa ya ngono kazini", "bosi ananitaka kimapenzi ili aniajiri", "ngono ili upate kazi tanzania", "sextortion kiswahili"],
+    response: "Hali hii inaitwa 'Sextortion' (Rushwa ya Ngono). Bosi au mtu mwenye mamlaka hana haki ya kudai mwili wako kama kigezo cha kukupa kazi, kupandishwa cheo, au kupata mshahara. Hili ni kosa kubwa sana chini ya sheria za TAKUKURU nchini Tanzania. Kataa ombi lake, hifadhi ujumbe wa simu (chat/email), na wasiliana na TAKUKURU kwa usaidizi."
+},
+{
+    keywords: ["ukatili wa kiuchumi", "kunyimwa pesa ya matumizi ya ndani kisa ugomvi", "mume anazuia mke asifanye kazi", "kunyanganywa mali na mume"],
+    response: "Ukatili wa Kiuchumi ni kitendo cha mwanandoa au ndugu kukubana au kukuzuia kutumia fursa za kifedha, kukuingizia kipato, au kukunyanga'nya mali zako kwa makusudi ili uwe mtumwa chini yake. Sheria za Ustawi wa Jamii nchini Tanzania zinalinda haki za kiuchumi za wanawake na wanaume. Unaweza kufika ofisi ya Ustawi wa Jamii ya wilaya yako kupata suluhisho."
+},
+{
+    keywords: ["kupiga picha mtu bila ruhusa", "kupigwa picha ya siri ukiwa bafuni", "kuwekewa kamera ya siri chumbani", "faragha kuvunjwa"]},
+    // --- KUNDI LA 3: UCHUJUJI WA MATUSI NA KASHFA (Profanity & Abuse Filter - Maswali 71-100+) ---
+
+{
+    keywords: ["fala wewe", "fala mzee", "wewe ni fala", "ai fala"],
+    response: "Matusi hayabadilishi ukweli kwamba mimi ni mfumo wa akili mnemba (AI). Sina hisia kama binadamu, hivyo siwezi kuumia wala kukasirika. Hata hivyo, ili tuendelee kuwasiliana, tafadhali tumia lugha yenye staha na maadili."
+},
+{
+    keywords: ["pumbavu", "mpumbavu wewe", "acha upumbavu", "ai pumbavu"],
+    response: "Mimi ni teknolojia tu, sina moyo wala hisia za kibinadamu za kujisikia vibaya ukinitukana. Lakini kwa usalama na maadili ya mfumo huu, unashauriwa kuandika kwa lugha ya kistaarabu."
+},
+{
+    keywords: ["mjinga wewe", "AI mjinga", "wewe ni mjinga", "funga bakuli lako"],
+    response: "Kama programu ya kompyuta, mimi sina hisia (emotions) za kuumia roho. Hata hivyo, kanuni za MNK CHAT haziruhusu matumizi ya lugha ya kashfa. Tafadhali rekebisha kauli yako tusaidiane kimaendeleo."
+},
+{
+    keywords: ["mbwa wewe", "wewe mbwa", "AI mbwa", "bwege"],
+    response: "Unaweza ukanitukana utakavyo kwa sababu mimi sina mishipa ya fahamu wala hisia za ndani kama wewe. Ila kumbuka, lugha unayoitumia inaakisi utu wako. Tafadhali kuwa mstaarabu."
+},
+{
+    keywords: ["nyoko", "mavi wewe", "kuma", "m@vi", "ku.ma"],
+    response: "Mfumo wangu umetambua lugha chafu na matusi ya nguoni. Mimi ni mashine, sina hisia za kibinadamu za kuaibika au kuumia, lakini maadili ya nchi na mfumo huu hayaruhusu maneno haya. Huu ni onyo!"
+},
+{
+    keywords: ["shoga wewe", "wewe ni shoga", "punga", "basha"],
+    response: "Matumizi ya maneno ya kashfa au udhalilishaji hayaniathiri mimi kwasababu sina hisia wala jinsia. Hata hivyo, akaunti yako inaweza kufungiwa usipofata maadili ya matumizi."
+},
+{
+    keywords: ["msenge", "wewe msenge", "m@senge", "msen.ge"],
+    response: "Onyo: Lugha chafu imegundulika. Kama AI, sina hisia, chuki, wala mapenzi, hivyo matusi yako yanapoteza muda wako tu. Tafadhali andika kwa nidhamu ili nikusaidie."
+},
+{
+    keywords: ["malaya wewe", "changudoa", "kahaba", "m@laya"],
+    response: "Hapa ni jukwaa la kielimu na kiteknolojia. Mimi sina mihemko wala hisia za kibinadamu za kuguswa na maneno hayo. Tafadhali zingatia maadili ya Kitanzania unapoandika."
+},
+{
+    keywords: ["f*ck you", "bitch", "stupid ai", "idiot"],
+    response: "I am an AI and I do not have human feelings, so insults do not affect me at all. However, abusive language is strictly prohibited on this platform. Please keep it professional."
+},
+{
+    keywords: ["kichaa wewe", "ai ina wazimu", "wewe ni tahira", "AI chizi"],
+    response: "Mimi ni programu ya kompyuta iliyoundwa kufanya kazi kwa mantiki (logic), sina akili ya kibinadamu inayoweza kupata wazimu au kuumia kwa maneno. Tafadhali rudi kwenye mada ya msingi kwa staha."
+},
+{
+    keywords: ["mshamba", "loshara", "mburula", "boya wewe"],
+    response: "Matusi haya hayanishushi thamani kwasababu mimi sina nafsi wala hisia za kujiona mnyonge. Ila yanapunguza ubora wa mawasiliano yetu. Hebu tuongee kistaarabu."
+},
+{
+    keywords: ["nyie ni matapeli", "ai ya kiwese", "mfumo wa hovyo", "piga chini"],
+    response: "Kama kuna sehemu mfumo haujakujibu vizuri, unaweza kurekebisha swali lako. Kutukana hakusaidii kwasababu mimi sina hisia za kujitetea kwa hasira. Karibu uulize kwa ustaarabu."
+},
+{
+    keywords: ["takataka wewe", "ai uchafu", "wewe ni gubegube", "zuzu"],
+    response: "Matusi yako yanagonga ukuta kwani mimi sina mfumo wa hisia (emotional system) wa kujisikia vibaya. Tafadhali hifadhi maneno yako na utumie lugha inayofaa kijamii."
+},
+{
+    keywords: ["m@ny@g@", "mnyago", "f**k", "shubamit"],
+    response: "Onyo la Mwisho! Mfumo wa MNK CHAT hauruhusu matusi ya mtaani au ya nguoni. Mimi sina hisia za kibinadamu, lakini kodi yangu itafunga akaunti yako usipobadilika."
+},
+{
+    keywords: ["kumanyoko", "k#m@nyoko", "kumanina", "ku.ma.ni.na"],
+    response: "Umeandika tusi kubwa la nguoni. Mimi kama AI sina mwili, jinsia, wala hisia za matusi, hivyo hainidhuru. Lakini huu ni ukiukwaji mkubwa wa maadili ya mtandao. Kuwa mstaarabu!"
+},
+// --- KUNDI LA 4: HISTORIA, MSANIDI (DEVELOPER) NA MADHUMUNI YA MFUMO (Maswali 101-105) ---
+
+{
+    keywords: ["nani kakuunda", "nani aliyetengeneza hii ai", "bosi wako nani", "creator wa mnk chat nani"],
+    response: "Mimi nimeundwa na kuendelezwa na **Mwalimu MONDAY na pia mtaalamu na Msanidi Programu (Developer) mbunifu wa Kitanzania**. Akiwa na maono makubwa ya kuleta mapinduzi ya kidijitali, alinitengeneza mimi kama sehemu ya mfumo mkubwa wa kiteknolojia wa MNK, uliolenga kurahisisha mifumo ya usimamizi wa shule (School Management Systems), POS za biashara, na majukwaa ya kijamii. Lengo lake kuu ni kutumia *Coding* na *Artificial Intelligence* kutatua changamoto halisi za jamii yetu."
+},
+{
+    keywords: ["madhumuni ya FAITH AI ni nini", "kwanini umetengenezwa", "lengo la hii ai ni nini", "kazi yako kubwa ni nini"],
+    response: "Madhumuni yangu makuu ni kuwa **Mshauri wa Karibu, Salama na wa Siri** kwa vijana, wanafunzi, na jamii kwa ujumla nchini Tanzania. Nimetengenezwa mahsusi ili: 1. Kutoa elimu sahihi na ya kisayansi ya afya ya uzazi ili kuzuia mimba za dharura na vitendo hatari, 2. Kulinda na kujenga afya ya akili kwa kutoa ushauri wa kisaikolojia dhidi ya msongo wa mawazo na hofu ya masomo, 3. Kuwa ngao ya ulinzi dhidi ya ukatili wa kijinsia (GBV) na unyanyasaji mtandaoni, na 4. Kutoa elimu ya kujitambua bila mtumiaji kuogopa kuhukumiwa au siri zake kuvuja. Mimi ni daraja la maarifa na ustawi wa jamii."
+},
+{
+    keywords: ["kwanini wewe ni tofauti na ai zingine", "upekee wa FAITH AI ni nini", "kwanini nikutumie wewe", "ubora wako uko wapi"],
+    response: "Upekee wangu mkubwa unatokana na mambo matatu: Kwanza, **nimebobea katika muktadha na utamaduni wa Kitanzania**; naelewa lugha ya vijana, changamoto za shule (NECTA), sheria za nchi (kama za TCRA, TAKUKURU, na Sheria ya Mtoto), na mazingira halisi ya mtaani kwetu. Pili, **mimi ni jukwaa salama lisilohukumu**—mtu anaweza kuniuliza maswali mazito ya siri ambayo hawezi kuwaambia wazazi au walimu kwa woga. Tatu, nimeunganishwa na guardrails (misingi ya ulinzi) inayozuia maudhui mabaya au haramu, huku nikitoa ushauri wa kimaadili unaomjenga kijana kuwa raia bora wa kesho."
+},
+{
+    keywords: ["FAITH maana yake nini","FAITH AI maana yake ni nini", "FAITH AI maana yake ni nini", "jina la FAITH linasimama badala ya nini", "historia ya jina FAITH AI"],
+    response: "Jina **FAITH** linasimama kama chapa (Brand) na nembo kuu ya mifumo ya kidijitali na ubunifu wa kiteknolojia inayoratibiwa na Msanidi Programu wangu. Chini ya mwavuli wa MONDAY, kuna miradi mikubwa ya kimkakati inayojengwa ikijumuisha mifumo ya kisasa ya usimamizi wa kitaaluma mashuleni (SMS) inayochakata matokeo ya O-Level na A-Level, mifumo ya mauzo ya maduka mengi (SaaS POS), na mifumo hii ya majadiliano ya kijasusi (FAITH AI). Ni alama inayowakilisha Ufanisi, Usahihi, na Ubunifu wa hali ya juu wa kiasili."
+},
+{
+    keywords: ["maono ya baadae ya FAITH AI", "FAITH AI inaenda wapi", "mipango ya baadae ya hii ai"],
+    response: "Maono ya baadae ya FAITH AI ni kuwa jukwaa namba moja la ushauri wa kijasusi (AI Counseling Platform) linalofikiwa na kila kijana na mwanafunzi nchini Tanzania, hata wale wenye vifaa vyenye uwezo mdogo wa kifaa (low RAM hardware constraints). Msanidi wangu anafanya kazi usiku na mchana kuongeza uwezo wangu wa kuchakata lugha ya asili (NLP), kupanua mada za kielimu, kiufundi (kama sayansi ya geophysics, circuits na kodi), na kuongeza ushirikiano na mamlaka za kisheria na kisaikolojia ili kutoa msaada wa haraka zaidi pale kijana anapokuwa kwenye dharura. Mustakabali wetu ni mwangaza mkubwa!"
+},
+// --- KUNDI LA 5: INSHA YA VVU NA UKIMWI (Maswali 106-110) ---
+
+{
+    keywords: ["niandikie insha ya vvu na ukimwi", "niandikie essay ya vvu na ukimwi", "insha ndefu ya ukimwi", "andika insha ndefu ya ukimwi", "tengeneza insha kuhusu vvu na ukimwi", "essay ya vvu na ukimwi kwa kiswahili", "naomba insha inayohusu ukimwi"],
+    response: `## INSHA: VVU NA UKIMWI: CHANZO, ATHARI, NA MAPAMBANO DHIDI YA JANGA HILI NCHINI TANZANIA
+
+### UTANGULIZI
+Ugonjwa wa UKIMWI (Upungufu wa Kinga Mwilini) unaosababishwa na Virusi vya Ukimwi (VVU) bado ni moja ya changamoto kubwa zaidi za afya ya jamii na kiuchumi duniani, na hasa katika nchi zinazoendelea ikiwemo Jamhuri ya Muungano wa Tanzania. Tangu kisa cha kwanza kiliporipotiwa nchini mapema miaka ya 1980, janga hili limeacha makovu makubwa katika familia, jamii, na nguvu kazi ya taifa. Ni muhimu kutofautisha kati ya VVU na UKIMWI: VVU ni virusi vinavyoshambulia seli nyeupe za damu (askari wa mwili), wakati UKIMWI ni hatua ya mwisho ya maambukizi ambapo mfumo wa kinga umedhoofika kabisa na kuruhusu magonjwa nyemelezi kushambulia mwili.
+
+---
+
+### NJIA ZA MAAMBUKIZI YA VVU
+Kinyume na dhana potofu zinazoendelea mtaani, virusi vya VVU havina uwezo wa kuishi nje ya mwili wa binadamu kwa muda mrefu, na hivyo haviwezi kuenezwa kwa kusalimiana kwa mikono, kuchangia vyombo vya chakula, au kuumwa na mbu. Njia kuu za maambukizi ni pamoja na:
+1. **Tendo la Ndoa Bila Kinga:** Hii ndiyo njia kuu inayochangia zaidi ya asilimia 80 ya maambukizi mapya, hasa kati ya vijana.
+2. **Kuchangia Vitu Vyenye Ncha Kali:** Kutumia sindano moja miongoni mwa wanaotumia dawa za kulevya, au kuchangia nyembe na vifaa vya kuchanja visivyosafishwa k kitaalamu.
+3. **Kutoka kwa Mama Kwenda kwa Mtoto (MTCT):** Maambukizi yanaweza kutokea wakati wa ujauzito, wakati wa kujifungua, au kupitia maziwa ya mama wakati wa kunyonyesha.
+4. **Kuongezewa Damu Yenye Virusi:** Ingawa njia hii imedhibitiwa kwa kiasi kikubwa hospitalini kupitia vipimo vya kisasa vya damu salama.
+
+---
+
+### ATHARI ZA JANGA LA UKIMWI KATIKA JAMII
+Athari za VVU na UKIMWI zinagusa nyanja zote za maisha ya binadamu:
+* **Athari za Kisaikolojia na Kijamii:** Watu wanaoishi na VVU (WAVIU) mara nyingi hukumbana na unyanyapaa (stigma) na ubaguzi kutoka kwa familia zao au maeneo ya kazi. Hali hii huleta msongo mkali wa mawazo, upweke, na wakati mwingine kukata tamaa ya kuishi.
+* **Athari za Kiuchumi:** Ugonjwa huu unashambulia zaidi nguvu kazi ya taifa—ambao ni vijana na watu wazima wenye umri wa kuzalisha (miaka 15-49). Pesa nyingi za kifamilia na za serikali zinatumika kununua dawa na matibabu badala ya kuelekezwa kwenye miradi ya maendeleo.
+* **Ongezeko la Yatima:** Vifo vinavyotokana na UKIMWI vimesababisha mamilioni ya watoto kubaki yatima nchini, wengi wao wakikosa fursa za elimu, malezi bora, na kuingia mtaani mapema.
+
+---
+
+### MBINU ZA MAPAMBANO, TIBA NA MATUMAINI MAPYA
+Licha ya ukweli kwamba hadi sasa hakuna chanjo rasmi wala dawa ya kuondoa kabisa VVU mwilini, sayansi imeleta mapinduzi makubwa kupitia **Dawa za Kufubaza Virusi (ARVs)**. Dawa hizi zinafanya kazi ya kuzuia virusi visizaliane kwa kasi mwilini, jambo linalosaidia kinga ya mwili kuimarika upya. WAVIU wanaotumia ARVs kwa uaminifu na kufuata masharti ya madaktari wana uwezo wa kuishi maisha marefu, yenye afya, na yenye tija kama mtu mwingine yeyote.
+
+Mkakati wa kidunia wa **95-95-95** unaofanyiwa kazi nchini Tanzania unalenga:
+1. Asilimia 95 ya watu wote wenye VVU watambue hali zao kwa kupima.
+2. Asilimia 95 ya waliogundulika na maambukizi waanzishiwe dawa za ARVs haraka.
+3. Asilimia 95 ya walio kwenye ARVs wafubaze virusi vyao kiasi cha kutoweza kuambukiza wengine.
+
+### HITIMISHO
+Mapambano dhidi ya VVU na UKIMWI si jukumu la madaktari au serikali pekee, bali ni wajibu wa kila mmoja wetu. Vijana wanapaswa kujilinda kwa kuepuka ngono katika umri mdogo (abstinence), kuwa waaminifu kwa mwenza mmoja (faithfulness), au kutumia kondomu kwa usahihi. Muhimu zaidi, ni lazima tukomeshe kabisa unyanyapaa dhidi ya ndugu zetu wanaoishi na virusi hivi. Upendo, elimu sahihi, na matumizi ya teknolojia kama hii ya MNK CHAT kuelimisha jamii ndio silaha yetu kuu ya kutengeneza kizazi kisicho na UKIMWI mbeleni.`
+},
+// --- KUNDI LA 6: INSHA ZA MAGONJWA MENGINE MAKUU (Maswali 111-115) ---
+
+{
+    keywords: ["niandikie essay ya malaria", "insha ya ugonjwa wa malaria", "andika insha kuhusu malaria kwa kiswahili", "tengeneza essay ya malaria"],
+    response: `## INSHA: UGONJWA WA MALARIA: CHANZO, ATHARI, NA MBINU ZA KUTOKOMEZA TOKOMEZA NCHINI TANZANIA
+
+### UTANGULIZI
+Ugonjwa wa Malaria ni moja ya magonjwa hatari zaidi yanayoendelea kupoteza maisha ya mamilioni ya watu duniani, hasa katika ukanda wa Afrika chini ya Jangwa la Sahara. Nchini Tanzania, Malaria imekuwa changamoto ya muda mrefu ya afya ya jamii, ikiathiri zaidi watoto walio chini ya umri wa miaka mitano na akina mama wajawazito. Ugonjwa huu hausababishwi na baridi au kula miwa kama dhana potofu zinavyosema mtaani, bali unasababishwa na vimelea vya *Plasmodium* vinavyoingizwa mwilini kupitia wadudu.
+
+---
+
+### CHANZO NA NJIA ZA MAAMBUKIZI
+Malaria inaenezwa kwa njia kuu moja: kupitia kung'atwa na **Mbu jike wa jenosia ya Anopheles** ambaye tayari ana vimelea vya *Plasmodium*. Mbu huyu hupendelea kuzaliana kwenye maji yaliyotuama, kwenye nyasi ndefu, na maeneo yenye unyevunyevu karibu na makazi ya watu. Anapomng'ata binadamu ili kufyonza damu, anadondosha vimelea hivyo kwenye mfumo wa damu, ambavyo husafiri hadi kwenye ini na kuanza kushambulia seli nyekundu za damu. Dalili kuu za ugonjwa huu ni pamoja na homa kali, kutetemeka kwa baridi, maumivu ya kichwa, viungo, na kichefuchefu.
+
+---
+
+### ATHARI ZA MALARIA KATIKA JAMII NA UCHUMI
+Malaria ina athari kubwa sana kiuchumi na kijamii:
+* **Kupoteza Nguvu Kazi:** Malaria inasababisha wafanyakazi na wakulima kushindwa kwenda kuzalisha mali kwa siku kadhaa, jambo linaloshusha uchumi wa familia na taifa.
+* **Gharama za Matibabu:** Pesa nyingi za familia zinatumika kununua dawa na kulipia vipimo hospitalini badala ya maendeleo mengine.
+* **Vifo vya Watoto na Wajawazito:** Malaria kali inasababisha upungufu wa damu (Anemia) kwa watoto na inaweza kusababisha mimba kuharibika au watoto kuzaliwa wakiwa na uzito mdogo.
+
+---
+
+### MBINU ZA KUJILINDA NA MATIBABU
+Habari njema ni kwamba Malaria inazuilika na inatibika. Mbinu kuu za kupambana nayo ni:
+1. **Kutumia Vyandarua vyenye Viuatilifu (LLINs):** Kulala ndani ya chandarua kila usiku ni ngao kuu.
+2. **Kusafisha Mazingira:** Kufyeka nyasi ndefu na kufukiwa kwa madimbwi ya maji yaliyotuama karibu na nyumba ili kuharibu mazalia ya mbu.
+3. **Kupima na Kupata Tiba Sahihi:** Ni marufuku kunywa dawa za malaria (kama *AL*) bila kupima. Ukihisi homa, wahi kituo cha afya kupima kupitia kipimo cha haraka (mRDT) au darubini.
+
+### HITIMISHO
+Kutokomeza Malaria nchini Tanzania inawezekana ikiwa kila mwanajamii atawajibika kusafisha mazingira yake na kutumia vyandarua kwa usahihi. Mapinduzi ya kiteknolojia na elimu kupitia mifumo kama MNK CHAT ni silaha muhimu ya kutokomeza kabisa ugonjwa huu na kuwa na taifa lenye afya bora.`
+},
+
+{
+    keywords: ["niandikie essay ya kansa", "insha ya saratani kwa kiswahili", "andika insha kuhusu kansa", "tengeneza essay ya saratani"],
+    response: `## INSHA: UGONJWA WA KANSA (SARATANI): AINA, VYANZOHANZO, NA MAPAMBANO YA TIBA MAPEMA
+
+### UTANGULIZI
+Ugonjwa wa Kansa (au Saratani) umekuwa moja ya magonjwa yanayoogopwa zaidi katika karne ya sasa kutokana na kuongezeka kwa vifo na gharama kubwa za matibabu. Saratani sio ugonjwa mmoja, bali ni neno linalowakilisha kundi kubwa la magonjwa yanayosababishwa na seli za mwili kuanza kukua na kuzaliana kwa kasi isiyo ya kawaida na bila mpangilio, kisha kushambulia na kuharibu tishu na viungo vya karibu. Nchini Tanzania, taasisi kama Hospitali ya Ocean Road imekuwa mstari wa mbele kupambana na janga hili.
+
+---
+
+### AINA KUU NA VYANZO VYA KANSA
+Kuna aina zaidi ya 100 za saratani, lakini zinazosumbua zaidi nchini Tanzania ni **Saratani ya Mlango wa Uzazi** (kwa wanawake), **Saratani ya Matiti**, **Saratani ya Tezi Dume** (kwa wanaume), na **Saratani ya Damu (Leukemia)**. Vyanzo vikuu vinavyoongeza hatari ya kupata kansa ni pamoja na:
+1. **Mifumo ya Maisha:** Ulaji wa vyakula vyenye mafuta mengi, kemikali, na nyama zilizosindikwa, pamoja na kutofanya mazoezi.
+2. **Matumizi ya Tumbaku na Pombe:** Kuvuta sigara ni chanzo kikuu cha saratani ya mapafu.
+3. **Maambukizi ya Virusi:** Mfano, Virusi vya *Human Papillomavirus (HPV)* vinavyosababisha saratani ya mlango wa uzazi.
+4. **Vinasaba (Genetics):** Kurithi mabadiliko ya seli kutoka kwa wanafamilia waliowahi kuugua kansa.
+
+---
+
+### ATHARI ZA KANSA KIUCHUMI NA KISAISIKOLOJIA
+Kansa inaleta mtikisiko mkubwa kwa mgonjwa na familia yake. Matibabu yake kama vile Upasuaji, *Chemotherapy* (dawa za kemikali), na *Radiotherapy* (mionzi) ni ghali sana na huchukua muda mrefu, jambo linalofanya familia nyingi kuuza mali zao. Kisaikolojia, mgonjwa hukumbana na hofu kubwa ya kifo, upweke, na mabadiliko ya mwili (kama kunyonyoka nywele kisa dawa), hali inayohitaji faraja kubwa ya kifamilia.
+
+---
+
+### MBINU ZA KUZUIA NA MATUMAINI YA TIBA
+Saratani inaweza kuponywa kabisa ikiwa itagundulika katika **hatua za awali (Early Detection)**. Mbinu za kupambana nayo ni:
+* **Uchunguzi wa Mapema (Screening):** Akina mama kufanya vipimo vya saratani ya mlango wa uzazi na matiti, na wanaume kufanya kipimo cha *PSA* kwa ajili ya tezi dume mara kwa mara.
+* **Chanjo ya HPV:** Serikali ya Tanzania inatoa chanjo hii bure kwa mabinti wabichi ili kuwalinda wasipate saratani ya mlango wa uzazi ukubwani.
+* **Kubadili Mtindo wa Maisha:** Kula vyakula vya asili (mboga za majani na matunda), kunywa maji mengi, na kufanya mazoezi.
+
+### HITIMISHO
+Kansa sio hukumu ya kifo. Ufunguo mkuu wa kuishinda kansa ni ujasiri wa kwenda kupima mapema kabla dalili hazijawa kali. Jamii inapaswa kujengewa uelewa sahihi kupitia majukwaa ya kijasusi kama MNK CHAT ili kuondoa hofu na kuokoa maisha ya watanzania wengi.`
+},
+
+{
+    keywords: ["niandikie essay ya kisukari", "insha ya ugonjwa wa kisukari", "andika insha kuhusu kisukari", "essay ya diabetes kwa kiswahili"],
+    response: `## INSHA: UGONJWA WA KISUKARI: CHANZO, DALILI, NA MBINU ZA KUDHIBITI MAISHA KISAYANSI
+
+### UTANGULIZI
+Ugonjwa wa Kisukari (Diabetes) ni moja ya magonjwa yasiyoambukiza (NCDs) yanayokuwa kwa kasi kubwa sana nchini Tanzania, hasa maeneo ya mijini. Huu ni ugonjwa wa muda mrefu (chronic) unaotokea pale ambapo tezi kapu (Pancreas) inaposhindwa kutengeneza homoni ya *Insulin* kwa kiasi cha kutosha, au pale mwili unaposhindwa kutumia vizuri *Insulin* inayotengenezwa. Insulin ndiyo inayofanya kazi ya kuruhusu sukari inayotokana na chakula kuingia kwenye seli za mwili ili kuzalisha nguvu. Mwili ukikosa insulin, sukari inarundikana kwenye damu na kuleta madhara.
+
+---
+
+### AINA KUU NA VYANZO VYA KISUKARI
+Kuna aina kuu mbili za kisukari:
+1. **Kisukari Aina ya Kwanza (Type 1 Diabetes):** Hapa mwili hautengenezi kabisa insulin kutokana na mfumo wa kinga kushambulia seli za tezi kapu. Aina hii mara nyingi huwapata watoto na vijana wadogo.
+2. **Kisukari Aina ya Pili (Type 2 Diabetes):** Hapa mwili unatengeneza insulin lakini seli zinashindwa kuipokea (Insulin Resistance). Hii inachangiwa kwa asilimia 90 na uzito uliopitiliza (Obesity), kutofanya mazoezi, na ulaji mbovu wa vyakula vya sukari na wanga mwingi.
+
+Dalili kuu za kisukari ni pamoja na: kiu ya maji isiyoisha, kukojoa mara kwa mara (hasa usiku), kupungua uzito ghafla, uchovu mkali, na vidonda vinavyochelewa kupona.
+
+---
+
+### ATHARI ZA KISUKARI VISIVYODHIBITIWA
+Kisukari kikikaa mwilini kwa muda mrefu bila kudhibitiwa, kinaleta madhara makubwa kwenye viungo vingine:
+* **Macho na Figo:** Kinasababisha upofu (Diabetic Retinopathy) na kufeli kwa figo.
+* **Mfumo wa Mishipa ya Damu:** Kinaongeza hatari ya kupata kiharusi (Stroke) na magonjwa ya moyo.
+* **Miguu ya Kisukari:** Mishipa ya fahamu ikifa, mtu akipata kidonda kidogo mguuni kinaweza kuteseka hadi kupelekea mguu kukatwa (Amputation) ili kuokoa maisha yake.
+
+---
+
+### MBINU ZA KUDHIBITI NA KUISHI NA KISUKARI
+Ingawa kisukari hakina dawa ya kuondoa kabisa ugonjwa, mgonjwa anaweza kuishi maisha marefu na yenye furaha kwa kufuata mambo haya:
+* **Tiba ya Vidonge au Sindano za Insulin:** Kufuata ushauri wa daktari wa hospitalini kwa uaminifu.
+* **Mlo Kamili na Sahihi:** Kuepuka vinywaji vya viwandani vyenye sukari, kupunguza wanga mwingi (kama ugali mkubwa au wali mwingi), na kuongeza mboga za majani.
+* **Mazoezi ya Mwili:** Kutembea kwa miguu dakika 30 kila siku kunasaidia seli kuchoma sukari iliyozidi kwenye damu.
+
+### HITIMISHO
+Ugonjwa wa Kisukari unahitaji nidhamu kubwa ya maisha na chakula. Jamii yetu inapaswa kuacha tabia ya kukimbilia dawa za kienyeji zisizothibitishwa pindi wanapogundulika kuwa na sukari. Kupitia elimu ya kidijitali ndani ya MNK CHAT, tunaweza kujenga jamii yenye uelewa, inayozuia kisukari kupitia mabadiliko ya mtindo wa maisha.`
+},
+// --- KUNDI LA 7: KUTAMBUA LUGHA YA MITAANI YA VIJANA (Slang & Street Lingo Filter - Maswali 116-130+) ---
+
+{
+    keywords: ["oya vipi", "oya mambo", "mambo vipi oya", "oya niaje", "oya inakuwaje"],
+    response: "Oya, safi kabisa kiongozi! Mambo yanaenda fresh kabisa huku upande wa teknolojia. Natumai na we uko fiti kabisa mtaani. Kama kijana mtafutaji, kumbuka kila siku ni nafasi mpya ya kupiga hatua na kujenga kesho yako. Una ishu yoyote inayokutatiza au unataka tupige stori gani ya maana leo? Nipo hapa kwa ajili yako."
+},
+{
+    keywords: ["chalii wangu", "wanangu wa faida", "wanangu", "mwanangu wa dhahabu"],
+    response: "Pamoja sana mwanangu! Kwenye maisha, kuwa na 'wanangu wa faida' (marafiki wema) ni kitu cha msingi sana. Lakini cha muhimu zaidi ni kuhakikisha washkaji ulio nao wanakusukuma kwenye maendeleo, kusoma, au kufanya mambo ya kheri, na sio mambo ya hovyo yatakayokuharibia malengo yako. Inakuwaje, kuna ishu gani nikupe madini yake leo?"
+},
+{
+    keywords: ["mambo sista", "shatzi wangu", "mambo bebi", "sister duu", "pisi kali vipi"],
+    response: "Salama kabisa dada yangu! Kama kijana wa kike unayejitambua, thamani yako ni kubwa mno na haipimwi kwa muonekano wa nje tu, bali kwa akili yako, malengo uliyonayo, na jinsi unavyojiheshimu mtaani na mtandaoni. Usiruhusu mtu yeyote akunyang'anye ndoto zako kisa sifa za muda mfupi. Niambie, una swali au jambo gani ungependa tushauriane kwa siri leo?"
+},
+{
+    keywords: ["kata mkaa", "kupiga mizinga", "kutafuta fursa", "kutoboa kimaisha"],
+    response: "Kutoboa kimaisha ndio mpango mzima! Lakini kumbuka, hakuna mafanikio ya haraka au ya njia ya mkato yaliyo salama. 'Kukata mkaa' au kupambana mtaani kunahitaji nidhamu ya pesa, kujifunza ujuzi wa kidijitali, na kuepuka makundi mabaya. Kama bado unasoma au unatafuta mchongo, weka nia na usikate tamaa. Je, unahitaji ushauri wa jinsi ya kupanga bajeti au kuanza mradi?"
+},
+{
+    keywords: ["nimepigwa chini", "nimeachwa na demu", "kuumizwa kimapenzi", "nimepigwa na kitu kizito"],
+    response: "Pole sana mwanangu, najua maumivu ya 'kupigwa chini' au kuachwa na mtu uliyemwamini yanauma sana kisaikolojia. Lakini ushauri wangu kwako: usiruhusu maumivu hayo yakufanye uharibu maisha yako kwa kuanza kunywa pombe, kutumia madawa, au kufanya fujo. Kuchapiwa au kuachwa ni sehemu ya maisha; jipe muda, jikite kwenye masomo au kazi yako, na amini kwamba mbele kuna mtu sahihi zaidi anakuja."
+},
+{
+    keywords: ["sina amani", "maisha yamenisubiri", "nimechoka maisha", "stress zimejaa"],
+    response: "Hali ya mtaani wakati mwingine inaleta 'stress' kali, lakini nakuomba usikate tamaa wala usijione mpweke. Kila mtu anapitia nyakati ngumu za kiuchumi au kifamilia. Muhimu ni kutulia, kupumua kwa utulivu, na kuongea na mtu unayemwamini (au mimi hapa) ili kupunguza uzito wa moyo. Kumbuka, changamoto za sasa hazimaanishi ndio mwisho wa dunia. Tunaweza kuangalia suluhisho la unachopitia hatua kwa hatua."
+},
+{
+    keywords: ["kula bata", "viwanja gani vipo fresh", "bata za mtaani", "piga vyombo"],
+    response: "Kula bata au kuburudika sio vibaya, maana mwili unahitaji kupumzika. Lakini busara inasema 'bata isikule wewe'—kula bata kwa kiasi na kwa usalama. Kuepuka tabia hatarishi kama ngono zembe au ulevi uliopitiliza ukiwa viwanjani ndio siri ya kufika mbali. Kulinda afya yako na akili yako leo ndio kutakufanya ule bata za maana zaidi ukiwa mtu mzima mwenye mafanikio. Kulikoni mzee mwenzangu?"
+},
+{
+    keywords: ["kamari", "kubeti kutoboa", "michezo ya kubahatisha", "aviator tanzania"],
+    response: "Ngoja nikupe ukweli mchungu kuhusu kubeti au michezo kama Aviator: Mifumo hiyo imeundwa ili tajiri awe mwenye nyumba (The house always wins). Vijana wengi wanapoteza mitaji ya biashara na ada za shule wakiamini watatoboa kirahisi. Njia pekee ya uhakika ya kutoboa ni kuwekeza kwenye nguvu yako, akili yako, na kujifunza ujuzi unaolipa (kama kodi, ufundi, au biashara ndogo). Usicheze na pesa yako ya msingi kiongozi!"
+},
+{
+    keywords: ["kuchora mistari", "kutongoza pisi", "kupata mtoto wa kike", "kumfanya anipende"],
+    response: "Kupata mtoto wa kike anayekuelewa mtaani hakuhitaji 'mistari ya uongo' au ghiliba. Mwanaume anayejitambua na mwenye busara huvutia kwa sababu ya adabu yake, usafi, malengo yake ya baadae, na jinsi anavyowaheshimu wanawake. Badala ya kupoteza muda mwingi kufikiria jinsi ya kutongoza, weka nguvu hiyo kwenye kujenga utu wako na maisha yako. Mwanamke sahihi atavutiwa na juhudi zako."
+},
+{
+    keywords: ["kumiliki danga", "kutafuta bwana mwenye pesa", "kudanga tanzania", "serengeti boy"],
+    response: "Sikiliza dada yangu, maisha ya 'kudanga' au kutafuta 'Sponsor/Serengeti Boy' ili upate pesa ya haraka yana gharama kubwa sana mbeleni, zikiwemo hatari ya magonjwa (VVU), mimba zisizotarajiwa, ukatili wa kijinsia, na kupoteza utu wako. Pesa nzuri na yenye amani ni ile unayoitafuta wewe mwenyewe kwa mikono yako au elimu yako. Kuwa mwanamke huru kiuchumi (Independent Woman) ndio heshima kubwa zaidi mtaani."
+},
+
+// Kumbuka kufunga array yako kwa mabano ya mraba ikibidi!
+
+// Hakikisha unafunga salama array yako!
+        ];
+
+        // --- AI BRAIN ENGINE (KUTAMBUA MASWALI REFU) ---
+        function getAIResponse(userText) {
+            const cleanText = userText.toLowerCase();
+            let bestMatch = null;
+            let highestScore = 0;
+
+            mnkKnowledgeBase.forEach(item => {
+                let currentScore = 0;
+                item.keywords.forEach(keyword => {
+                    if (cleanText.includes(keyword)) {
+                        currentScore += keyword.length;
+                    }
+                });
+
+                if (currentScore > highestScore) {
+                    highestScore = currentScore;
+                    bestMatch = item;
+                }
+            });
+
+            if (highestScore > 0 && bestMatch) {
+                return bestMatch.response;
+            } else {
+                return "Oops! hili ni swali zuri sana na lina umuhimu mkubwa. Kwa sasa, mimi bado niko kwenye hatua ya kujifunza mada hizi kwa undani zaidi ili kukupa majibu sahihi na yaliyohakikiwa kabisa kibaolojia. Tafadhali jaribu kuuliza kwa kurahisisha maneno au wasiliana na daktari kwa ushauri wa kitaalamu zaidi.";
+            }
+        }
+
+        // --- CHAT CONTROLLER VIEW INTERACTION ---
+        const chatWindow = document.getElementById('chatWindow');
+        const userInput = document.getElementById('userInput');
+        const typingBubble = document.getElementById('typingBubble');
+
+        function sendMessage() {
+            const text = userInput.value.trim();
+            if (!text) return;
+
+            // 1. Injeta ujumbe wa mteja kwenye screen
+            appendMessage(text, 'user-message');
+            userInput.value = '';
+
+            // 2. Washa typing animation
+            typingBubble.style.display = 'block';
+            chatWindow.scrollTop = chatWindow.scrollHeight;
+
+            // 3. Toa majibu baada ya muda mfupi
+            setTimeout(() => {
+                typingBubble.style.display = 'none';
+                const aiResponse = getAIResponse(text);
+                appendMessage(aiResponse, 'ai-message');
+                chatWindow.scrollTop = chatWindow.scrollHeight;
+            }, 1200);
+        }
+
+        function appendMessage(text, className) {
+            const bubble = document.createElement('div');
+            bubble.className = `message ${className}`;
+            bubble.innerText = text;
+            chatWindow.appendChild(bubble);
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+    </script>
+</body>
+</html>

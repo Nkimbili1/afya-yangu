@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>Mfumo wa Uzazi wa Mwanaume | Afya Yangu</title>
+
+  <!-- GOOGLE FONT -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- FONT AWESOME -->
+  <link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    :root{
+      --primary:#2563eb;
+      --secondary:#06b6d4;
+      --bg:#f5fbff;
+      --card:#ffffff;
+      --text:#1e293b;
+      --shadow:0 8px 25px rgba(0,0,0,0.08);
+    }
+
+    body.dark{
+      --bg:#0f172a;
+      --card:#1e293b;
+      --text:#f8fafc;
+      --shadow:0 8px 25px rgba(255,255,255,0.04);
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      transition:0.3s;
+      overflow-x:hidden;
+    }
+
+    a{
+      text-decoration:none;
+    }
+
+    ul{
+      list-style:none;
+    }
+
+    /* HEADER */
+
+    header{
+      width:100%;
+      position:sticky;
+      top:0;
+      z-index:1000;
+      background:var(--bg);
+      box-shadow:0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .navbar{
+      width:90%;
+      margin:auto;
+      height:80px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .logo i{
+      font-size:2rem;
+      color:var(--primary);
+    }
+
+    .logo h2{
+      color:var(--primary);
+    }
+
+    .nav-links{
+      display:flex;
+      gap:30px;
+    }
+
+    .nav-links a{
+      color:var(--text);
+      font-weight:500;
+      transition:0.3s;
+    }
+
+    .nav-links a:hover{
+      color:var(--primary);
+    }
+
+    .nav-right{
+      display:flex;
+      align-items:center;
+      gap:20px;
+    }
+
+    .dark-btn{
+      width:45px;
+      height:45px;
+      border:none;
+      border-radius:50%;
+      background:var(--card);
+      color:var(--text);
+      cursor:pointer;
+      box-shadow:var(--shadow);
+      font-size:1rem;
+    }
+
+    .hamburger{
+      display:none;
+      font-size:1.8rem;
+      cursor:pointer;
+    }
+
+    /* HERO */
+
+    .hero{
+      width:90%;
+      margin:auto;
+      min-height:95vh;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      align-items:center;
+      gap:60px;
+    }
+
+    .hero-text h1{
+      font-size:3.5rem;
+      line-height:1.2;
+      margin-bottom:25px;
+    }
+
+    .hero-text span{
+      color:var(--primary);
+    }
+
+    .hero-text p{
+      line-height:1.9;
+      margin-bottom:20px;
+      color:#64748b;
+      font-size:1.05rem;
+    }
+
+    /* ILLUSTRATION */
+
+    .system-illustration{
+      position:relative;
+      height:600px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+    }
+
+    .circle{
+      position:absolute;
+      border-radius:50%;
+      background:linear-gradient(135deg,var(--primary),var(--secondary));
+      opacity:0.12;
+      animation:pulse 4s infinite;
+    }
+
+    .circle1{
+      width:420px;
+      height:420px;
+    }
+
+    .circle2{
+      width:300px;
+      height:300px;
+      animation-delay:1s;
+    }
+
+    .circle3{
+      width:180px;
+      height:180px;
+      animation-delay:2s;
+    }
+
+    @keyframes pulse{
+      0%{
+        transform:scale(1);
+      }
+      50%{
+        transform:scale(1.08);
+      }
+      100%{
+        transform:scale(1);
+      }
+    }
+
+    .male-system{
+      position:relative;
+      width:300px;
+      height:450px;
+      z-index:2;
+      animation:float 4s ease-in-out infinite;
+    }
+
+    @keyframes float{
+      0%{
+        transform:translateY(0);
+      }
+      50%{
+        transform:translateY(-15px);
+      }
+      100%{
+        transform:translateY(0);
+      }
+    }
+
+    .bladder{
+      width:150px;
+      height:130px;
+      background:linear-gradient(to bottom,#93c5fd,#2563eb);
+      border-radius:50% 50% 40% 40%;
+      position:absolute;
+      left:50%;
+      transform:translateX(-50%);
+      top:20px;
+    }
+
+    .tube{
+      width:25px;
+      height:200px;
+      background:#60a5fa;
+      position:absolute;
+      left:50%;
+      transform:translateX(-50%);
+      top:130px;
+      border-radius:20px;
+    }
+
+    .testicle-left,
+    .testicle-right{
+      width:70px;
+      height:90px;
+      background:#1d4ed8;
+      border-radius:50%;
+      position:absolute;
+      bottom:0;
+    }
+
+    .testicle-left{
+      left:75px;
+    }
+
+    .testicle-right{
+      right:75px;
+    }
+
+    .vas-left,
+    .vas-right{
+      width:18px;
+      height:150px;
+      background:#38bdf8;
+      position:absolute;
+      top:90px;
+      border-radius:20px;
+    }
+
+    .vas-left{
+      left:95px;
+      transform:rotate(18deg);
+    }
+
+    .vas-right{
+      right:95px;
+      transform:rotate(-18deg);
+    }
+
+    /* SECTION */
+
+    section{
+      width:90%;
+      margin:100px auto;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:60px;
+    }
+
+    .section-title h2{
+      font-size:2.7rem;
+      margin-bottom:15px;
+    }
+
+    .section-title p{
+      max-width:900px;
+      margin:auto;
+      line-height:1.9;
+      color:#64748b;
+    }
+
+    /* CARDS */
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:30px;
+    }
+
+    .card{
+      background:var(--card);
+      padding:35px;
+      border-radius:30px;
+      box-shadow:var(--shadow);
+      position:relative;
+      overflow:hidden;
+      transition:0.3s;
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+    }
+
+    .card::before{
+      content:"";
+      position:absolute;
+      top:0;
+      left:0;
+      width:100%;
+      height:6px;
+      background:linear-gradient(to right,var(--primary),var(--secondary));
+    }
+
+    .card-icon{
+      width:90px;
+      height:90px;
+      border-radius:25px;
+      background:linear-gradient(135deg,var(--primary),var(--secondary));
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      margin-bottom:25px;
+    }
+
+    .card-icon i{
+      color:white;
+      font-size:2.5rem;
+    }
+
+    .card h3{
+      margin-bottom:15px;
+    }
+
+    .card p{
+      line-height:1.9;
+      color:#64748b;
+    }
+
+    /* PROCESS */
+
+    .process{
+      background:linear-gradient(135deg,var(--primary),var(--secondary));
+      padding:70px 40px;
+      border-radius:40px;
+      color:white;
+    }
+
+    .process-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+      margin-top:50px;
+    }
+
+    .process-box{
+      background:rgba(255,255,255,0.15);
+      padding:30px;
+      border-radius:25px;
+      backdrop-filter:blur(5px);
+    }
+
+    .number{
+      width:55px;
+      height:55px;
+      border-radius:50%;
+      background:white;
+      color:var(--primary);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      font-weight:bold;
+      margin-bottom:20px;
+    }
+
+    .process-box h3{
+      margin-bottom:15px;
+    }
+
+    .process-box p{
+      line-height:1.8;
+    }
+
+    /* DETAILS */
+
+    .details{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:40px;
+      align-items:center;
+    }
+
+    .details-card{
+      background:var(--card);
+      padding:40px;
+      border-radius:35px;
+      box-shadow:var(--shadow);
+    }
+
+    .details-card h3{
+      margin-bottom:20px;
+      color:var(--primary);
+      font-size:2rem;
+    }
+
+    .details-card p{
+      line-height:2;
+      color:#64748b;
+      margin-bottom:20px;
+    }
+
+    /* MINI ILLUSTRATION */
+
+    .mini-system{
+      position:relative;
+      width:250px;
+      height:380px;
+      margin:auto;
+    }
+
+    .mini-bladder{
+      width:120px;
+      height:110px;
+      background:#60a5fa;
+      border-radius:50%;
+      position:absolute;
+      left:50%;
+      transform:translateX(-50%);
+      top:20px;
+    }
+
+    .mini-tube{
+      width:22px;
+      height:170px;
+      background:#2563eb;
+      position:absolute;
+      left:50%;
+      transform:translateX(-50%);
+      top:110px;
+      border-radius:20px;
+    }
+
+    .mini-left,
+    .mini-right{
+      width:60px;
+      height:80px;
+      background:#1d4ed8;
+      border-radius:50%;
+      position:absolute;
+      bottom:0;
+    }
+
+    .mini-left{
+      left:50px;
+    }
+
+    .mini-right{
+      right:50px;
+    }
+
+    /* FACTS */
+
+    .facts{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+    }
+
+    .fact{
+      background:var(--card);
+      padding:30px;
+      border-radius:30px;
+      box-shadow:var(--shadow);
+      text-align:center;
+      transition:0.3s;
+    }
+
+    .fact:hover{
+      transform:translateY(-10px);
+    }
+
+    .fact i{
+      font-size:3rem;
+      color:var(--primary);
+      margin-bottom:20px;
+    }
+
+    .fact h3{
+      margin-bottom:15px;
+    }
+
+    .fact p{
+      line-height:1.9;
+      color:#64748b;
+    }
+
+    /* INTERACTIVE */
+
+    .interactive{
+      background:var(--card);
+      padding:60px;
+      border-radius:35px;
+      box-shadow:var(--shadow);
+      text-align:center;
+    }
+
+    .interactive-buttons{
+      display:flex;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:20px;
+      margin-top:40px;
+    }
+
+    .interactive-buttons button{
+      padding:15px 30px;
+      border:none;
+      border-radius:50px;
+      background:var(--primary);
+      color:white;
+      cursor:pointer;
+      font-size:1rem;
+      transition:0.3s;
+    }
+
+    .interactive-buttons button:hover{
+      transform:translateY(-5px);
+    }
+
+    .result{
+      margin-top:40px;
+      background:#dbeafe;
+      padding:35px;
+      border-radius:25px;
+      line-height:1.9;
+      display:none;
+    }
+
+    body.dark .result{
+      background:#1e3a8a;
+    }
+
+    /* FOOTER */
+
+    footer{
+      margin-top:100px;
+      background:var(--card);
+      padding:30px 10%;
+    }
+
+    .footer-content{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:20px;
+    }
+
+    .socials{
+      display:flex;
+      gap:15px;
+    }
+
+    .socials a{
+      width:45px;
+      height:45px;
+      border-radius:50%;
+      background:var(--primary);
+      color:white;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      transition:0.3s;
+    }
+
+    .socials a:hover{
+      transform:translateY(-5px);
+    }
+
+    /* MOBILE */
+
+    @media(max-width:950px){
+
+      .hero{
+        grid-template-columns:1fr;
+        text-align:center;
+      }
+
+      .hero-text h1{
+        font-size:2.5rem;
+      }
+
+      .section-title h2{
+        font-size:2rem;
+      }
+
+      .details{
+        grid-template-columns:1fr;
+      }
+
+      .nav-links{
+        position:absolute;
+        top:80px;
+        left:-100%;
+        width:100%;
+        background:var(--bg);
+        flex-direction:column;
+        text-align:center;
+        padding:30px 0;
+        transition:0.4s;
+      }
+
+      .nav-links.active{
+        left:0;
+      }
+
+      .hamburger{
+        display:block;
+      }
+
+      .interactive{
+        padding:35px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+
+  <header>
+
+    <div class="navbar">
+
+      <div class="logo">
+
+        <i class="fa-solid fa-heart-pulse"></i>
+        <h2>Afya Yangu</h2>
+
+      </div>
+
+      <ul class="nav-links">
+
+        <li><a href="index.html">Nyumbani</a></li>
+        <li><a href="hedhi.html">Mzunguko wa Hedhi</a></li>
+        <li><a href="mwanamke.html">Mwanamke</a></li>
+        <li><a href="mwanaume.html">Mwanaume</a></li>
+        <li><a href="magonjwa.html">Magonjwa</a></li>
+        <li><a href="pad.html">Taulo ya Kike</a></li>
+        <li><a href="trucker.html">Trucker</a></li>
+        <li><a href="faida.html">Faida</a></li>
+        <li><a href="uzazi.html">Afya ya Uzazi</a></li>
+        <li><a href="games.html">Michezo</a></li>
+        <li><a href="FAQ.html">Maswali</a></li>
+        <li><a href="ai.html">Faith AI</a></li>
+        <li><a href="teachers.html">Walimu</a></li>
+        <li><a href="about.html">Mtengenezaji</a></li>
+
+      </ul>
+
+      <div class="nav-right">
+
+        <button class="dark-btn" id="darkMode">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+
+        <div class="hamburger" id="hamburger">
+          <i class="fa-solid fa-bars"></i>
+        </div>
+
+      </div>
+
+    </div>
+
+  </header>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="hero-text">
+
+      <h1>
+        Elimu kuhusu <span>mfumo wa uzazi wa mwanaume</span>
+      </h1>
+
+      <p>
+        Mfumo wa uzazi wa mwanaume ni mfumo muhimu unaohusika
+        na uzalishaji wa mbegu za kiume, homoni za kiume
+        pamoja na usafirishaji wa mbegu wakati wa uzazi.
+      </p>
+
+      <p>
+        Ukurasa huu unatoa elimu ya kina ya kitabibu
+        kuhusu sehemu mbalimbali za mfumo wa uzazi wa mwanaume,
+        kazi zake na jinsi mfumo huu unavyofanya kazi.
+      </p>
+
+    </div>
+
+    <!-- ILLUSTRATION -->
+
+    <div class="system-illustration">
+
+      <div class="circle circle1"></div>
+      <div class="circle circle2"></div>
+      <div class="circle circle3"></div>
+
+      <div class="male-system">
+
+        <div class="bladder"></div>
+
+        <div class="vas-left"></div>
+        <div class="vas-right"></div>
+
+        <div class="tube"></div>
+
+        <div class="testicle-left"></div>
+        <div class="testicle-right"></div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ORGANS -->
+
+  <section>
+
+    <div class="section-title">
+
+      <h2>Sehemu za Mfumo wa Uzazi wa Mwanaume</h2>
+
+      <p>
+        Mfumo wa uzazi wa mwanaume una viungo mbalimbali
+        vinavyoshirikiana katika uzalishaji na usafirishaji wa mbegu za kiume.
+      </p>
+
+    </div>
+
+    <div class="grid">
+
+      <div class="card">
+
+        <div class="card-icon">
+          <i class="fa-solid fa-circle"></i>
+        </div>
+
+        <h3>Korodani (Testes)</h3>
+
+        <p>
+          Korodani huzalisha mbegu za kiume (sperms)
+          pamoja na homoni ya testosterone.
+        </p>
+
+      </div>
+
+      <div class="card">
+
+        <div class="card-icon">
+          <i class="fa-solid fa-wave-square"></i>
+        </div>
+
+        <h3>Mirija ya Mbegu</h3>
+
+        <p>
+          Mirija hii husafirisha mbegu kutoka kwenye korodani
+          kwenda sehemu nyingine za mfumo wa uzazi.
+        </p>
+
+      </div>
+
+      <div class="card">
+
+        <div class="card-icon">
+          <i class="fa-solid fa-shield-heart"></i>
+        </div>
+
+        <h3>Uume (Penis)</h3>
+
+        <p>
+          Uume hutumika kutoa mkojo na pia kusafirisha mbegu za kiume
+          wakati wa tendo la ndoa.
+        </p>
+
+      </div>
+
+      <div class="card">
+
+        <div class="card-icon">
+          <i class="fa-solid fa-droplet"></i>
+        </div>
+
+        <h3>Shahawa (Semen)</h3>
+
+        <p>
+          Shahawa ni mchanganyiko wa mbegu za kiume
+          pamoja na majimaji kutoka kwenye tezi mbalimbali.
+        </p>
+
+      </div>
+
+      <div class="card">
+
+        <div class="card-icon">
+          <i class="fa-solid fa-dna"></i>
+        </div>
+
+        <h3>Homoni za Kiume</h3>
+
+        <p>
+          Testosterone ni homoni muhimu inayosababisha
+          ukuaji wa sifa za kiume wakati wa balehe.
+        </p>
+
+      </div>
+
+      <div class="card">
+
+        <div class="card-icon">
+          <i class="fa-solid fa-user-doctor"></i>
+        </div>
+
+        <h3>Afya ya Uzazi</h3>
+
+        <p>
+          Usafi wa mwili, lishe bora na kuepuka magonjwa ya ngono
+          husaidia kulinda afya ya mfumo wa uzazi.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- PROCESS -->
+
+  <section class="process">
+
+    <div class="section-title">
+
+      <h2>Jinsi Mfumo wa Uzazi wa Mwanaume Unavyofanya Kazi</h2>
+
+      <p>
+        Mfumo huu hufanya kazi kwa kushirikiana ili kuzalisha na kusafirisha mbegu za kiume.
+      </p>
+
+    </div>
+
+    <div class="process-grid">
+
+      <div class="process-box">
+
+        <div class="number">1</div>
+
+        <h3>Uzalishaji wa Mbegu</h3>
+
+        <p>
+          Mbegu za kiume huzalishwa ndani ya korodani kila siku.
+        </p>
+
+      </div>
+
+      <div class="process-box">
+
+        <div class="number">2</div>
+
+        <h3>Ukuaji wa Mbegu</h3>
+
+        <p>
+          Mbegu hukomaa ndani ya epididymis kabla ya kusafirishwa.
+        </p>
+
+      </div>
+
+      <div class="process-box">
+
+        <div class="number">3</div>
+
+        <h3>Usafirishaji</h3>
+
+        <p>
+          Mbegu husafirishwa kupitia mirija maalumu hadi kwenye urethra.
+        </p>
+
+      </div>
+
+      <div class="process-box">
+
+        <div class="number">4</div>
+
+        <h3>Kutolewa kwa Shahawa</h3>
+
+        <p>
+          Shahawa hutolewa kupitia uume wakati wa ejaculation.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- DETAILS -->
+
+  <section>
+
+    <div class="section-title">
+
+      <h2>Elimu ya Kina ya Kitabibu</h2>
+
+      <p>
+        Fahamu kwa undani namna mfumo wa uzazi wa mwanaume unavyofanya kazi.
+      </p>
+
+    </div>
+
+    <div class="details">
+
+      <div class="details-card">
+
+        <h3>Korodani na Testosterone</h3>
+
+        <p>
+          Korodani huzalisha homoni ya testosterone ambayo ni muhimu
+          kwa ukuaji wa misuli, sauti nzito,
+          ukuaji wa ndevu na uwezo wa uzazi.
+        </p>
+
+        <p>
+          Pia huzalisha mamilioni ya mbegu za kiume kila siku
+          ambazo zinaweza kurutubisha yai la mwanamke.
+        </p>
+
+      </div>
+
+      <!-- MINI ILLUSTRATION -->
+
+      <div class="mini-system">
+
+        <div class="mini-bladder"></div>
+
+        <div class="mini-tube"></div>
+
+        <div class="mini-left"></div>
+        <div class="mini-right"></div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FACTS -->
+
+  <section>
+
+    <div class="section-title">
+
+      <h2>Mambo Muhimu ya Kujua</h2>
+
+      <p>
+        Haya ni mambo muhimu kuhusu afya ya uzazi wa mwanaume.
+      </p>
+
+    </div>
+
+    <div class="facts">
+
+      <div class="fact">
+
+        <i class="fa-solid fa-person"></i>
+
+        <h3>Balehe</h3>
+
+        <p>
+          Mfumo wa uzazi huanza kukomaa zaidi wakati wa balehe.
+        </p>
+
+      </div>
+
+      <div class="fact">
+
+        <i class="fa-solid fa-heart-pulse"></i>
+
+        <h3>Afya Bora</h3>
+
+        <p>
+          Mazoezi, lishe bora na usingizi wa kutosha
+          husaidia afya ya uzazi.
+        </p>
+
+      </div>
+
+      <div class="fact">
+
+        <i class="fa-solid fa-shield-virus"></i>
+
+        <h3>Kujikinga</h3>
+
+        <p>
+          Kutumia kondomu husaidia kuzuia magonjwa ya ngono.
+        </p>
+
+      </div>
+
+      <div class="fact">
+
+        <i class="fa-solid fa-user-doctor"></i>
+
+        <h3>Vipimo vya Afya</h3>
+
+        <p>
+          Uchunguzi wa afya ni muhimu kwa kugundua matatizo mapema.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- INTERACTIVE -->
+
+  <section class="interactive">
+
+    <div class="section-title">
+
+      <h2>Interactive Learning</h2>
+
+      <p>
+        Bonyeza kitufe kupata elimu ya haraka kuhusu mfumo wa uzazi wa mwanaume.
+      </p>
+
+    </div>
+
+    <div class="interactive-buttons">
+
+      <button onclick="showInfo('testes')">
+        Korodani
+      </button>
+
+      <button onclick="showInfo('penis')">
+        Uume
+      </button>
+
+      <button onclick="showInfo('sperm')">
+        Mbegu za Kiume
+      </button>
+
+      <button onclick="showInfo('health')">
+        Afya ya Uzazi
+      </button>
+
+    </div>
+
+    <div class="result" id="resultBox"></div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <div class="footer-content">
+
+      <p>
+        © 2026 Afya Yangu | Haki zote zimehifadhiwa.
+      </p>
+
+      <div class="socials">
+
+        <a href="#">
+          <i class="fab fa-facebook-f"></i>
+        </a>
+
+        <a href="#">
+          <i class="fab fa-instagram"></i>
+        </a>
+
+        <a href="#">
+          <i class="fab fa-youtube"></i>
+        </a>
+
+        <a href="#">
+          <i class="fab fa-tiktok"></i>
+        </a>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    // HAMBURGER MENU
+
+    const hamburger =
+    document.getElementById("hamburger");
+
+    const navLinks =
+    document.querySelector(".nav-links");
+
+    hamburger.addEventListener("click",()=>{
+
+      navLinks.classList.toggle("active");
+
+    });
+
+    // DARK MODE
+
+    const darkBtn =
+    document.getElementById("darkMode");
+
+    darkBtn.addEventListener("click",()=>{
+
+      document.body.classList.toggle("dark");
+
+      if(document.body.classList.contains("dark")){
+
+        localStorage.setItem("theme","dark");
+
+      }else{
+
+        localStorage.setItem("theme","light");
+
+      }
+
+    });
+
+    if(localStorage.getItem("theme")==="dark"){
+
+      document.body.classList.add("dark");
+
+    }
+
+    // INTERACTIVE
+
+    function showInfo(type){
+
+      const result =
+      document.getElementById("resultBox");
+
+      result.style.display = "block";
+
+      if(type === "testes"){
+
+        result.innerHTML = `
+        <h3>Korodani</h3>
+        <p>
+        Korodani huzalisha mbegu za kiume pamoja na homoni ya testosterone.
+        </p>
+        `;
+
+      }
+
+      else if(type === "penis"){
+
+        result.innerHTML = `
+        <h3>Uume</h3>
+        <p>
+        Uume hutumika kutoa mkojo na kusafirisha shahawa wakati wa uzazi.
+        </p>
+        `;
+
+      }
+
+      else if(type === "sperm"){
+
+        result.innerHTML = `
+        <h3>Mbegu za Kiume</h3>
+        <p>
+        Mbegu za kiume ni seli zinazoweza kurutubisha yai la mwanamke.
+        </p>
+        `;
+
+      }
+
+      else{
+
+        result.innerHTML = `
+        <h3>Afya ya Uzazi</h3>
+        <p>
+        Lishe bora, mazoezi, usafi wa mwili na kujikinga na magonjwa
+        ni muhimu kwa afya ya uzazi wa mwanaume.
+        </p>
+        `;
+
+      }
+
+    }
+
+  </script>
+
+</body>
+</html>

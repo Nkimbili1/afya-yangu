@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>Mfumo wa Uzazi wa Mwanamke | Afya Yangu</title>
+
+  <!-- GOOGLE FONT -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- FONT AWESOME -->
+  <link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    :root{
+      --primary:#db2777;
+      --secondary:#9333ea;
+      --bg:#fff7fb;
+      --card:#ffffff;
+      --text:#1f2937;
+      --shadow:0 8px 25px rgba(0,0,0,0.08);
+    }
+
+    body.dark{
+      --bg:#0f172a;
+      --card:#1e293b;
+      --text:#f8fafc;
+      --shadow:0 8px 25px rgba(255,255,255,0.04);
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      overflow-x:hidden;
+      transition:0.3s;
+    }
+
+    a{
+      text-decoration:none;
+    }
+
+    ul{
+      list-style:none;
+    }
+
+    /* HEADER */
+
+    header{
+      width:100%;
+      position:sticky;
+      top:0;
+      z-index:1000;
+      background:var(--bg);
+      box-shadow:0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .navbar{
+      width:90%;
+      margin:auto;
+      height:80px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .logo i{
+      font-size:2rem;
+      color:var(--primary);
+    }
+
+    .logo h2{
+      color:var(--primary);
+    }
+
+    .nav-links{
+      display:flex;
+      gap:30px;
+    }
+
+    .nav-links a{
+      color:var(--text);
+      font-weight:500;
+      transition:0.3s;
+    }
+
+    .nav-links a:hover{
+      color:var(--primary);
+    }
+
+    .nav-right{
+      display:flex;
+      align-items:center;
+      gap:20px;
+    }
+
+    .dark-btn{
+      width:45px;
+      height:45px;
+      border:none;
+      border-radius:50%;
+      background:var(--card);
+      color:var(--text);
+      cursor:pointer;
+      box-shadow:var(--shadow);
+      font-size:1rem;
+    }
+
+    .hamburger{
+      display:none;
+      font-size:1.8rem;
+      cursor:pointer;
+    }
+
+    /* HERO */
+
+    .hero{
+      width:90%;
+      margin:auto;
+      min-height:95vh;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      align-items:center;
+      gap:60px;
+    }
+
+    .hero-text h1{
+      font-size:3.5rem;
+      line-height:1.2;
+      margin-bottom:25px;
+    }
+
+    .hero-text span{
+      color:var(--primary);
+    }
+
+    .hero-text p{
+      line-height:1.9;
+      margin-bottom:20px;
+      color:#64748b;
+      font-size:1.05rem;
+    }
+
+    /* MAIN ILLUSTRATION */
+
+    .reproductive-illustration{
+      position:relative;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height:600px;
+    }
+
+    .bg-circle{
+      position:absolute;
+      border-radius:50%;
+      background:linear-gradient(135deg,var(--primary),var(--secondary));
+      opacity:0.12;
+      animation:pulse 4s infinite;
+    }
+
+    .bg1{
+      width:420px;
+      height:420px;
+    }
+
+    .bg2{
+      width:300px;
+      height:300px;
+      animation-delay:1s;
+    }
+
+    .bg3{
+      width:180px;
+      height:180px;
+      animation-delay:2s;
+    }
+
+    @keyframes pulse{
+      0%{
+        transform:scale(1);
+      }
+      50%{
+        transform:scale(1.08);
+      }
+      100%{
+        transform:scale(1);
+      }
+    }
+
+    /* UTERUS DRAWING */
+
+    .uterus{
+      position:relative;
+      width:320px;
+      height:320px;
+      z-index:2;
+      animation:float 4s ease-in-out infinite;
+    }
+
+    @keyframes float{
+      0%{
+        transform:translateY(0);
+      }
+      50%{
+        transform:translateY(-15px);
+      }
+      100%{
+        transform:translateY(0);
+      }
+    }
+
+    .uterus-body{
+      position:absolute;
+      width:160px;
+      height:190px;
+      background:linear-gradient(to bottom,#f9a8d4,#ec4899);
+      left:50%;
+      transform:translateX(-50%);
+      top:70px;
+      border-radius:80px 80px 100px 100px;
+    }
+
+    .tube-left,
+    .tube-right{
+      position:absolute;
+      width:110px;
+      height:20px;
+      background:#f472b6;
+      top:110px;
+      border-radius:20px;
+    }
+
+    .tube-left{
+      left:20px;
+      transform:rotate(-20deg);
+    }
+
+    .tube-right{
+      right:20px;
+      transform:rotate(20deg);
+    }
+
+    .ovary-left,
+    .ovary-right{
+      position:absolute;
+      width:55px;
+      height:55px;
+      border-radius:50%;
+      background:#be185d;
+      top:85px;
+    }
+
+    .ovary-left{
+      left:0;
+    }
+
+    .ovary-right{
+      right:0;
+    }
+
+    .cervix{
+      position:absolute;
+      width:50px;
+      height:80px;
+      background:#db2777;
+      bottom:0;
+      left:50%;
+      transform:translateX(-50%);
+      border-radius:0 0 25px 25px;
+    }
+
+    /* SECTION */
+
+    section{
+      width:90%;
+      margin:100px auto;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:60px;
+    }
+
+    .section-title h2{
+      font-size:2.7rem;
+      margin-bottom:15px;
+    }
+
+    .section-title p{
+      max-width:900px;
+      margin:auto;
+      line-height:1.9;
+      color:#64748b;
+    }
+
+    /* INFO CARDS */
+
+    .organ-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:30px;
+    }
+
+    .organ-card{
+      background:var(--card);
+      padding:35px;
+      border-radius:30px;
+      box-shadow:var(--shadow);
+      position:relative;
+      overflow:hidden;
+      transition:0.3s;
+    }
+
+    .organ-card:hover{
+      transform:translateY(-10px);
+    }
+
+    .organ-card::before{
+      content:"";
+      position:absolute;
+      top:0;
+      left:0;
+      width:100%;
+      height:6px;
+      background:linear-gradient(to right,var(--primary),var(--secondary));
+    }
+
+    .organ-icon{
+      width:90px;
+      height:90px;
+      border-radius:25px;
+      background:linear-gradient(135deg,var(--primary),var(--secondary));
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      margin-bottom:25px;
+    }
+
+    .organ-icon i{
+      color:white;
+      font-size:2.7rem;
+    }
+
+    .organ-card h3{
+      margin-bottom:15px;
+    }
+
+    .organ-card p{
+      line-height:1.9;
+      color:#64748b;
+    }
+
+    /* PROCESS SECTION */
+
+    .process{
+      background:linear-gradient(135deg,var(--primary),var(--secondary));
+      padding:70px 40px;
+      border-radius:40px;
+      color:white;
+    }
+
+    .process-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+      margin-top:50px;
+    }
+
+    .process-box{
+      background:rgba(255,255,255,0.15);
+      padding:30px;
+      border-radius:25px;
+      backdrop-filter:blur(5px);
+    }
+
+    .process-number{
+      width:55px;
+      height:55px;
+      border-radius:50%;
+      background:white;
+      color:var(--primary);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      font-weight:bold;
+      margin-bottom:20px;
+    }
+
+    .process-box h3{
+      margin-bottom:15px;
+    }
+
+    .process-box p{
+      line-height:1.8;
+    }
+
+    /* DETAILED SECTION */
+
+    .detailed{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:40px;
+      align-items:center;
+    }
+
+    .detailed-card{
+      background:var(--card);
+      padding:40px;
+      border-radius:35px;
+      box-shadow:var(--shadow);
+    }
+
+    .detailed-card h3{
+      margin-bottom:20px;
+      color:var(--primary);
+      font-size:2rem;
+    }
+
+    .detailed-card p{
+      line-height:2;
+      color:#64748b;
+      margin-bottom:20px;
+    }
+
+    /* SIDE ILLUSTRATION */
+
+    .mini-system{
+      position:relative;
+      width:300px;
+      height:420px;
+      margin:auto;
+    }
+
+    .mini-body{
+      width:200px;
+      height:240px;
+      background:linear-gradient(to bottom,#f9a8d4,#ec4899);
+      border-radius:100px;
+      position:absolute;
+      top:80px;
+      left:50%;
+      transform:translateX(-50%);
+    }
+
+    .mini-tube-left,
+    .mini-tube-right{
+      position:absolute;
+      width:100px;
+      height:18px;
+      background:#f472b6;
+      top:130px;
+      border-radius:20px;
+    }
+
+    .mini-tube-left{
+      left:20px;
+      transform:rotate(-25deg);
+    }
+
+    .mini-tube-right{
+      right:20px;
+      transform:rotate(25deg);
+    }
+
+    .mini-ovary-left,
+    .mini-ovary-right{
+      position:absolute;
+      width:50px;
+      height:50px;
+      border-radius:50%;
+      background:#be185d;
+      top:110px;
+    }
+
+    .mini-ovary-left{
+      left:0;
+    }
+
+    .mini-ovary-right{
+      right:0;
+    }
+
+    .mini-cervix{
+      width:45px;
+      height:80px;
+      background:#be185d;
+      position:absolute;
+      bottom:0;
+      left:50%;
+      transform:translateX(-50%);
+      border-radius:0 0 20px 20px;
+    }
+
+    /* FACTS */
+
+    .facts{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+    }
+
+    .fact{
+      background:var(--card);
+      padding:30px;
+      border-radius:30px;
+      box-shadow:var(--shadow);
+      text-align:center;
+      transition:0.3s;
+    }
+
+    .fact:hover{
+      transform:translateY(-10px);
+    }
+
+    .fact i{
+      font-size:3rem;
+      color:var(--primary);
+      margin-bottom:20px;
+    }
+
+    .fact h3{
+      margin-bottom:15px;
+    }
+
+    .fact p{
+      line-height:1.9;
+      color:#64748b;
+    }
+
+    /* INTERACTIVE */
+
+    .interactive{
+      background:var(--card);
+      padding:60px;
+      border-radius:35px;
+      box-shadow:var(--shadow);
+      text-align:center;
+    }
+
+    .interactive-buttons{
+      display:flex;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:20px;
+      margin-top:40px;
+    }
+
+    .interactive-buttons button{
+      padding:15px 30px;
+      border:none;
+      border-radius:50px;
+      background:var(--primary);
+      color:white;
+      cursor:pointer;
+      font-size:1rem;
+      transition:0.3s;
+    }
+
+    .interactive-buttons button:hover{
+      transform:translateY(-5px);
+    }
+
+    .result{
+      margin-top:40px;
+      padding:35px;
+      border-radius:25px;
+      background:#fdf2f8;
+      line-height:1.9;
+      display:none;
+    }
+
+    body.dark .result{
+      background:#3b0764;
+    }
+
+    /* FOOTER */
+
+    footer{
+      margin-top:100px;
+      background:var(--card);
+      padding:30px 10%;
+    }
+
+    .footer-content{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:20px;
+    }
+
+    .socials{
+      display:flex;
+      gap:15px;
+    }
+
+    .socials a{
+      width:45px;
+      height:45px;
+      border-radius:50%;
+      background:var(--primary);
+      color:white;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      transition:0.3s;
+    }
+
+    .socials a:hover{
+      transform:translateY(-5px);
+    }
+
+    /* MOBILE */
+
+    @media(max-width:950px){
+
+      .hero{
+        grid-template-columns:1fr;
+        text-align:center;
+      }
+
+      .hero-text h1{
+        font-size:2.5rem;
+      }
+
+      .section-title h2{
+        font-size:2rem;
+      }
+
+      .detailed{
+        grid-template-columns:1fr;
+      }
+
+      .nav-links{
+        position:absolute;
+        top:80px;
+        left:-100%;
+        width:100%;
+        background:var(--bg);
+        flex-direction:column;
+        text-align:center;
+        padding:30px 0;
+        transition:0.4s;
+      }
+
+      .nav-links.active{
+        left:0;
+      }
+
+      .hamburger{
+        display:block;
+      }
+
+      .interactive{
+        padding:35px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+
+  <header>
+
+    <div class="navbar">
+
+      <div class="logo">
+
+        <i class="fa-solid fa-heart-pulse"></i>
+        <h2>Afya Yangu</h2>
+
+      </div>
+
+      <ul class="nav-links">
+
+        <li><a href="index.html">Nyumbani</a></li>
+        <li><a href="hedhi.html">Mzunguko wa Hedhi</a></li>
+        <li><a href="mwanamke.html">Mwanamke</a></li>
+        <li><a href="mwanaume.html">Mwanaume</a></li>
+        <li><a href="magonjwa.html">Magonjwa</a></li>
+        <li><a href="pad.html">Taulo ya Kike</a></li>
+        <li><a href="trucker.html">Trucker</a></li>
+        <li><a href="faida.html">Faida</a></li>
+        <li><a href="uzazi.html">Afya ya Uzazi</a></li>
+        <li><a href="games.html">Michezo</a></li>
+        <li><a href="FAQ.html">Maswali</a></li>
+        <li><a href="ai.html">Faith AI</a></li>
+        <li><a href="teachers.html">Walimu</a></li>
+        <li><a href="about.html">Mtengenezaji</a></li>
+
+      </ul>
+
+      <div class="nav-right">
+
+        <button class="dark-btn" id="darkMode">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+
+        <div class="hamburger" id="hamburger">
+          <i class="fa-solid fa-bars"></i>
+        </div>
+
+      </div>
+
+    </div>
+
+  </header>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="hero-text">
+
+      <h1>
+        Elimu kuhusu <span>mfumo wa uzazi wa mwanamke</span>
+      </h1>
+
+      <p>
+        Mfumo wa uzazi wa mwanamke ni mfumo muhimu sana
+        unaohusika na uzalishaji wa mayai, hedhi,
+        ujauzito na ukuaji wa mtoto tumboni.
+      </p>
+
+      <p>
+        Ukurasa huu unatoa elimu ya kina ya kitabibu
+        kuhusu sehemu mbalimbali za mfumo wa uzazi,
+        kazi zake pamoja na namna mfumo huu unavyofanya kazi.
+      </p>
+
+    </div>
+
+    <!-- ILLUSTRATION -->
+
+    <div class="reproductive-illustration">
+
+      <div class="bg-circle bg1"></div>
+      <div class="bg-circle bg2"></div>
+      <div class="bg-circle bg3"></div>
+
+      <div class="uterus">
+
+        <div class="tube-left"></div>
+        <div class="tube-right"></div>
+
+        <div class="ovary-left"></div>
+        <div class="ovary-right"></div>
+
+        <div class="uterus-body"></div>
+
+        <div class="cervix"></div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ORGANS -->
+
+  <section>
+
+    <div class="section-title">
+
+      <h2>Sehemu za Mfumo wa Uzazi wa Mwanamke</h2>
+
+      <p>
+        Mfumo wa uzazi wa mwanamke una sehemu mbalimbali zinazoshirikiana
+        katika uzalishaji wa mayai, hedhi na ujauzito.
+      </p>
+
+    </div>
+
+    <div class="organ-grid">
+
+      <div class="organ-card">
+
+        <div class="organ-icon">
+          <i class="fa-solid fa-circle"></i>
+        </div>
+
+        <h3>Ovari (Ovaries)</h3>
+
+        <p>
+          Ovari ni sehemu zinazozalisha mayai ya mwanamke
+          pamoja na homoni muhimu kama estrogen na progesterone.
+          Mwanamke ana ovari mbili.
+        </p>
+
+      </div>
+
+      <div class="organ-card">
+
+        <div class="organ-icon">
+          <i class="fa-solid fa-wave-square"></i>
+        </div>
+
+        <h3>Mirija ya Uzazi</h3>
+
+        <p>
+          Mirija ya uzazi (Fallopian Tubes)
+          husafirisha yai kutoka kwenye ovari kwenda kwenye uterasi.
+          Mbolea ya yai hutokea hapa mara nyingi.
+        </p>
+
+      </div>
+
+      <div class="organ-card">
+
+        <div class="organ-icon">
+          <i class="fa-solid fa-heart-circle-check"></i>
+        </div>
+
+        <h3>Uterasi (Mfuko wa Uzazi)</h3>
+
+        <p>
+          Uterasi ni sehemu ambapo mtoto hukua wakati wa ujauzito.
+          Pia ni sehemu damu ya hedhi hutoka kila mwezi.
+        </p>
+
+      </div>
+
+      <div class="organ-card">
+
+        <div class="organ-icon">
+          <i class="fa-solid fa-shield-heart"></i>
+        </div>
+
+        <h3>Shingo ya Kizazi</h3>
+
+        <p>
+          Cervix ni mlango unaounganisha uterasi na uke.
+          Hufunguka wakati wa kujifungua.
+        </p>
+
+      </div>
+
+      <div class="organ-card">
+
+        <div class="organ-icon">
+          <i class="fa-solid fa-person-dress"></i>
+        </div>
+
+        <h3>Uke (Vagina)</h3>
+
+        <p>
+          Uke ni njia ya kupitisha damu ya hedhi,
+          njia ya kujifungulia mtoto na sehemu ya kuingilia mbegu za mwanaume.
+        </p>
+
+      </div>
+
+      <div class="organ-card">
+
+        <div class="organ-icon">
+          <i class="fa-solid fa-dna"></i>
+        </div>
+
+        <h3>Homoni</h3>
+
+        <p>
+          Homoni za uzazi husimamia hedhi, ovulation,
+          ujauzito na mabadiliko ya mwili wa mwanamke.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- PROCESS -->
+
+  <section class="process">
+
+    <div class="section-title">
+
+      <h2>Jinsi Mfumo wa Uzazi Unavyofanya Kazi</h2>
+
+      <p>
+        Mfumo wa uzazi wa mwanamke hufanya kazi kwa mpangilio maalumu kila mwezi.
+      </p>
+
+    </div>
+
+    <div class="process-grid">
+
+      <div class="process-box">
+
+        <div class="process-number">1</div>
+
+        <h3>Ukuaji wa Yai</h3>
+
+        <p>
+          Kila mwezi yai huanza kukua ndani ya ovari kutokana na homoni.
+        </p>
+
+      </div>
+
+      <div class="process-box">
+
+        <div class="process-number">2</div>
+
+        <h3>Ovulation</h3>
+
+        <p>
+          Yai hutolewa kutoka kwenye ovari kwenda kwenye mirija ya uzazi.
+        </p>
+
+      </div>
+
+      <div class="process-box">
+
+        <div class="process-number">3</div>
+
+        <h3>Mbolea</h3>
+
+        <p>
+          Mbegu za mwanaume zinaweza kukutana na yai ndani ya mirija ya uzazi.
+        </p>
+
+      </div>
+
+      <div class="process-box">
+
+        <div class="process-number">4</div>
+
+        <h3>Hedhi</h3>
+
+        <p>
+          Kama hakuna ujauzito, ukuta wa uterasi huvunjika
+          na damu hutoka kama hedhi.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- DETAILED -->
+
+  <section>
+
+    <div class="section-title">
+
+      <h2>Elimu ya Kina ya Kitabibu</h2>
+
+      <p>
+        Fahamu kwa undani namna mfumo huu muhimu wa mwili wa mwanamke unavyofanya kazi.
+      </p>
+
+    </div>
+
+    <div class="detailed">
+
+      <div class="detailed-card">
+
+        <h3>Uterasi na Ujauzito</h3>
+
+        <p>
+          Uterasi ina uwezo wa kupanuka sana wakati wa ujauzito.
+          Ndani yake kuna ukuta maalumu unaoitwa endometrium.
+          Ukuta huu hujengeka kila mwezi kujiandaa kwa ujauzito.
+        </p>
+
+        <p>
+          Kama yai lililorutubishwa litajishikiza kwenye uterasi,
+          mtoto huanza kukua ndani yake kwa miezi tisa.
+        </p>
+
+      </div>
+
+      <!-- ILLUSTRATION -->
+
+      <div class="mini-system">
+
+        <div class="mini-tube-left"></div>
+        <div class="mini-tube-right"></div>
+
+        <div class="mini-ovary-left"></div>
+        <div class="mini-ovary-right"></div>
+
+        <div class="mini-body"></div>
+
+        <div class="mini-cervix"></div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FACTS -->
+
+  <section>
+
+    <div class="section-title">
+
+      <h2>Mambo Muhimu ya Kujua</h2>
+
+      <p>
+        Haya ni baadhi ya mambo muhimu kuhusu afya ya uzazi wa mwanamke.
+      </p>
+
+    </div>
+
+    <div class="facts">
+
+      <div class="fact">
+
+        <i class="fa-solid fa-droplet"></i>
+
+        <h3>Hedhi</h3>
+
+        <p>
+          Hedhi ni sehemu ya kawaida ya maisha ya mwanamke
+          na huanza wakati wa balehe.
+        </p>
+
+      </div>
+
+      <div class="fact">
+
+        <i class="fa-solid fa-baby"></i>
+
+        <h3>Ujauzito</h3>
+
+        <p>
+          Mfumo wa uzazi huandaa mazingira ya ukuaji wa mtoto tumboni.
+        </p>
+
+      </div>
+
+      <div class="fact">
+
+        <i class="fa-solid fa-user-doctor"></i>
+
+        <h3>Vipimo vya Afya</h3>
+
+        <p>
+          Ni muhimu kufanya uchunguzi wa afya ya uzazi mara kwa mara.
+        </p>
+
+      </div>
+
+      <div class="fact">
+
+        <i class="fa-solid fa-shield-virus"></i>
+
+        <h3>Kujikinga na Maambukizi</h3>
+
+        <p>
+          Usafi wa mwili na elimu sahihi husaidia kuzuia magonjwa ya uzazi.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- INTERACTIVE -->
+
+  <section class="interactive">
+
+    <div class="section-title">
+
+      <h2>Interactive Learning</h2>
+
+      <p>
+        Bonyeza kitufe chochote kupata elimu ya haraka kuhusu mfumo wa uzazi.
+      </p>
+
+    </div>
+
+    <div class="interactive-buttons">
+
+      <button onclick="showInfo('ovaries')">
+        Ovari
+      </button>
+
+      <button onclick="showInfo('uterus')">
+        Uterasi
+      </button>
+
+      <button onclick="showInfo('menstruation')">
+        Hedhi
+      </button>
+
+      <button onclick="showInfo('pregnancy')">
+        Ujauzito
+      </button>
+
+    </div>
+
+    <div class="result" id="resultBox"></div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <div class="footer-content">
+
+      <p>
+        © 2026 Afya Yangu | Haki zote zimehifadhiwa.
+      </p>
+
+      <div class="socials">
+
+        <a href="#">
+          <i class="fab fa-facebook-f"></i>
+        </a>
+
+        <a href="#">
+          <i class="fab fa-instagram"></i>
+        </a>
+
+        <a href="#">
+          <i class="fab fa-youtube"></i>
+        </a>
+
+        <a href="#">
+          <i class="fab fa-tiktok"></i>
+        </a>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    // HAMBURGER
+
+    const hamburger =
+    document.getElementById("hamburger");
+
+    const navLinks =
+    document.querySelector(".nav-links");
+
+    hamburger.addEventListener("click",()=>{
+
+      navLinks.classList.toggle("active");
+
+    });
+
+    // DARK MODE
+
+    const darkBtn =
+    document.getElementById("darkMode");
+
+    darkBtn.addEventListener("click",()=>{
+
+      document.body.classList.toggle("dark");
+
+      if(document.body.classList.contains("dark")){
+
+        localStorage.setItem("theme","dark");
+
+      }else{
+
+        localStorage.setItem("theme","light");
+
+      }
+
+    });
+
+    if(localStorage.getItem("theme")==="dark"){
+
+      document.body.classList.add("dark");
+
+    }
+
+    // INTERACTIVE
+
+    function showInfo(type){
+
+      const result =
+      document.getElementById("resultBox");
+
+      result.style.display = "block";
+
+      if(type === "ovaries"){
+
+        result.innerHTML = `
+        <h3>Ovari</h3>
+        <p>
+        Ovari huzalisha mayai pamoja na homoni muhimu za mwanamke.
+        Kila mwezi yai moja hutolewa wakati wa ovulation.
+        </p>
+        `;
+
+      }
+
+      else if(type === "uterus"){
+
+        result.innerHTML = `
+        <h3>Uterasi</h3>
+        <p>
+        Uterasi ni mfuko wa uzazi ambapo mtoto hukua wakati wa ujauzito.
+        </p>
+        `;
+
+      }
+
+      else if(type === "menstruation"){
+
+        result.innerHTML = `
+        <h3>Hedhi</h3>
+        <p>
+        Hedhi hutokea pale ambapo hakuna ujauzito,
+        hivyo ukuta wa uterasi huvunjika na damu hutoka.
+        </p>
+        `;
+
+      }
+
+      else{
+
+        result.innerHTML = `
+        <h3>Ujauzito</h3>
+        <p>
+        Ujauzito huanza pale yai linaporutubishwa
+        na kujishikiza kwenye uterasi.
+        </p>
+        `;
+
+      }
+
+    }
+
+  </script>
+
+</body>
+</html>

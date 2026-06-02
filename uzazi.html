@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Afya ya Uzazi | Afya Yangu</title>
+
+  <!-- GOOGLE FONTS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- FONT AWESOME -->
+  <link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    :root{
+      --primary:#ff4f8b;
+      --secondary:#7b5cff;
+      --bg:#ffffff;
+      --text:#1a1a1a;
+      --card:#f8f8f8;
+      --shadow:0 5px 20px rgba(0,0,0,0.08);
+    }
+
+    body.dark{
+      --bg:#121212;
+      --text:#f1f1f1;
+      --card:#1f1f1f;
+      --shadow:0 5px 20px rgba(255,255,255,0.05);
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      transition:0.3s;
+    }
+
+    a{
+      text-decoration:none;
+    }
+
+    ul{
+      list-style:none;
+    }
+
+    img{
+      width:100%;
+    }
+
+    /* HEADER */
+
+    header{
+      width:100%;
+      background:var(--bg);
+      position:sticky;
+      top:0;
+      z-index:1000;
+      box-shadow:0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .navbar{
+      width:90%;
+      margin:auto;
+      height:80px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+    }
+
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .logo i{
+      color:var(--primary);
+      font-size:2rem;
+    }
+
+    .logo h2{
+      color:var(--primary);
+    }
+
+    .nav-links{
+      display:flex;
+      gap:30px;
+    }
+
+    .nav-links a{
+      color:var(--text);
+      font-weight:500;
+      transition:0.3s;
+    }
+
+    .nav-links a:hover{
+      color:var(--primary);
+    }
+
+    .nav-right{
+      display:flex;
+      align-items:center;
+      gap:20px;
+    }
+
+    .dark-btn{
+      width:45px;
+      height:45px;
+      border:none;
+      border-radius:50%;
+      background:var(--card);
+      color:var(--text);
+      cursor:pointer;
+      font-size:1rem;
+    }
+
+    .hamburger{
+      display:none;
+      font-size:1.8rem;
+      cursor:pointer;
+    }
+
+    /* HERO */
+
+    .hero{
+      width:90%;
+      margin:auto;
+      min-height:90vh;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      align-items:center;
+      gap:50px;
+    }
+
+    .hero-text h1{
+      font-size:3.3rem;
+      line-height:1.2;
+      margin-bottom:20px;
+    }
+
+    .hero-text span{
+      color:var(--primary);
+    }
+
+    .hero-text p{
+      line-height:1.9;
+      color:gray;
+      margin-bottom:25px;
+      font-size:1.05rem;
+    }
+
+    .hero-image img{
+      animation:float 4s ease-in-out infinite;
+    }
+
+    @keyframes float{
+      0%{transform:translateY(0);}
+      50%{transform:translateY(-15px);}
+      100%{transform:translateY(0);}
+    }
+
+    /* SECTION */
+
+    .section-title{
+      text-align:center;
+      margin-bottom:50px;
+    }
+
+    .section-title h2{
+      font-size:2.5rem;
+      margin-bottom:15px;
+    }
+
+    .section-title p{
+      color:gray;
+    }
+
+    /* CARDS */
+
+    .cards{
+      width:90%;
+      margin:100px auto;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:25px;
+    }
+
+    .card{
+      background:var(--card);
+      padding:30px;
+      border-radius:25px;
+      box-shadow:var(--shadow);
+      transition:0.3s;
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+    }
+
+    .card i{
+      font-size:2.5rem;
+      color:var(--primary);
+      margin-bottom:20px;
+    }
+
+    .card h3{
+      margin-bottom:15px;
+    }
+
+    .card p{
+      line-height:1.9;
+      color:gray;
+    }
+
+    /* EDUCATION */
+
+    .education{
+      width:90%;
+      margin:100px auto;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:50px;
+      align-items:center;
+    }
+
+    .education img{
+      border-radius:25px;
+    }
+
+    .education-text h2{
+      font-size:2.5rem;
+      margin-bottom:20px;
+    }
+
+    .education-text p{
+      line-height:1.9;
+      color:gray;
+      margin-bottom:20px;
+    }
+
+    /* MEDICAL SECTION */
+
+    .medical{
+      width:90%;
+      margin:100px auto;
+      background:linear-gradient(135deg,var(--primary),var(--secondary));
+      color:white;
+      padding:70px 30px;
+      border-radius:30px;
+    }
+
+    .medical h2{
+      text-align:center;
+      font-size:2.5rem;
+      margin-bottom:25px;
+    }
+
+    .medical p{
+      max-width:1000px;
+      margin:auto;
+      text-align:center;
+      line-height:1.9;
+      margin-bottom:50px;
+    }
+
+    .medical-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+    }
+
+    .medical-card{
+      background:rgba(255,255,255,0.15);
+      padding:25px;
+      border-radius:20px;
+      backdrop-filter:blur(5px);
+    }
+
+    .medical-card h3{
+      margin-bottom:15px;
+    }
+
+    .medical-card p{
+      text-align:left;
+      margin:0;
+      line-height:1.8;
+    }
+
+    /* ORGANS */
+
+    .organs{
+      width:90%;
+      margin:100px auto;
+    }
+
+    .organs-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+    }
+
+    .organ-box{
+      background:var(--card);
+      padding:30px;
+      border-radius:25px;
+      box-shadow:var(--shadow);
+      text-align:center;
+    }
+
+    .organ-box i{
+      font-size:3rem;
+      color:var(--primary);
+      margin-bottom:20px;
+    }
+
+    .organ-box h3{
+      margin-bottom:15px;
+    }
+
+    .organ-box p{
+      line-height:1.8;
+      color:gray;
+    }
+
+    /* HEALTH TIPS */
+
+    .tips{
+      width:90%;
+      margin:100px auto;
+    }
+
+    .tips-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:25px;
+    }
+
+    .tip{
+      background:var(--card);
+      padding:30px;
+      border-radius:25px;
+      box-shadow:var(--shadow);
+      border-left:5px solid var(--primary);
+    }
+
+    .tip h3{
+      margin-bottom:15px;
+      color:var(--primary);
+    }
+
+    .tip p{
+      line-height:1.8;
+      color:gray;
+    }
+
+    /* FOOTER */
+
+    footer{
+      margin-top:100px;
+      background:var(--card);
+      padding:30px 10%;
+    }
+
+    .footer-content{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:20px;
+    }
+
+    .socials{
+      display:flex;
+      gap:15px;
+    }
+
+    .socials a{
+      width:40px;
+      height:40px;
+      background:var(--primary);
+      color:white;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border-radius:50%;
+      transition:0.3s;
+    }
+
+    .socials a:hover{
+      transform:translateY(-5px);
+    }
+
+    /* MOBILE */
+
+    @media(max-width:900px){
+
+      .hero,
+      .education{
+        grid-template-columns:1fr;
+        text-align:center;
+      }
+
+      .hero-text h1{
+        font-size:2.4rem;
+      }
+
+      .section-title h2,
+      .medical h2,
+      .education-text h2{
+        font-size:2rem;
+      }
+
+      .nav-links{
+        position:absolute;
+        top:80px;
+        left:-100%;
+        width:100%;
+        background:var(--bg);
+        flex-direction:column;
+        text-align:center;
+        padding:30px 0;
+        transition:0.4s;
+      }
+
+      .nav-links.active{
+        left:0;
+      }
+
+      .hamburger{
+        display:block;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+
+  <header>
+
+    <div class="navbar">
+
+      <div class="logo">
+        <i class="fa-solid fa-heart-circle-plus"></i>
+        <h2>Afya Yangu</h2>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Nyumbani</a></li>
+        <li><a href="hedhi.html">Mzunguko wa Hedhi</a></li>
+        <li><a href="mwanamke.html">Afya ya Uzazi</a></li>
+        <li><a href="mwanaume.html">Vipimo</a></li>
+        <li><a href="magonjwa.html">Magonjwa</a></li>
+        <li><a href="pad.html">Taulo ya Kike</a></li>
+        <li><a href="trucker.html">Trucker</a></li>
+        <li><a href="mwanaume.html">Mwanaume</a></li>
+        <li><a href="uzazi.html">Afya ya Uzazi</a></li>
+        <li><a href="faida.html">Faida</a></li>
+        <li><a href="games.html">Michezo</a></li>
+        <li><a href="FAQ.html">Maswali</a></li>
+        <li><a href="ai.html">Faith AI</a></li>
+        <li><a href="teachers.html">Walimu</a></li>
+        <li><a href="about.html">Mtengenezaji</a></li>
+      </ul>
+
+      <div class="nav-right">
+
+        <button class="dark-btn" id="darkMode">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+
+        <div class="hamburger" id="hamburger">
+          <i class="fa-solid fa-bars"></i>
+        </div>
+
+      </div>
+
+    </div>
+
+  </header>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="hero-text">
+
+      <h1>
+        Elimu kuhusu <span>afya ya uzazi</span>
+        ni msingi wa maisha salama na yenye afya.
+      </h1>
+
+      <p>
+        Afya ya uzazi inahusisha ustawi wa mwili, akili na mfumo wa uzazi.
+        Kupata elimu sahihi huwasaidia vijana kuelewa miili yao,
+        kujitunza, kufanya maamuzi sahihi na kujikinga dhidi ya matatizo ya kiafya.
+      </p>
+
+      <p>
+        Ukurasa huu umeandaliwa kwa lugha rahisi lakini kwa kiwango cha elimu ya kitabibu
+        ili kusaidia wanafunzi, walimu na vijana kupata maarifa sahihi kuhusu afya ya uzazi.
+      </p>
+
+    </div>
+
+    <div class="hero-image">
+      <img src="https://cdn-icons-png.flaticon.com/512/2966/2966488.png">
+    </div>
+
+  </section>
+
+  <!-- SECTION TITLE -->
+
+  <div class="section-title">
+
+    <h2>Mambo Muhimu Kuhusu Afya ya Uzazi</h2>
+
+    <p>
+      Fahamu mfumo wa uzazi, mabadiliko ya mwili na namna ya kujilinda kiafya.
+    </p>
+
+  </div>
+
+  <!-- CARDS -->
+
+  <section class="cards">
+
+    <div class="card">
+      <i class="fa-solid fa-user"></i>
+      <h3>Balehe ni Nini?</h3>
+
+      <p>
+        Balehe ni kipindi ambacho mwili wa mtoto huanza kubadilika kuelekea utu uzima.
+        Kwa wasichana huweza kuanza kupata hedhi, matiti kuongezeka na mabadiliko ya homoni.
+      </p>
+    </div>
+
+    <div class="card">
+      <i class="fa-solid fa-heart-pulse"></i>
+      <h3>Homoni za Mwili</h3>
+
+      <p>
+        Homoni kama estrogen na progesterone hudhibiti ukuaji wa mfumo wa uzazi,
+        hedhi, ovulation na mabadiliko mbalimbali ya mwili na hisia.
+      </p>
+    </div>
+
+    <div class="card">
+      <i class="fa-solid fa-shield-heart"></i>
+      <h3>Usafi wa Mwili</h3>
+
+      <p>
+        Usafi binafsi ni muhimu katika kuzuia maambukizi ya mfumo wa uzazi.
+        Oga kila siku, vaa nguo safi na badilisha vifaa vya hedhi mara kwa mara.
+      </p>
+    </div>
+
+    <div class="card">
+      <i class="fa-solid fa-brain"></i>
+      <h3>Afya ya Akili</h3>
+
+      <p>
+        Mabadiliko ya homoni yanaweza kuathiri hisia na afya ya akili.
+        Ni muhimu kuzungumza na watu wanaoaminika pale unapohitaji msaada.
+      </p>
+    </div>
+
+    <div class="card">
+      <i class="fa-solid fa-virus"></i>
+      <h3>Magonjwa ya Zinaa</h3>
+
+      <p>
+        Magonjwa ya zinaa yanaweza kuathiri mfumo wa uzazi na afya kwa ujumla.
+        Elimu sahihi na kujikinga ni njia muhimu ya kujilinda.
+      </p>
+    </div>
+
+    <div class="card">
+      <i class="fa-solid fa-baby"></i>
+      <h3>Mimba za Utotoni</h3>
+
+      <p>
+        Mimba katika umri mdogo inaweza kuathiri afya, elimu na maisha ya kijamii.
+        Elimu ya afya ya uzazi husaidia vijana kufanya maamuzi sahihi.
+      </p>
+    </div>
+
+  </section>
+
+  <!-- EDUCATION -->
+
+  <section class="education">
+
+    <div>
+      <img src="https://cdn-icons-png.flaticon.com/512/4320/4320337.png">
+    </div>
+
+    <div class="education-text">
+
+      <h2>Mfumo wa Uzazi wa Mwanamke</h2>
+
+      <p>
+        Mfumo wa uzazi wa mwanamke unajumuisha sehemu mbalimbali zinazofanya kazi kwa pamoja
+        katika uzalishaji wa mayai, hedhi na ujauzito.
+      </p>
+
+      <p>
+        Mfumo huu unahusisha ovari, mirija ya uzazi (fallopian tubes),
+        mfuko wa uzazi (uterus) na uke (vagina).
+      </p>
+
+      <p>
+        Ovari huzalisha mayai pamoja na homoni muhimu kama estrogen na progesterone.
+        Uterus ndiyo sehemu ambayo mtoto hukua wakati wa ujauzito.
+      </p>
+
+      <p>
+        Mabadiliko katika mfumo huu huanza sana wakati wa balehe kutokana na kuongezeka kwa homoni.
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- MEDICAL SECTION -->
+
+  <section class="medical">
+
+    <h2>Maelezo ya Kitaalamu ya Kiafya</h2>
+
+    <p>
+      Kitaalamu, afya ya uzazi ni hali ya ustawi wa mwili, akili na maisha ya kijamii
+      katika mambo yote yanayohusiana na mfumo wa uzazi. Afya hii haihusishi kutokuwa na ugonjwa pekee,
+      bali pia uwezo wa kupata taarifa sahihi, huduma bora na kufanya maamuzi salama kuhusu mwili na maisha.
+    </p>
+
+    <div class="medical-grid">
+
+      <div class="medical-card">
+        <h3>Ovulation</h3>
+
+        <p>
+          Ovulation ni hatua ambayo yai lililokomaa hutolewa kutoka kwenye ovari.
+          Hutokea katikati ya mzunguko wa hedhi na ndiyo kipindi chenye uwezekano mkubwa wa kupata ujauzito.
+        </p>
+      </div>
+
+      <div class="medical-card">
+        <h3>Estrogen</h3>
+
+        <p>
+          Estrogen ni homoni muhimu katika maendeleo ya mfumo wa uzazi wa mwanamke.
+          Husaidia ukuaji wa matiti, mzunguko wa hedhi na afya ya mifupa.
+        </p>
+      </div>
+
+      <div class="medical-card">
+        <h3>Progesterone</h3>
+
+        <p>
+          Progesterone huandaa mfuko wa uzazi kwa ujauzito baada ya ovulation.
+          Upungufu wake unaweza kusababisha matatizo ya hedhi au ujauzito.
+        </p>
+      </div>
+
+      <div class="medical-card">
+        <h3>Hormonal Imbalance</h3>
+
+        <p>
+          Kutokuwepo kwa uwiano wa homoni kunaweza kusababisha hedhi zisizo za kawaida,
+          chunusi, uchovu au matatizo ya uzazi.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ORGANS -->
+
+  <section class="organs">
+
+    <div class="section-title">
+
+      <h2>Sehemu Muhimu za Mfumo wa Uzazi</h2>
+
+      <p>
+        Fahamu kazi za kila sehemu katika mfumo wa uzazi wa mwanamke.
+      </p>
+
+    </div>
+
+    <div class="organs-container">
+
+      <div class="organ-box">
+        <i class="fa-solid fa-circle-dot"></i>
+        <h3>Ovari</h3>
+
+        <p>
+          Ovari huzalisha mayai na homoni muhimu zinazodhibiti mzunguko wa hedhi na uzazi.
+        </p>
+      </div>
+
+      <div class="organ-box">
+        <i class="fa-solid fa-wave-square"></i>
+        <h3>Fallopian Tubes</h3>
+
+        <p>
+          Hii ni njia ambayo yai hupitia kutoka kwenye ovari kuelekea kwenye mfuko wa uzazi.
+        </p>
+      </div>
+
+      <div class="organ-box">
+        <i class="fa-solid fa-heart-circle-plus"></i>
+        <h3>Uterus</h3>
+
+        <p>
+          Uterus ni mfuko wa uzazi ambapo mtoto hukua wakati wa ujauzito.
+        </p>
+      </div>
+
+      <div class="organ-box">
+        <i class="fa-solid fa-shield"></i>
+        <h3>Uke (Vagina)</h3>
+
+        <p>
+          Uke ni njia inayoruhusu kutoka kwa hedhi na pia ni njia ya uzazi wakati wa kujifungua.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- HEALTH TIPS -->
+
+  <section class="tips">
+
+    <div class="section-title">
+
+      <h2>Vidokezo Muhimu vya Afya ya Uzazi</h2>
+
+      <p>
+        Kujitunza ni hatua muhimu katika kulinda afya ya mwili na mfumo wa uzazi.
+      </p>
+
+    </div>
+
+    <div class="tips-container">
+
+      <div class="tip">
+        <h3>Kula Lishe Bora</h3>
+
+        <p>
+          Vyakula vyenye madini ya chuma, protini na vitamini husaidia mwili kuwa na afya
+          na kupunguza matatizo yanayohusiana na hedhi.
+        </p>
+      </div>
+
+      <div class="tip">
+        <h3>Fanya Mazoezi</h3>
+
+        <p>
+          Mazoezi mepesi husaidia kuboresha mzunguko wa damu,
+          afya ya akili na kupunguza stress.
+        </p>
+      </div>
+
+      <div class="tip">
+        <h3>Pata Ushauri wa Daktari</h3>
+
+        <p>
+          Endapo una maumivu makali ya hedhi, kutokwa damu nyingi au hedhi zisizo za kawaida,
+          ni muhimu kupata ushauri wa kitaalamu wa afya.
+        </p>
+      </div>
+
+      <div class="tip">
+        <h3>Epuka Imani Potofu</h3>
+
+        <p>
+          Elimu sahihi ya afya ya uzazi husaidia kuondoa hofu, aibu
+          na taarifa zisizo sahihi kuhusu mwili.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <div class="footer-content">
+
+      <p>
+        © 2026 Afya Yangu | Haki zote zimehifadhiwa.
+      </p>
+
+      <div class="socials">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-tiktok"></i></a>
+      </div>
+
+    </div>
+
+  </footer>
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    // HAMBURGER MENU
+
+    const hamburger = document.getElementById("hamburger");
+    const navLinks = document.querySelector(".nav-links");
+
+    hamburger.addEventListener("click", () => {
+      navLinks.classList.toggle("active");
+    });
+
+    // DARK MODE
+
+    const darkBtn = document.getElementById("darkMode");
+
+    darkBtn.addEventListener("click", () => {
+
+      document.body.classList.toggle("dark");
+
+      if(document.body.classList.contains("dark")){
+        localStorage.setItem("theme","dark");
+      }else{
+        localStorage.setItem("theme","light");
+      }
+
+    });
+
+    // SAVE THEME
+
+    if(localStorage.getItem("theme") === "dark"){
+      document.body.classList.add("dark");
+    }
+
+  </script>
+
+</body>
+</html>

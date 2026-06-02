@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Magonjwa ya Afya ya Uzazi | Afya Yangu</title>
+
+  <!-- GOOGLE FONTS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- FONT AWESOME -->
+  <link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    :root{
+      --primary:#0ea5a4;
+      --secondary:#14b8a6;
+      --danger:#ef4444;
+      --bg:#f8fffe;
+      --text:#1f2937;
+      --card:#ffffff;
+      --shadow:0 8px 25px rgba(0,0,0,0.08);
+    }
+
+    body.dark{
+      --bg:#0f172a;
+      --text:#f1f5f9;
+      --card:#1e293b;
+      --shadow:0 8px 25px rgba(255,255,255,0.04);
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      transition:0.3s;
+      overflow-x:hidden;
+    }
+
+    a{
+      text-decoration:none;
+    }
+
+    ul{
+      list-style:none;
+    }
+
+    /* HEADER */
+
+    header{
+      width:100%;
+      position:sticky;
+      top:0;
+      z-index:1000;
+      background:var(--bg);
+      box-shadow:0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .navbar{
+      width:90%;
+      margin:auto;
+      height:80px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .logo i{
+      font-size:2rem;
+      color:var(--primary);
+    }
+
+    .logo h2{
+      color:var(--primary);
+    }
+
+    .nav-links{
+      display:flex;
+      gap:30px;
+    }
+
+    .nav-links a{
+      color:var(--text);
+      font-weight:500;
+      transition:0.3s;
+    }
+
+    .nav-links a:hover{
+      color:var(--primary);
+    }
+
+    .nav-right{
+      display:flex;
+      align-items:center;
+      gap:20px;
+    }
+
+    .dark-btn{
+      width:45px;
+      height:45px;
+      border:none;
+      border-radius:50%;
+      background:var(--card);
+      color:var(--text);
+      cursor:pointer;
+      font-size:1rem;
+      box-shadow:var(--shadow);
+    }
+
+    .hamburger{
+      display:none;
+      font-size:1.8rem;
+      cursor:pointer;
+    }
+
+    /* HERO */
+
+    .hero{
+      width:90%;
+      margin:auto;
+      min-height:90vh;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      align-items:center;
+      gap:50px;
+    }
+
+    .hero-text h1{
+      font-size:3.5rem;
+      line-height:1.2;
+      margin-bottom:25px;
+    }
+
+    .hero-text span{
+      color:var(--primary);
+    }
+
+    .hero-text p{
+      line-height:1.9;
+      color:#64748b;
+      margin-bottom:20px;
+      font-size:1.05rem;
+    }
+
+    /* MEDICAL ILLUSTRATION */
+
+    .medical-illustration{
+      position:relative;
+      height:500px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+    }
+
+    .circle{
+      position:absolute;
+      border-radius:50%;
+      background:linear-gradient(135deg,var(--primary),var(--secondary));
+      opacity:0.15;
+      animation:pulse 4s infinite;
+    }
+
+    .circle1{
+      width:350px;
+      height:350px;
+    }
+
+    .circle2{
+      width:250px;
+      height:250px;
+      animation-delay:1s;
+    }
+
+    .circle3{
+      width:150px;
+      height:150px;
+      animation-delay:2s;
+    }
+
+    @keyframes pulse{
+      0%{
+        transform:scale(1);
+      }
+      50%{
+        transform:scale(1.1);
+      }
+      100%{
+        transform:scale(1);
+      }
+    }
+
+    .medical-icon{
+      position:relative;
+      z-index:2;
+      width:180px;
+      height:180px;
+      border-radius:50%;
+      background:white;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      box-shadow:var(--shadow);
+      animation:float 4s ease-in-out infinite;
+    }
+
+    .medical-icon i{
+      font-size:5rem;
+      color:var(--primary);
+    }
+
+    @keyframes float{
+      0%{
+        transform:translateY(0);
+      }
+      50%{
+        transform:translateY(-15px);
+      }
+      100%{
+        transform:translateY(0);
+      }
+    }
+
+    /* SECTION */
+
+    section{
+      width:90%;
+      margin:100px auto;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:60px;
+    }
+
+    .section-title h2{
+      font-size:2.7rem;
+      margin-bottom:15px;
+    }
+
+    .section-title p{
+      color:#64748b;
+      line-height:1.8;
+      max-width:900px;
+      margin:auto;
+    }
+
+    /* DISEASES */
+
+    .disease-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:30px;
+    }
+
+    .disease-card{
+      background:var(--card);
+      padding:35px;
+      border-radius:30px;
+      box-shadow:var(--shadow);
+      transition:0.3s;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .disease-card:hover{
+      transform:translateY(-10px);
+    }
+
+    .disease-card::before{
+      content:"";
+      position:absolute;
+      top:0;
+      left:0;
+      width:100%;
+      height:6px;
+      background:linear-gradient(to right,var(--primary),var(--secondary));
+    }
+
+    .disease-card i{
+      font-size:3rem;
+      color:var(--primary);
+      margin-bottom:20px;
+    }
+
+    .disease-card h3{
+      margin-bottom:15px;
+      font-size:1.4rem;
+    }
+
+    .disease-card p{
+      line-height:1.9;
+      color:#64748b;
+      margin-bottom:15px;
+    }
+
+    .symptoms{
+      margin-top:15px;
+    }
+
+    .symptoms span{
+      display:inline-block;
+      padding:8px 15px;
+      background:#dcfce7;
+      color:#166534;
+      border-radius:30px;
+      margin:5px;
+      font-size:0.9rem;
+    }
+
+    body.dark .symptoms span{
+      background:#14532d;
+      color:#dcfce7;
+    }
+
+    /* PREVENTION */
+
+    .prevention{
+      background:linear-gradient(135deg,var(--primary),var(--secondary));
+      padding:70px 40px;
+      border-radius:40px;
+      color:white;
+    }
+
+    .steps{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+      margin-top:50px;
+    }
+
+    .step{
+      background:rgba(255,255,255,0.15);
+      padding:30px;
+      border-radius:25px;
+      backdrop-filter:blur(5px);
+      position:relative;
+    }
+
+    .step-number{
+      width:50px;
+      height:50px;
+      border-radius:50%;
+      background:white;
+      color:var(--primary);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      font-weight:bold;
+      margin-bottom:20px;
+    }
+
+    .step h3{
+      margin-bottom:15px;
+    }
+
+    .step p{
+      line-height:1.8;
+    }
+
+    /* CONDOM GUIDE */
+
+    .guide-container{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:40px;
+      margin-top:50px;
+    }
+
+    .guide-box{
+      background:var(--card);
+      padding:35px;
+      border-radius:30px;
+      box-shadow:var(--shadow);
+    }
+
+    .guide-box h3{
+      text-align:center;
+      margin-bottom:30px;
+      color:var(--primary);
+      font-size:1.8rem;
+    }
+
+    .condom-steps{
+      display:flex;
+      flex-direction:column;
+      gap:25px;
+    }
+
+    .condom-step{
+      display:flex;
+      gap:20px;
+      align-items:flex-start;
+    }
+
+    .illustration{
+      min-width:80px;
+      height:80px;
+      border-radius:20px;
+      background:linear-gradient(135deg,var(--primary),var(--secondary));
+      position:relative;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+    }
+
+    .illustration i{
+      color:white;
+      font-size:2rem;
+    }
+
+    .condom-step-text h4{
+      margin-bottom:10px;
+    }
+
+    .condom-step-text p{
+      line-height:1.8;
+      color:#64748b;
+    }
+
+    /* INTERACTIVE */
+
+    .interactive{
+      background:var(--card);
+      padding:60px;
+      border-radius:35px;
+      box-shadow:var(--shadow);
+    }
+
+    .interactive-buttons{
+      display:flex;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:20px;
+      margin-top:40px;
+    }
+
+    .interactive-buttons button{
+      padding:15px 30px;
+      border:none;
+      border-radius:50px;
+      background:var(--primary);
+      color:white;
+      cursor:pointer;
+      font-size:1rem;
+      transition:0.3s;
+    }
+
+    .interactive-buttons button:hover{
+      transform:translateY(-5px);
+    }
+
+    .interactive-result{
+      margin-top:40px;
+      padding:35px;
+      border-radius:25px;
+      background:#ecfeff;
+      line-height:1.9;
+      display:none;
+    }
+
+    body.dark .interactive-result{
+      background:#164e63;
+    }
+
+    /* FOOTER */
+
+    footer{
+      margin-top:100px;
+      background:var(--card);
+      padding:30px 10%;
+    }
+
+    .footer-content{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:20px;
+    }
+
+    .socials{
+      display:flex;
+      gap:15px;
+    }
+
+    .socials a{
+      width:45px;
+      height:45px;
+      background:var(--primary);
+      color:white;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      border-radius:50%;
+      transition:0.3s;
+    }
+
+    .socials a:hover{
+      transform:translateY(-5px);
+    }
+
+    /* MOBILE */
+
+    @media(max-width:950px){
+
+      .hero{
+        grid-template-columns:1fr;
+        text-align:center;
+      }
+
+      .guide-container{
+        grid-template-columns:1fr;
+      }
+
+      .hero-text h1{
+        font-size:2.5rem;
+      }
+
+      .section-title h2{
+        font-size:2rem;
+      }
+
+      .interactive{
+        padding:35px;
+      }
+
+      .nav-links{
+        position:absolute;
+        top:80px;
+        left:-100%;
+        width:100%;
+        background:var(--bg);
+        flex-direction:column;
+        text-align:center;
+        padding:30px 0;
+        transition:0.4s;
+      }
+
+      .nav-links.active{
+        left:0;
+      }
+
+      .hamburger{
+        display:block;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+
+  <header>
+
+    <div class="navbar">
+
+      <div class="logo">
+        <i class="fa-solid fa-heart-pulse"></i>
+        <h2>Afya Yangu</h2>
+      </div>
+
+      <ul class="nav-links">
+
+        <li><a href="index.html">Nyumbani</a></li>
+        <li><a href="hedhi.html">Mzunguko wa Hedhi</a></li>
+        <li><a href="mwanamke.html">Mwanamke</a></li>
+        <li><a href="mwanaume.html">Mwanaume</a></li>
+        <li><a href="magonjwa.html">Magonjwa</a></li>
+        <li><a href="pad.html">Taulo ya Kike</a></li>
+        <li><a href="trucker.html">Trucker</a></li>
+        <li><a href="faida.html">Faida</a></li>
+        <li><a href="uzazi.html">Afya ya Uzazi</a></li>
+        <li><a href="games.html">Michezo</a></li>
+        <li><a href="FAQ.html">Maswali</a></li>
+        <li><a href="ai.html">Faith AI</a></li>
+        <li><a href="teachers.html">Walimu</a></li>
+        <li><a href="about.html">Mtengenezaji</a></li>
+
+      </ul>
+
+      <div class="nav-right">
+
+        <button class="dark-btn" id="darkMode">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+
+        <div class="hamburger" id="hamburger">
+          <i class="fa-solid fa-bars"></i>
+        </div>
+
+      </div>
+
+    </div>
+
+  </header>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="hero-text">
+
+      <h1>
+        Elimu kuhusu <span>magonjwa ya afya ya uzazi</span>
+        na jinsi ya kujikinga nayo.
+      </h1>
+
+      <p>
+        Ukurasa huu umeandaliwa kusaidia vijana, wanafunzi,
+        walimu na jamii kwa ujumla kuelewa magonjwa ya mfumo wa uzazi,
+        magonjwa ya ngono (STIs/STDs), dalili zake, madhara yake
+        pamoja na hatua sahihi za kujikinga.
+      </p>
+
+      <p>
+        Elimu sahihi ya afya ya uzazi husaidia kuzuia maambukizi,
+        mimba zisizotarajiwa na kulinda afya ya mwili pamoja na maisha ya baadaye.
+      </p>
+
+    </div>
+
+    <!-- ILLUSTRATION -->
+
+    <div class="medical-illustration">
+
+      <div class="circle circle1"></div>
+      <div class="circle circle2"></div>
+      <div class="circle circle3"></div>
+
+      <div class="medical-icon">
+        <i class="fa-solid fa-shield-virus"></i>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- DISEASES -->
+
+  <section>
+
+    <div class="section-title">
+
+      <h2>Magonjwa ya Ngono na Afya ya Uzazi</h2>
+
+      <p>
+        Haya ni baadhi ya magonjwa yanayoathiri mfumo wa uzazi na yanayoweza kuambukizwa kupitia ngono.
+      </p>
+
+    </div>
+
+    <div class="disease-grid">
+
+      <div class="disease-card">
+
+        <i class="fa-solid fa-virus"></i>
+
+        <h3>UKIMWI (HIV/AIDS)</h3>
+
+        <p>
+          HIV ni virusi vinavyoshambulia kinga ya mwili.
+          Huambukizwa kupitia ngono zembe, damu yenye maambukizi
+          au kutoka kwa mama kwenda kwa mtoto.
+        </p>
+
+        <div class="symptoms">
+
+          <span>Homa</span>
+          <span>Kupungua uzito</span>
+          <span>Uchovu</span>
+
+        </div>
+
+      </div>
+
+      <div class="disease-card">
+
+        <i class="fa-solid fa-bacteria"></i>
+
+        <h3>Kisonono (Gonorrhea)</h3>
+
+        <p>
+          Husababishwa na bakteria na huathiri mfumo wa uzazi.
+          Husababisha maumivu wakati wa kukojoa na usaha sehemu za siri.
+        </p>
+
+        <div class="symptoms">
+
+          <span>Maumivu</span>
+          <span>Usaha</span>
+          <span>Harufu mbaya</span>
+
+        </div>
+
+      </div>
+
+      <div class="disease-card">
+
+        <i class="fa-solid fa-heart-crack"></i>
+
+        <h3>Kaswende (Syphilis)</h3>
+
+        <p>
+          Ni ugonjwa wa bakteria unaopita hatua mbalimbali.
+          Ukikosa tiba unaweza kuathiri moyo na ubongo.
+        </p>
+
+        <div class="symptoms">
+
+          <span>Vidonda</span>
+          <span>Upele</span>
+          <span>Homa</span>
+
+        </div>
+
+      </div>
+
+      <div class="disease-card">
+
+        <i class="fa-solid fa-lungs-virus"></i>
+
+        <h3>HPV</h3>
+
+        <p>
+          HPV ni virusi vinavyoweza kusababisha saratani ya mlango wa kizazi.
+          Chanjo husaidia kujikinga.
+        </p>
+
+        <div class="symptoms">
+
+          <span>Warts</span>
+          <span>Maambukizi</span>
+          <span>Saratani</span>
+
+        </div>
+
+      </div>
+
+      <div class="disease-card">
+
+        <i class="fa-solid fa-notes-medical"></i>
+
+        <h3>PID</h3>
+
+        <p>
+          Pelvic Inflammatory Disease ni maambukizi kwenye mfumo wa uzazi wa mwanamke
+          yanayoweza kuharibu uzazi.
+        </p>
+
+        <div class="symptoms">
+
+          <span>Maumivu ya tumbo</span>
+          <span>Homa</span>
+          <span>Kutokwa damu</span>
+
+        </div>
+
+      </div>
+
+      <div class="disease-card">
+
+        <i class="fa-solid fa-user-shield"></i>
+
+        <h3>Chlamydia</h3>
+
+        <p>
+          Mara nyingi haioneshi dalili mapema lakini inaweza kusababisha ugumba
+          ikiwa haitatibiwa mapema.
+        </p>
+
+        <div class="symptoms">
+
+          <span>Maumivu</span>
+          <span>Ute usio wa kawaida</span>
+          <span>Kukojoa kwa maumivu</span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- PREVENTION -->
+
+  <section class="prevention">
+
+    <div class="section-title">
+
+      <h2>Hatua kwa Hatua za Kujikinga</h2>
+
+      <p>
+        Kujikinga na magonjwa ya ngono ni muhimu kwa afya ya sasa na ya baadaye.
+      </p>
+
+    </div>
+
+    <div class="steps">
+
+      <div class="step">
+
+        <div class="step-number">1</div>
+
+        <h3>Tumia Kondomu</h3>
+
+        <p>
+          Kondomu hupunguza uwezekano wa kupata maambukizi ya magonjwa ya ngono
+          na mimba zisizotarajiwa.
+        </p>
+
+      </div>
+
+      <div class="step">
+
+        <div class="step-number">2</div>
+
+        <h3>Epuka Ngono Zembe</h3>
+
+        <p>
+          Kuwa na wapenzi wengi huongeza hatari ya maambukizi ya magonjwa ya ngono.
+        </p>
+
+      </div>
+
+      <div class="step">
+
+        <div class="step-number">3</div>
+
+        <h3>Pima Afya Mara kwa Mara</h3>
+
+        <p>
+          Vipimo vya afya husaidia kugundua magonjwa mapema kabla hayajaleta madhara makubwa.
+        </p>
+
+      </div>
+
+      <div class="step">
+
+        <div class="step-number">4</div>
+
+        <h3>Pata Elimu Sahihi</h3>
+
+        <p>
+          Elimu sahihi ya afya ya uzazi husaidia kufanya maamuzi salama kuhusu maisha.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CONDOM GUIDE -->
+
+  <section>
+
+    <div class="section-title">
+
+      <h2>Jinsi ya Kutumia Kondomu</h2>
+
+      <p>
+        Fuata hatua hizi kwa usahihi ili kujikinga dhidi ya magonjwa ya ngono na mimba zisizotarajiwa.
+      </p>
+
+    </div>
+
+    <div class="guide-container">
+
+      <!-- MALE -->
+
+      <div class="guide-box">
+
+        <h3>Kondomu ya Kiume</h3>
+
+        <div class="condom-steps">
+
+          <div class="condom-step">
+
+            <div class="illustration">
+              <i class="fa-solid fa-box-open"></i>
+            </div>
+
+            <div class="condom-step-text">
+
+              <h4>Hatua ya 1</h4>
+
+              <p>
+                Fungua pakiti ya kondomu kwa uangalifu bila kutumia vitu vyenye ncha kali.
+              </p>
+
+            </div>
+
+          </div>
+
+          <div class="condom-step">
+
+            <div class="illustration">
+              <i class="fa-solid fa-hand"></i>
+            </div>
+
+            <div class="condom-step-text">
+
+              <h4>Hatua ya 2</h4>
+
+              <p>
+                Bana sehemu ya juu ya kondomu ili kuondoa hewa.
+              </p>
+
+            </div>
+
+          </div>
+
+          <div class="condom-step">
+
+            <div class="illustration">
+              <i class="fa-solid fa-arrow-down"></i>
+            </div>
+
+            <div class="condom-step-text">
+
+              <h4>Hatua ya 3</h4>
+
+              <p>
+                Vaa kondomu kwenye uume ulio simama na uivute hadi chini kabisa.
+              </p>
+
+            </div>
+
+          </div>
+
+          <div class="condom-step">
+
+            <div class="illustration">
+              <i class="fa-solid fa-trash"></i>
+            </div>
+
+            <div class="condom-step-text">
+
+              <h4>Hatua ya 4</h4>
+
+              <p>
+                Baada ya matumizi, ifunge vizuri na kuitupa kwenye dustbin.
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- FEMALE -->
+
+      <div class="guide-box">
+
+        <h3>Kondomu ya Kike</h3>
+
+        <div class="condom-steps">
+
+          <div class="condom-step">
+
+            <div class="illustration">
+              <i class="fa-solid fa-box"></i>
+            </div>
+
+            <div class="condom-step-text">
+
+              <h4>Hatua ya 1</h4>
+
+              <p>
+                Fungua pakiti kwa uangalifu na hakikisha kondomu haijachanika.
+              </p>
+
+            </div>
+
+          </div>
+
+          <div class="condom-step">
+
+            <div class="illustration">
+              <i class="fa-solid fa-circle-notch"></i>
+            </div>
+
+            <div class="condom-step-text">
+
+              <h4>Hatua ya 2</h4>
+
+              <p>
+                Bana pete ya ndani ya kondomu kwa vidole.
+              </p>
+
+            </div>
+
+          </div>
+
+          <div class="condom-step">
+
+            <div class="illustration">
+              <i class="fa-solid fa-arrow-right"></i>
+            </div>
+
+            <div class="condom-step-text">
+
+              <h4>Hatua ya 3</h4>
+
+              <p>
+                Ingiza kondomu ndani ya uke mpaka ikae vizuri.
+              </p>
+
+            </div>
+
+          </div>
+
+          <div class="condom-step">
+
+            <div class="illustration">
+              <i class="fa-solid fa-shield-heart"></i>
+            </div>
+
+            <div class="condom-step-text">
+
+              <h4>Hatua ya 4</h4>
+
+              <p>
+                Hakikisha pete ya nje ipo nje ya uke kabla ya matumizi.
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- INTERACTIVE -->
+
+  <section class="interactive">
+
+    <div class="section-title">
+
+      <h2>Interactive Health Learning</h2>
+
+      <p>
+        Bonyeza kitufe chochote kupata elimu ya haraka kuhusu afya ya uzazi.
+      </p>
+
+    </div>
+
+    <div class="interactive-buttons">
+
+      <button onclick="showInfo('hiv')">
+        HIV/AIDS
+      </button>
+
+      <button onclick="showInfo('condom')">
+        Umuhimu wa Kondomu
+      </button>
+
+      <button onclick="showInfo('testing')">
+        Kupima Afya
+      </button>
+
+      <button onclick="showInfo('abstinence')">
+        Kujizuia
+      </button>
+
+    </div>
+
+    <div class="interactive-result" id="resultBox"></div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <div class="footer-content">
+
+      <p>
+        © 2026 Afya Yangu | Haki zote zimehifadhiwa.
+      </p>
+
+      <div class="socials">
+
+        <a href="#">
+          <i class="fab fa-facebook-f"></i>
+        </a>
+
+        <a href="#">
+          <i class="fab fa-instagram"></i>
+        </a>
+
+        <a href="#">
+          <i class="fab fa-youtube"></i>
+        </a>
+
+        <a href="#">
+          <i class="fab fa-tiktok"></i>
+        </a>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    // HAMBURGER MENU
+
+    const hamburger =
+    document.getElementById("hamburger");
+
+    const navLinks =
+    document.querySelector(".nav-links");
+
+    hamburger.addEventListener("click",()=>{
+
+      navLinks.classList.toggle("active");
+
+    });
+
+    // DARK MODE
+
+    const darkBtn =
+    document.getElementById("darkMode");
+
+    darkBtn.addEventListener("click",()=>{
+
+      document.body.classList.toggle("dark");
+
+      if(document.body.classList.contains("dark")){
+
+        localStorage.setItem("theme","dark");
+
+      }else{
+
+        localStorage.setItem("theme","light");
+
+      }
+
+    });
+
+    if(localStorage.getItem("theme")==="dark"){
+
+      document.body.classList.add("dark");
+
+    }
+
+    // INTERACTIVE INFO
+
+    function showInfo(type){
+
+      const result =
+      document.getElementById("resultBox");
+
+      result.style.display = "block";
+
+      if(type === "hiv"){
+
+        result.innerHTML = `
+        <h3>Elimu kuhusu HIV/AIDS</h3>
+        <p>
+        HIV hushambulia kinga ya mwili. Njia kuu za kujikinga ni kutumia kondomu,
+        kupima afya mara kwa mara, kuepuka ngono zembe na kutumia vifaa salama vya matibabu.
+        </p>
+        `;
+
+      }
+
+      else if(type === "condom"){
+
+        result.innerHTML = `
+        <h3>Umuhimu wa Kondomu</h3>
+        <p>
+        Kondomu hupunguza hatari ya maambukizi ya magonjwa ya ngono
+        pamoja na mimba zisizotarajiwa.
+        Inapaswa kutumika kwa usahihi kila mara.
+        </p>
+        `;
+
+      }
+
+      else if(type === "testing"){
+
+        result.innerHTML = `
+        <h3>Kupima Afya</h3>
+        <p>
+        Kupima afya mara kwa mara husaidia kugundua maambukizi mapema
+        na kupata matibabu kabla ugonjwa haujaathiri mwili zaidi.
+        </p>
+        `;
+
+      }
+
+      else{
+
+        result.innerHTML = `
+        <h3>Kujizuia</h3>
+        <p>
+        Kujizuia kufanya ngono ni njia salama zaidi ya kujikinga dhidi ya
+        magonjwa ya ngono na mimba zisizotarajiwa.
+        </p>
+        `;
+
+      }
+
+    }
+
+  </script>
+
+</body>
+</html>

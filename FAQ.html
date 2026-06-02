@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Maswali na Majibu | Afya Yangu</title>
+
+  <!-- GOOGLE FONTS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- FONT AWESOME -->
+  <link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    :root{
+      --primary:#ff4f8b;
+      --secondary:#7b5cff;
+      --bg:#ffffff;
+      --text:#1a1a1a;
+      --card:#f8f8f8;
+      --shadow:0 5px 20px rgba(0,0,0,0.08);
+    }
+
+    body.dark{
+      --bg:#121212;
+      --text:#f1f1f1;
+      --card:#1f1f1f;
+      --shadow:0 5px 20px rgba(255,255,255,0.05);
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      transition:0.3s;
+    }
+
+    a{
+      text-decoration:none;
+    }
+
+    ul{
+      list-style:none;
+    }
+
+    /* HEADER */
+
+    header{
+      width:100%;
+      background:var(--bg);
+      position:sticky;
+      top:0;
+      z-index:1000;
+      box-shadow:0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .navbar{
+      width:90%;
+      margin:auto;
+      height:80px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+    }
+
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .logo i{
+      color:var(--primary);
+      font-size:2rem;
+    }
+
+    .logo h2{
+      color:var(--primary);
+    }
+
+    .nav-links{
+      display:flex;
+      gap:30px;
+    }
+
+    .nav-links a{
+      color:var(--text);
+      font-weight:500;
+      transition:0.3s;
+    }
+
+    .nav-links a:hover{
+      color:var(--primary);
+    }
+
+    .nav-right{
+      display:flex;
+      align-items:center;
+      gap:20px;
+    }
+
+    .dark-btn{
+      width:45px;
+      height:45px;
+      border:none;
+      border-radius:50%;
+      background:var(--card);
+      color:var(--text);
+      cursor:pointer;
+      font-size:1rem;
+    }
+
+    .hamburger{
+      display:none;
+      font-size:1.8rem;
+      cursor:pointer;
+    }
+
+    /* HERO */
+
+    .hero{
+      width:90%;
+      margin:70px auto;
+      text-align:center;
+    }
+
+    .hero h1{
+      font-size:3.2rem;
+      margin-bottom:20px;
+    }
+
+    .hero span{
+      color:var(--primary);
+    }
+
+    .hero p{
+      max-width:900px;
+      margin:auto;
+      line-height:1.9;
+      color:gray;
+      font-size:1.05rem;
+    }
+
+    /* SEARCH */
+
+    .search-box{
+      width:90%;
+      max-width:700px;
+      margin:50px auto;
+      background:var(--card);
+      border-radius:60px;
+      padding:15px 25px;
+      display:flex;
+      align-items:center;
+      gap:15px;
+      box-shadow:var(--shadow);
+    }
+
+    .search-box input{
+      width:100%;
+      border:none;
+      outline:none;
+      background:transparent;
+      font-size:1rem;
+      color:var(--text);
+    }
+
+    .search-box i{
+      color:var(--primary);
+      font-size:1.2rem;
+    }
+
+    /* FAQ */
+
+    .faq-container{
+      width:90%;
+      max-width:1000px;
+      margin:50px auto;
+    }
+
+    .faq{
+      background:var(--card);
+      margin-bottom:20px;
+      border-radius:20px;
+      overflow:hidden;
+      box-shadow:var(--shadow);
+    }
+
+    .question{
+      padding:25px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .question:hover{
+      background:rgba(255,79,139,0.08);
+    }
+
+    .question h3{
+      font-size:1.05rem;
+      font-weight:600;
+    }
+
+    .question i{
+      color:var(--primary);
+      transition:0.3s;
+    }
+
+    .answer{
+      max-height:0;
+      overflow:hidden;
+      transition:0.4s ease;
+      padding:0 25px;
+    }
+
+    .answer p{
+      padding-bottom:25px;
+      line-height:1.9;
+      color:gray;
+    }
+
+    .faq.active .answer{
+      max-height:500px;
+    }
+
+    .faq.active .question i{
+      transform:rotate(180deg);
+    }
+
+    /* CATEGORY */
+
+    .category-title{
+      margin:70px 0 30px;
+      color:var(--primary);
+      font-size:2rem;
+      text-align:center;
+    }
+
+    /* FOOTER */
+
+    footer{
+      margin-top:100px;
+      background:var(--card);
+      padding:30px 10%;
+    }
+
+    .footer-content{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:20px;
+    }
+
+    .socials{
+      display:flex;
+      gap:15px;
+    }
+
+    .socials a{
+      width:40px;
+      height:40px;
+      background:var(--primary);
+      color:white;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      transition:0.3s;
+    }
+
+    .socials a:hover{
+      transform:translateY(-5px);
+    }
+
+    /* MOBILE */
+
+    @media(max-width:900px){
+
+      .hero h1{
+        font-size:2.3rem;
+      }
+
+      .nav-links{
+        position:absolute;
+        top:80px;
+        left:-100%;
+        width:100%;
+        background:var(--bg);
+        flex-direction:column;
+        text-align:center;
+        padding:30px 0;
+        transition:0.4s;
+      }
+
+      .nav-links.active{
+        left:0;
+      }
+
+      .hamburger{
+        display:block;
+      }
+
+      .question h3{
+        font-size:0.95rem;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+
+  <header>
+
+    <div class="navbar">
+
+      <div class="logo">
+        <i class="fa-solid fa-heart-circle-plus"></i>
+        <h2>Afya Yangu</h2>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Nyumbani</a></li>
+        <li><a href="hedhi.html">Mzunguko wa Hedhi</a></li>
+        <li><a href="mwanamke.html">Mwanamke</a></li>
+        <li><a href="mwanaume.html">Mwanaume</a></li>
+        <li><a href="magonjwa.html">Magonjwa</a></li>
+        <li><a href="pad.html">Taulo ya Kike</a></li>
+        <li><a href="trucker.html">Trucker</a></li>
+        <li><a href="faida.html">Faida</a></li>
+        <li><a href="uzazi.html">Afya ya Uzazi</a></li>
+        <li><a href="games.html">Michezo</a></li>
+        <li><a href="FAQ.html">Maswali</a></li>
+        <li><a href="ai.html">Faith AI</a></li>
+        <li><a href="teachers.html">Walimu</a></li>
+        <li><a href="about.html">Mtengenezaji</a></li>
+      </ul>
+
+      <div class="nav-right">
+
+        <button class="dark-btn" id="darkMode">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+
+        <div class="hamburger" id="hamburger">
+          <i class="fa-solid fa-bars"></i>
+        </div>
+
+      </div>
+
+    </div>
+
+  </header>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <h1>
+      Maswali na <span>Majibu</span>
+    </h1>
+
+    <p>
+      Pata majibu sahihi kuhusu afya ya uzazi, hedhi, mabadiliko ya mwili,
+      ovulation, usafi binafsi, na mambo mengine muhimu yanayowasaidia vijana,
+      mabinti na walimu kuelewa afya ya uzazi kwa usahihi.
+    </p>
+
+  </section>
+
+  <!-- SEARCH -->
+
+  <div class="search-box">
+
+    <i class="fa-solid fa-magnifying-glass"></i>
+
+    <input type="text" id="searchInput"
+    placeholder="Tafuta swali...">
+
+  </div>
+
+  <!-- FAQ CONTAINER -->
+
+  <section class="faq-container">
+
+    <h2 class="category-title">
+      Maswali Kuhusu Hedhi
+    </h2>
+
+    <!-- FAQ 1 -->
+
+    <div class="faq">
+
+      <div class="question">
+        <h3>Hedhi ni nini?</h3>
+        <i class="fa-solid fa-chevron-down"></i>
+      </div>
+
+      <div class="answer">
+        <p>
+          Hedhi ni damu inayotoka kupitia uke kila mwezi pale ambapo
+          ujauzito haujatokea. Ni sehemu ya kawaida ya mfumo wa uzazi wa mwanamke.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- FAQ 2 -->
+
+    <div class="faq">
+
+      <div class="question">
+        <h3>Ni kawaida kupata hedhi katika umri gani?</h3>
+        <i class="fa-solid fa-chevron-down"></i>
+      </div>
+
+      <div class="answer">
+        <p>
+          Wasichana wengi huanza kupata hedhi kati ya miaka 9 hadi 16,
+          lakini inaweza kutofautiana kutokana na mwili wa mtu.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- FAQ 3 -->
+
+    <div class="faq">
+
+      <div class="question">
+        <h3>Kwa nini hedhi huchelewa?</h3>
+        <i class="fa-solid fa-chevron-down"></i>
+      </div>
+
+      <div class="answer">
+        <p>
+          Hedhi inaweza kuchelewa kutokana na stress, mabadiliko ya homoni,
+          lishe duni, ujauzito, mazoezi makali au matatizo ya kiafya.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- FAQ 4 -->
+
+    <div class="faq">
+
+      <div class="question">
+        <h3>Je maumivu ya hedhi ni kawaida?</h3>
+        <i class="fa-solid fa-chevron-down"></i>
+      </div>
+
+      <div class="answer">
+        <p>
+          Ndiyo, maumivu madogo ni kawaida kwa wengi. Lakini maumivu makali sana
+          yanayozuia shughuli za kawaida yanahitaji ushauri wa daktari.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- FAQ 5 -->
+
+    <div class="faq">
+
+      <div class="question">
+        <h3>Kwa nini damu ya hedhi hutofautiana rangi?</h3>
+        <i class="fa-solid fa-chevron-down"></i>
+      </div>
+
+      <div class="answer">
+        <p>
+          Damu inaweza kuwa nyekundu angavu, kahawia au nyeusi kidogo
+          kutokana na muda damu ilikaa mwilini kabla kutoka.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- CATEGORY -->
+
+    <h2 class="category-title">
+      Maswali Kuhusu Afya ya Uzazi
+    </h2>
+
+    <!-- FAQ -->
+
+    <div class="faq">
+
+      <div class="question">
+        <h3>Ovulation ni nini?</h3>
+        <i class="fa-solid fa-chevron-down"></i>
+      </div>
+
+      <div class="answer">
+        <p>
+          Ovulation ni hatua ambapo yai hutolewa kutoka kwenye ovari.
+          Hiki ndiyo kipindi ambacho uwezekano wa kupata ujauzito huwa mkubwa.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="faq">
+
+      <div class="question">
+        <h3>Dalili za ovulation ni zipi?</h3>
+        <i class="fa-solid fa-chevron-down"></i>
+      </div>
+
+      <div class="answer">
+        <p>
+          Dalili zinaweza kuwa kuongezeka kwa ute mweupe wa uke,
+          maumivu madogo ya tumbo, kuongezeka kwa hamu ya chakula au hisia.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="faq">
+
+      <div class="question">
+        <h3>Je hedhi inaweza kuendelea wakati wa ujauzito?</h3>
+        <i class="fa-solid fa-chevron-down"></i>
+      </div>
+
+      <div class="answer">
+        <p>
+          Kwa kawaida hedhi husimama wakati wa ujauzito.
+          Kutokwa damu wakati wa ujauzito si hedhi ya kawaida na inahitaji ushauri wa daktari.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="faq">
+
+      <div class="question">
+        <h3>Ni nini husababisha hedhi zisizo za kawaida?</h3>
+        <i class="fa-solid fa-chevron-down"></i>
+      </div>
+
+      <div class="answer">
+        <p>
+          Sababu zinaweza kuwa stress, PCOS, matatizo ya homoni,
+          uzito mkubwa au mdogo sana, au matumizi ya baadhi ya dawa.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="faq">
+
+      <div class="question">
+        <h3>PMS ni nini?</h3>
+        <i class="fa-solid fa-chevron-down"></i>
+      </div>
+
+      <div class="answer">
+        <p>
+          PMS ni mabadiliko ya mwili na hisia yanayotokea kabla ya hedhi,
+          kama maumivu ya tumbo, hasira, uchovu au maumivu ya matiti.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- CATEGORY -->
+
+    <h2 class="category-title">
+      Maswali Kuhusu Usafi na Kujitunza
+    </h2>
+
+    <div class="faq">
+
+      <div class="question">
+        <h3>Pad inapaswa kubadilishwa kila baada ya muda gani?</h3>
+        <i class="fa-solid fa-chevron-down"></i>
+      </div>
+
+      <div class="answer">
+        <p>
+          Pad inashauriwa kubadilishwa kila baada ya masaa 4 hadi 6
+          ili kuzuia harufu na maambukizi.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="faq">
+
+      <div class="question">
+        <h3>Je ni salama kuoga wakati wa hedhi?</h3>
+        <i class="fa-solid fa-chevron-down"></i>
+      </div>
+
+      <div class="answer">
+        <p>
+          Ndiyo. Kuoga wakati wa hedhi ni muhimu kwa usafi wa mwili
+          na hupunguza harufu pamoja na maumivu kwa baadhi ya watu.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="faq">
+
+      <div class="question">
+        <h3>Kwa nini usafi wa uke ni muhimu?</h3>
+        <i class="fa-solid fa-chevron-down"></i>
+      </div>
+
+      <div class="answer">
+        <p>
+          Usafi husaidia kuzuia maambukizi ya bakteria na fangasi
+          ambayo yanaweza kuathiri afya ya mfumo wa uzazi.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="faq">
+
+      <div class="question">
+        <h3>Je ni kawaida kupata chunusi wakati wa hedhi?</h3>
+        <i class="fa-solid fa-chevron-down"></i>
+      </div>
+
+      <div class="answer">
+        <p>
+          Ndiyo. Mabadiliko ya homoni yanaweza kusababisha mafuta mengi kwenye ngozi
+          na kupelekea chunusi.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- CATEGORY -->
+
+    <h2 class="category-title">
+      Maswali ya Kitaalamu
+    </h2>
+
+    <div class="faq">
+
+      <div class="question">
+        <h3>PCOS ni nini?</h3>
+        <i class="fa-solid fa-chevron-down"></i>
+      </div>
+
+      <div class="answer">
+        <p>
+          PCOS ni hali inayohusisha kutokuwepo kwa uwiano wa homoni,
+          inayoweza kusababisha hedhi zisizo za kawaida, chunusi na matatizo ya uzazi.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="faq">
+
+      <div class="question">
+        <h3>Endometriosis ni nini?</h3>
+        <i class="fa-solid fa-chevron-down"></i>
+      </div>
+
+      <div class="answer">
+        <p>
+          Ni hali ambapo tishu zinazofanana na ukuta wa mfuko wa uzazi
+          hukua nje ya uterus na kusababisha maumivu makali ya hedhi.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="faq">
+
+      <div class="question">
+        <h3>Ni lini ni muhimu kumuona daktari?</h3>
+        <i class="fa-solid fa-chevron-down"></i>
+      </div>
+
+      <div class="answer">
+        <p>
+          Unapaswa kumuona daktari ikiwa una maumivu makali sana,
+          kutokwa damu nyingi sana, hedhi kukosekana kwa muda mrefu
+          au dalili zisizo za kawaida.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="faq">
+
+      <div class="question">
+        <h3>Je stress inaweza kuathiri hedhi?</h3>
+        <i class="fa-solid fa-chevron-down"></i>
+      </div>
+
+      <div class="answer">
+        <p>
+          Ndiyo. Stress huathiri homoni zinazodhibiti mzunguko wa hedhi
+          na inaweza kusababisha hedhi kuchelewa au kutokuwa kawaida.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="faq">
+
+      <div class="question">
+        <h3>Kwa nini elimu ya afya ya uzazi ni muhimu?</h3>
+        <i class="fa-solid fa-chevron-down"></i>
+      </div>
+
+      <div class="answer">
+        <p>
+          Elimu ya afya ya uzazi huwasaidia vijana kuelewa miili yao,
+          kujikinga dhidi ya magonjwa, kufanya maamuzi sahihi
+          na kuondoa imani potofu kuhusu mwili.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <div class="footer-content">
+
+      <p>
+        © 2026 Afya Yangu | Haki zote zimehifadhiwa.
+      </p>
+
+      <div class="socials">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-tiktok"></i></a>
+      </div>
+
+    </div>
+
+  </footer>
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    // HAMBURGER MENU
+
+    const hamburger = document.getElementById("hamburger");
+    const navLinks = document.querySelector(".nav-links");
+
+    hamburger.addEventListener("click", () => {
+      navLinks.classList.toggle("active");
+    });
+
+    // DARK MODE
+
+    const darkBtn = document.getElementById("darkMode");
+
+    darkBtn.addEventListener("click", () => {
+
+      document.body.classList.toggle("dark");
+
+      if(document.body.classList.contains("dark")){
+        localStorage.setItem("theme","dark");
+      }else{
+        localStorage.setItem("theme","light");
+      }
+
+    });
+
+    if(localStorage.getItem("theme") === "dark"){
+      document.body.classList.add("dark");
+    }
+
+    // FAQ ACCORDION
+
+    const faqs = document.querySelectorAll(".faq");
+
+    faqs.forEach(faq => {
+
+      faq.addEventListener("click", () => {
+
+        faq.classList.toggle("active");
+
+      });
+
+    });
+
+    // SEARCH FAQ
+
+    const searchInput = document.getElementById("searchInput");
+
+    searchInput.addEventListener("keyup", function(){
+
+      const value = this.value.toLowerCase();
+
+      faqs.forEach(faq => {
+
+        const text = faq.innerText.toLowerCase();
+
+        if(text.includes(value)){
+          faq.style.display = "block";
+        }else{
+          faq.style.display = "none";
+        }
+
+      });
+
+    });
+
+  </script>
+
+</body>
+</html>
